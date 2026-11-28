@@ -63,10 +63,10 @@ function navigateToOffers(e) {
   if (e.target.closest('.announce-dismiss')) return;
   vibrate();
   var currentMode = localStorage.getItem('saloon_mode') || 'food';
-  var targetId = currentMode === 'food' ? 's_temp' : 'd1';
+  var targetId = currentMode === 'food' ? 's_temp' : 'd2';
   var btn = currentMode === 'food'
     ? document.querySelector('.nav-btn-food[onclick*="s_temp"]') || document.querySelector('.nav-btn-food[onclick*="s0"]')
-    : document.querySelector('.nav-btn-drinks[onclick*="d1"]') || document.querySelector('.nav-btn-drinks[onclick*="s0"]');
+    : document.querySelector('.nav-btn-drinks[onclick*="d2"]') || document.querySelector('.nav-btn-drinks[onclick*="s0"]');
   if (btn) showCategory(targetId, btn, currentMode);
 }
 
@@ -134,6 +134,9 @@ function showCategory(id, btn, mode, direction = 'none') {
   var foodLegend = document.getElementById('food-legend');
   if (foodLegend) {
     foodLegend.style.display = (mode === 'food' && id !== 's0') ? 'flex' : 'none';
+  }
+  if (id === 's_temp' && typeof updateFoodStickyOffset === 'function') {
+    updateFoodStickyOffset();
   }
 
   // Removed window.scrollTo to preserve vertical scroll position per user request
@@ -238,9 +241,9 @@ function handleSearch() {
     var matches = 0;
 
     elements.forEach(function (el) {
-      var textContent = el.textContent || el.innerText;
-
       var parentSec = el.closest('.sec');
+      if (parentSec && parentSec.hasAttribute('data-hidden')) return;
+      var textContent = el.textContent || el.innerText;
       var catLabel = '';
       var fullCatText = '';
       var labels = parentSec.querySelectorAll('.cat-label, .sec-title, .spirit-acc-title');
@@ -451,7 +454,7 @@ function initSplash() {
 }
 
 var foodCategories = ['s0', 's_temp'];
-var drinksCategories = ['s0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6'];
+var drinksCategories = ['s0', 'd2', 'd3', 'd4', 'd5', 'd6'];
 
 var touchStartX = 0;
 var touchStartY = 0;
@@ -660,12 +663,66 @@ document.addEventListener('touchend', function (e) {
   resetSwipeGlobals();
 }, { passive: true });
 
-function lockLeafPosition() {
-  var leaf = document.querySelector('.decor-br');
-  if (leaf) {
-    var vh = window.innerHeight;
-    leaf.style.top = (vh - 200) + 'px';
+function initWinterSnow() {
+  var layer = document.getElementById('winter-snow-layer');
+  var btn = document.getElementById('snow-toggle');
+  if (!layer) return;
+
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saved = localStorage.getItem('saloon_snow');
+  var isEnabled = saved !== null ? saved === 'on' : !prefersReduced;
+
+  if (!isEnabled) {
+    document.body.classList.add('snow-off');
+    if (btn) btn.classList.remove('active');
+  } else {
+    document.body.classList.remove('snow-off');
+    if (btn) btn.classList.add('active');
   }
+
+  if (layer.children.length > 0) return;
+
+  var flakeCount = 16;
+  for (var i = 0; i < flakeCount; i++) {
+    var flake = document.createElement('span');
+    var isDot = i % 2 === 1;
+    flake.className = isDot ? 'winter-flake flake-dot' : 'winter-flake';
+
+    var leftPct = ((i * 100 / flakeCount) + (Math.sin(i * 3.1) * 3 + 3)).toFixed(1);
+    var fallDur = (11 + (i % 5) * 2.1).toFixed(1) + 's';
+    var fallDelay = (-((i * 1.9) % 15)).toFixed(1) + 's';
+    var swayX = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 4) * 6)) + 'px';
+    var opacity = (0.20 + (i % 4) * 0.03).toFixed(2);
+
+    flake.style.left = leftPct + '%';
+    flake.style.setProperty('--fall-dur', fallDur);
+    flake.style.setProperty('--fall-delay', fallDelay);
+    flake.style.setProperty('--sway-x', swayX);
+    flake.style.setProperty('--flake-op', opacity);
+
+    if (isDot) {
+      var dotSize = (3 + (i % 3) * 1.4).toFixed(1) + 'px';
+      flake.style.width = dotSize;
+      flake.style.height = dotSize;
+    } else {
+      flake.textContent = '❄';
+      flake.style.fontSize = (9 + (i % 3) * 2) + 'px';
+    }
+
+    layer.appendChild(flake);
+  }
+}
+
+function toggleSnow() {
+  vibrate();
+  var isOff = document.body.classList.toggle('snow-off');
+  var btn = document.getElementById('snow-toggle');
+  if (btn) btn.classList.toggle('active', !isOff);
+  localStorage.setItem('saloon_snow', isOff ? 'off' : 'on');
+}
+
+function lockLeafPosition() {
+  // Kept for backwards compatibility; palm leaves replaced by winter frost glow frame
 }
 
 function startBannerRotation() {
@@ -717,7 +774,8 @@ window.onload = function () {
   }
 
   initSplash();
-  lockLeafPosition();
+  initWinterSnow();
+  initFoodJumpBar();
 
   var chefContent = document.querySelector('.chef-modal-content');
   if (chefContent) {
@@ -749,6 +807,7 @@ window.onload = function () {
 
   var savedMode = localStorage.getItem('saloon_mode') || 'food';
   var savedCat = localStorage.getItem('saloon_category') || 's0';
+  if (savedCat === 'd1') savedCat = 's0';
 
   var modeBtns = document.querySelectorAll('.mode-btn');
   modeBtns.forEach(function (b) { b.classList.remove('active'); });
@@ -1048,6 +1107,487 @@ function showQuizResult() {
   html += `</div>
     <button onclick="openQuizModal()" style="display:block; width:100%; margin-top:20px; padding:12px; background: transparent; border: 1.5px solid var(--accent); border-radius: 25px; color:var(--accent); font-weight:600; font-size:15px; cursor:pointer; text-transform: uppercase; letter-spacing: 1px;">
       ${btnText}
+    </button>
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+/* =========================================
+   WINTER NAVIGATION & DRINK FINDER (OPTION A & B)
+========================================= */
+function jumpToFoodCategory(targetId) {
+  vibrate();
+  var foodBtn = document.querySelector('.mode-btn:nth-child(1)');
+  if (foodBtn) switchMode('food', foodBtn);
+  var menuTab = document.querySelector('.nav-btn-food[onclick*="s_temp"]');
+  if (menuTab) showCategory('s_temp', menuTab, 'food');
+
+  setTimeout(function () {
+    updateFoodStickyOffset();
+    var el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 120);
+}
+
+function jumpToSectionPill(targetId, pillEl) {
+  vibrate();
+  updateFoodStickyOffset();
+  var pills = document.querySelectorAll('.food-jump-pill');
+  pills.forEach(function (p) { p.classList.remove('active'); });
+  if (pillEl) {
+    pillEl.classList.add('active');
+    pillEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+  var target = document.getElementById(targetId);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function updateFoodStickyOffset() {
+  var navFood = document.getElementById('nav-food');
+  if (navFood && navFood.offsetHeight > 0) {
+    document.documentElement.style.setProperty('--nav-h', navFood.offsetHeight + 'px');
+  }
+}
+
+function initFoodJumpBar() {
+  updateFoodStickyOffset();
+  window.addEventListener('resize', updateFoodStickyOffset);
+
+  var catIds = ['cat-appetizers', 'cat-salads', 'cat-pasta', 'cat-pizzas', 'cat-mains', 'cat-psomakia', 'cat-burgers', 'cat-desserts'];
+  var ticking = false;
+
+  window.addEventListener('scroll', function () {
+    var sTemp = document.getElementById('s_temp');
+    if (!sTemp || !sTemp.classList.contains('active')) return;
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var navFood = document.getElementById('nav-food');
+      var jumpBar = document.getElementById('foodJumpBar');
+      var offset = (navFood ? navFood.offsetHeight : 54) + (jumpBar ? jumpBar.offsetHeight : 52) + 24;
+
+      var activeId = catIds[0];
+      for (var i = 0; i < catIds.length; i++) {
+        var el = document.getElementById(catIds[i]);
+        if (el) {
+          var top = el.getBoundingClientRect().top;
+          if (top <= offset) {
+            activeId = catIds[i];
+          }
+        }
+      }
+
+      var pills = document.querySelectorAll('.food-jump-pill');
+      pills.forEach(function (p) {
+        var isMatch = p.getAttribute('data-cat') === activeId;
+        if (isMatch && !p.classList.contains('active')) {
+          p.classList.add('active');
+          if (jumpBar) {
+            var left = p.offsetLeft - (jumpBar.clientWidth / 2) + (p.offsetWidth / 2);
+            jumpBar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+          }
+        } else if (!isMatch) {
+          p.classList.remove('active');
+        }
+      });
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
+function jumpToDrinkCategory(catId) {
+  vibrate();
+  closeWinterQuiz();
+  var drinksBtn = document.querySelector('.mode-btn:nth-child(2)');
+  if (drinksBtn) switchMode('drinks', drinksBtn);
+  var tabBtn = document.querySelector(`.nav-btn-drinks[onclick*="'${catId}'"]`);
+  if (tabBtn) showCategory(catId, tabBtn, 'drinks');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const winterQuizQuestions = [
+  {
+    el: "Τι διάθεση έχετε σήμερα;",
+    en: "What kind of vibe are you in the mood for?",
+    de: "Worauf haben Sie heute Lust?",
+    fr: "De quoi avez-vous envie aujourd'hui ?",
+    it: "Che atmosfera preferisci oggi?",
+    options: [
+      { id: "wine", el: "Εκλεκτό κρασί για την παρέα", en: "Fine Greek wine", de: "Erlesener griechischer Wein", fr: "Un bon vin grec", it: "Vino greco selezionato" },
+      { id: "warm", el: "Ζεστό & βελούδινο ρόφημα καφέ", en: "Warm & cozy coffee", de: "Warmer & gemütlicher Kaffee", fr: "Un café chaud et réconfortant", it: "Un caffè caldo e avvolgente" },
+      { id: "sparkling", el: "Αφρώδες ή πιο γλυκό ποτήρι", en: "Sparkling or semi-sweet", de: "Prickelnd oder lieblich", fr: "Pétillant ou doux", it: "Frizzante o amabile" }
+    ]
+  },
+  {
+    el: "Τι γευστικό προφίλ προτιμάτε;",
+    en: "Which flavor profile sounds best?",
+    de: "Welches Geschmacksprofil gefällt Ihnen?",
+    fr: "Quel profil de saveur préférez-vous ?",
+    it: "Quale profilo di gusto preferisci?",
+    options: [
+      { id: "rich", el: "Πλούσιο & έντονο", en: "Rich & full-bodied", de: "Kräftig & vollmundig", fr: "Riche & corsé", it: "Ricco e corposo" },
+      { id: "crisp", el: "Αρωματικό & ισορροπημένο", en: "Aromatic & balanced", de: "Aromatisch & ausgewogen", fr: "Aromatique & équilibré", it: "Aromatico ed equilibrato" },
+      { id: "sweet", el: "Γλυκό & απαλό", en: "Sweet & velvety", de: "Süß & samtig", fr: "Doux & velouté", it: "Dolce e vellutato" }
+    ]
+  },
+  {
+    el: "Με τι θα το συνδυάσετε;",
+    en: "What are you pairing it with?",
+    de: "Womit möchten Sie es kombinieren?",
+    fr: "Avec quoi l'accompagnez-vous ?",
+    it: "Con cosa lo abbini?",
+    options: [
+      { id: "grill", el: "Κρεατικά σχάρας & Burgers", en: "Grill dishes & Burgers", de: "Grillgerichte & Burger", fr: "Grillades & Burgers", it: "Grigliate & Burger" },
+      { id: "pasta", el: "Ζυμαρικά, πίτσα ή σαλάτα", en: "Pasta, pizza or salad", de: "Pasta, Pizza oder Salat", fr: "Pâtes, pizza ou salade", it: "Pasta, pizza o insalata" },
+      { id: "dessert", el: "Μόνο του ή με γλυκό", en: "On its own or with dessert", de: "Pur oder zum Dessert", fr: "Seul ou avec un dessert", it: "Da solo o con un dolce" }
+    ]
+  }
+];
+
+const winterDrinkCatalog = [
+  {
+    catId: 'd2',
+    name: 'Κτήμα Γεροβασιλείου · Ερυθρός',
+    nameEn: 'Gerovassiliou Estate · Red',
+    nameDe: 'Weingut Gerovassiliou · Rot',
+    nameFr: 'Domaine Gerovassiliou · Rouge',
+    nameIt: 'Tenuta Gerovassiliou · Rosso',
+    vibe: ['wine'],
+    profile: ['rich'],
+    pairing: ['grill', 'pasta'],
+    tagEl: 'Syrah · Merlot · Λημνιό',
+    tagEn: 'Syrah · Merlot · Limnio',
+    tagDe: 'Syrah · Merlot · Limnio',
+    tagFr: 'Syrah · Merlot · Limnio',
+    tagIt: 'Syrah · Merlot · Limnio',
+    price: '33.00',
+    descEl: 'Βελούδινο ερυθρό από την Επανομή — ιδανικό με Tomahawk, μπιφτέκια σχάρας & Truffle Burger.',
+    descEn: 'Velvety red from Epanomi — ideal with Tomahawk steak, grilled patties & Truffle Burger.',
+    descDe: 'Samtiger Rotwein aus Epanomi — ideal zu Tomahawk, Grillgerichten & Truffle Burger.',
+    descFr: 'Rouge velouté d\'Epanomi — idéal avec Tomahawk, grillades et Truffle Burger.',
+    descIt: 'Rosso vellutato di Epanomi — ideale con Tomahawk, grigliate e Truffle Burger.'
+  },
+  {
+    catId: 'd2',
+    name: 'Κτήμα Κυρ Γιάννη · Παράγκα Ερυθρό',
+    nameEn: 'Kyr Yianni Estate · Paraga Red',
+    nameDe: 'Weingut Kyr Yianni · Paraga Rot',
+    nameFr: 'Domaine Kyr Yianni · Paraga Rouge',
+    nameIt: 'Tenuta Kyr Yianni · Paraga Rosso',
+    vibe: ['wine'],
+    profile: ['rich', 'crisp'],
+    pairing: ['grill', 'pasta'],
+    tagEl: 'Ξηρό Ερυθρό · Νάουσα (Ποτήρι / Φιάλη)',
+    tagEn: 'Dry Red · Naoussa (Glass / Bottle)',
+    tagDe: 'Trockener Rotwein · Naoussa (Glas / Flasche)',
+    tagFr: 'Rouge Sec · Naoussa (Verre / Bouteille)',
+    tagIt: 'Rosso Secco · Naoussa (Calice / Bottiglia)',
+    price: '6.00 | 24.00',
+    descEl: 'Ζουμερό και ισορροπημένο ερυθρό από τη Νάουσα, ταιριάζει υπέροχα με πίτσες, μπολονέζ & σουβλάκι.',
+    descEn: 'Vibrant and balanced red from Naoussa, great with pizzas, bolognese & souvlaki.',
+    descDe: 'Lebendiger Rotwein aus Naoussa, perfekt zu Pizza, Bolognese & Souvlaki.',
+    descFr: 'Rouge équilibré de Naoussa, parfait avec pizzas, bolognaise & souvlaki.',
+    descIt: 'Rosso equilibrato di Naoussa, ottimo con pizze, bolognese e souvlaki.'
+  },
+  {
+    catId: 'd2',
+    name: 'Οινοποιείο Σκευοφύλακα · Καρυδιές',
+    nameEn: 'Skevofilakas Winery · Karydies',
+    nameDe: 'Weingut Skevofilakas · Karydies',
+    nameFr: 'Domaine Skevofilakas · Karydies',
+    nameIt: 'Cantina Skevofilakas · Karydies',
+    vibe: ['wine'],
+    profile: ['crisp'],
+    pairing: ['pasta', 'grill'],
+    tagEl: 'Ασύρτικο · Κως (Ποτήρι / Φιάλη)',
+    tagEn: 'Assyrtiko · Kos (Glass / Bottle)',
+    tagDe: 'Assyrtiko · Kos (Glas / Flasche)',
+    tagFr: 'Assyrtiko · Kos (Verre / Bouteille)',
+    tagIt: 'Assyrtiko · Kos (Calice / Bottiglia)',
+    price: '6.00 | 24.00',
+    descEl: 'Τοπικό Ασύρτικο Κω με τραγανή οξύτητα — υπέροχο με γαρίδες σαγανάκι, γαριδομακαρονάδα & σαλάτες.',
+    descEn: 'Local Kos Assyrtiko with crisp minerality — pairs beautifully with shrimp dishes & salads.',
+    descDe: 'Lokaler Assyrtiko aus Kos — herrlich zu Garnelengerichten & frischen Salaten.',
+    descFr: 'Assyrtiko local de Kos — idéal avec nos plats de crevettes et salades.',
+    descIt: 'Assyrtiko locale di Kos — perfetto con piatti di gamberi e insalate.'
+  },
+  {
+    catId: 'd2',
+    name: 'Κτήμα Μπαραφάκα · Τρεις Μάγισσες',
+    nameEn: 'Mparafakas Estate · Treis Magisses',
+    nameDe: 'Weingut Mparafakas · Treis Magisses',
+    nameFr: 'Domaine Mparafakas · Treis Magisses',
+    nameIt: 'Tenuta Mparafakas · Treis Magisses',
+    vibe: ['sparkling', 'wine'],
+    profile: ['sweet', 'crisp'],
+    pairing: ['dessert', 'pasta'],
+    tagEl: 'Ημίγλυκο Ροζέ · Νεμέα (Ποτήρι / Φιάλη)',
+    tagEn: 'Semi-Sweet Rosé · Nemea (Glass / Bottle)',
+    tagDe: 'Lieblicher Rosé · Nemea (Glas / Flasche)',
+    tagFr: 'Rosé Moelleux · Nemea (Verre / Bouteille)',
+    tagIt: 'Rosé Semidolce · Nemea (Calice / Bottiglia)',
+    price: '6.00 | 26.00',
+    descEl: 'Αρωματικό ημίγλυκο ροζέ με φρουτώδεις νότες, ιδανικό για χαλαρή παρέα ή με γλυκά.',
+    descEn: 'Aromatic semi-sweet rosé with soft fruit notes, perfect on its own or with desserts.',
+    descDe: 'Aromatischer lieblicher Rosé mit Fruchtnoten, ideal pur oder zum Dessert.',
+    descFr: 'Rosé moelleux aromatique aux notes fruitées, idéal seul ou avec un dessert.',
+    descIt: 'Rosé semidolce aromatico e fruttato, perfetto da solo o con i dolci.'
+  },
+  {
+    catId: 'd2',
+    name: 'Prosecco Λευκό / Μοσχάτο Ροζέ',
+    nameEn: 'Prosecco White / Moschato Rosé',
+    nameDe: 'Prosecco Weiß / Moschato Rosé',
+    nameFr: 'Prosecco Blanc / Moscato Rosé',
+    nameIt: 'Prosecco Bianco / Moscato Rosa',
+    vibe: ['sparkling'],
+    profile: ['crisp', 'sweet'],
+    pairing: ['dessert', 'pasta'],
+    tagEl: 'Αφρώδες Κρασί (Ποτήρι / Φιάλη)',
+    tagEn: 'Sparkling Wine (Glass / Bottle)',
+    tagDe: 'Schaumwein (Glas / Flasche)',
+    tagFr: 'Vin Mousseux (Verre / Bouteille)',
+    tagIt: 'Spumante (Calice / Bottiglia)',
+    price: '6.00 | 20.00',
+    descEl: 'Κομψές φυσαλίδες για ξεχωριστές χειμωνιάτικες στιγμές με την παρέα.',
+    descEn: 'Crisp, festive bubbles for cozy celebrations or lighter bites.',
+    descDe: 'Feine Perlage für besondere Wintermomente und leichte Gerichte.',
+    descFr: 'Bulles fines et festives pour vos soirées d\'hiver.',
+    descIt: 'Bollicine eleganti per brindare alle sere d\'inverno.'
+  },
+  {
+    catId: 'd5',
+    name: 'Ιρλανδέζικος Καφές (Irish Coffee)',
+    nameEn: 'Irish Coffee',
+    nameDe: 'Irish Coffee',
+    nameFr: 'Café Irlandais',
+    nameIt: 'Caffè Irlandese',
+    vibe: ['warm'],
+    profile: ['rich', 'sweet'],
+    pairing: ['dessert'],
+    tagEl: 'Ζεστό Signature Ρόφημα',
+    tagEn: 'Warm Signature Coffee',
+    tagDe: 'Warmer Signature-Kaffee',
+    tagFr: 'Café Chaud Signature',
+    tagIt: 'Caffè Caldo Signature',
+    price: '6.00',
+    descEl: 'Ο απόλυτος χειμωνιάτικος καφές που ζεσταίνει αμέσως, ιδανικός μετά το φαγητό.',
+    descEn: 'The ultimate winter warmer — rich coffee with a smooth, comforting finish.',
+    descDe: 'Der ultimative Winterwärmer — aromatischer Kaffee mit wohltuendem Finish.',
+    descFr: 'Le grand classique chaleureux de l\'hiver, idéal après le repas.',
+    descIt: 'Il classico caffè caldo invernale, perfetto per scaldare la serata.'
+  },
+  {
+    catId: 'd5',
+    name: 'Mochaccino Vescovi',
+    nameEn: 'Vescovi Mochaccino',
+    nameDe: 'Vescovi Mochaccino',
+    nameFr: 'Mochaccino Vescovi',
+    nameIt: 'Mochaccino Vescovi',
+    vibe: ['warm'],
+    profile: ['sweet', 'rich'],
+    pairing: ['dessert'],
+    tagEl: '100% Arabica & Σοκολάτα',
+    tagEn: '100% Arabica & Chocolate',
+    tagDe: '100% Arabica & Schokolade',
+    tagFr: '100% Arabica & Chocolat',
+    tagIt: '100% Arabica & Cioccolato',
+    price: '5.00',
+    descEl: 'Πλούσιος ιταλικός Vescovi espresso συνδυασμένος με βελούδινη σοκολάτα.',
+    descEn: 'Rich Italian Vescovi espresso blended with velvety chocolate.',
+    descDe: 'Kräftiger italienischer Vescovi-Espresso mit samtiger Schokolade.',
+    descFr: 'Espresso italien Vescovi 100% Arabica marié au chocolat velouté.',
+    descIt: 'Ricco espresso italiano Vescovi unito a vellutato cioccolato.'
+  },
+  {
+    catId: 'd5',
+    name: 'Vescovi Καπουτσίνο / Λάτε Ζεστό',
+    nameEn: 'Vescovi Cappuccino / Hot Latte',
+    nameDe: 'Vescovi Cappuccino / Warmer Latte',
+    nameFr: 'Cappuccino / Latte Chaud Vescovi',
+    nameIt: 'Cappuccino / Latte Caldo Vescovi',
+    vibe: ['warm'],
+    profile: ['crisp', 'rich'],
+    pairing: ['dessert'],
+    tagEl: 'Ιταλικός Εσπρέσσο Grani d\'Oro',
+    tagEn: 'Italian Espresso Grani d\'Oro',
+    tagDe: 'Italienischer Espresso Grani d\'Oro',
+    tagFr: 'Espresso Italien Grani d\'Oro',
+    tagIt: 'Espresso Italiano Grani d\'Oro',
+    price: '3.50 | 4.00',
+    descEl: 'Κρεμώδες αφρόγαλα και 100% Arabica Vescovi — δοκιμάστε με σιρόπι βανίλιας ή φουντουκιού (+0.50€).',
+    descEn: 'Silky steamed milk & 100% Arabica Vescovi — try adding vanilla or hazelnut syrup (+0.50€).',
+    descDe: 'Cremiger Milchschaum & 100% Arabica Vescovi — auch mit Vanille- oder Haselnusssirup (+0.50€).',
+    descFr: 'Mousse onctueuse & 100% Arabica Vescovi — essayez avec sirop vanille ou noisette (+0.50€).',
+    descIt: 'Latte cremoso & 100% Arabica Vescovi — ottimo con sciroppo alla vaniglia o nocciola (+0.50€).'
+  }
+];
+
+let currentWinterStep = 0;
+let winterQuizAnswers = {};
+
+function openWinterQuiz() {
+  vibrate();
+  currentWinterStep = 0;
+  winterQuizAnswers = {};
+  const progressContainer = document.getElementById('winter-quiz-progress');
+  if (progressContainer) progressContainer.style.display = 'flex';
+  updateWinterProgressDots();
+  renderWinterQuizStep();
+  document.getElementById('winter-quiz-modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeWinterQuiz() {
+  const modal = document.getElementById('winter-quiz-modal');
+  if (modal) modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function updateWinterProgressDots() {
+  for (let i = 0; i < 3; i++) {
+    const dot = document.getElementById(`winter-dot-${i}`);
+    if (dot) {
+      if (i < currentWinterStep) {
+        dot.style.background = 'var(--accent)';
+        dot.style.opacity = '1';
+      } else if (i === currentWinterStep) {
+        dot.style.background = 'var(--br)';
+        dot.style.opacity = '1';
+      } else {
+        dot.style.background = 'var(--muted)';
+        dot.style.opacity = '0.5';
+      }
+    }
+  }
+}
+
+function renderWinterQuizStep() {
+  const container = document.getElementById('winter-quiz-step-container');
+  const lang = document.body.getAttribute('data-lang') || 'el';
+  container.innerHTML = '';
+
+  if (currentWinterStep < winterQuizQuestions.length) {
+    const q = winterQuizQuestions[currentWinterStep];
+    const questionText = q[lang] || q.el || q.en;
+
+    let html = `<div class="quiz-step active" style="animation: fadeInStep 0.3s ease forwards;">
+                  <div class="quiz-question">${questionText}</div>
+                  <div class="quiz-options">`;
+
+    q.options.forEach(opt => {
+      const optText = opt[lang] || opt.el || opt.en;
+      html += `<div class="quiz-option" onclick="selectWinterQuizOption('${opt.id}', this)">${optText}</div>`;
+    });
+
+    html += `</div></div>`;
+    container.innerHTML = html;
+  } else {
+    const progressContainer = document.getElementById('winter-quiz-progress');
+    if (progressContainer) progressContainer.style.display = 'none';
+
+    const loadingMap = {
+      el: 'Ετοιμάζουμε την πρότασή μας...',
+      en: 'Curating your winter pairing...',
+      de: 'Ihre Winter-Empfehlung wird vorbereitet...',
+      fr: 'Préparation de votre sélection d\'hiver...',
+      it: 'Prepariamo il tuo abbinamento invernale...'
+    };
+
+    container.innerHTML = `
+      <div class="quiz-loading" style="animation: fadeInStep 0.3s ease forwards;">
+        <i class="fa-solid fa-wine-glass quiz-loading-icon"></i>
+        <div style="font-weight:600; color:var(--dark); margin-top: 10px;">${loadingMap[lang] || loadingMap.el}</div>
+      </div>
+    `;
+    setTimeout(showWinterQuizResult, 900);
+  }
+}
+
+function selectWinterQuizOption(value, el) {
+  vibrate();
+  el.style.background = 'var(--accent)';
+  el.style.color = '#fff';
+  el.style.borderColor = 'var(--accent)';
+  winterQuizAnswers[`step${currentWinterStep}`] = value;
+
+  setTimeout(() => {
+    currentWinterStep++;
+    updateWinterProgressDots();
+    renderWinterQuizStep();
+  }, 180);
+}
+
+function showWinterQuizResult() {
+  const lang = document.body.getAttribute('data-lang') || 'el';
+  const container = document.getElementById('winter-quiz-step-container');
+  const suffix = lang.charAt(0).toUpperCase() + lang.slice(1);
+
+  const scored = winterDrinkCatalog.map(item => {
+    let score = 0;
+    if (item.vibe.includes(winterQuizAnswers.step0)) score += 4;
+    if (item.profile.includes(winterQuizAnswers.step1)) score += 3;
+    if (item.pairing.includes(winterQuizAnswers.step2)) score += 2;
+    return Object.assign({}, item, { _score: score });
+  }).sort((a, b) => b._score - a._score).slice(0, 3);
+
+  const headerMap = {
+    el: 'Οι Κορυφαίες Χειμερινές Επιλογές σας',
+    en: 'Your Top Winter Pairings',
+    de: 'Ihre besten Winter-Empfehlungen',
+    fr: 'Vos Meilleurs Accords d\'Hiver',
+    it: 'I Tuoi Migliori Abbinamenti Invernali'
+  };
+  const viewMenuMap = {
+    el: 'Δείτε στον Κατάλογο',
+    en: 'View in Menu',
+    de: 'Im Menü ansehen',
+    fr: 'Voir au Menu',
+    it: 'Vedi nel Menu'
+  };
+  const restartMap = {
+    el: 'Νέα Αναζήτηση',
+    en: 'Try Again',
+    de: 'Neu starten',
+    fr: 'Recommencer',
+    it: 'Ricomincia'
+  };
+
+  let html = `<div style="animation: fadeInStep 0.45s ease forwards;">
+    <div style="font-size: 15px; color: var(--muted); margin-bottom: 14px; text-align: center;">
+      ${headerMap[lang] || headerMap.el}
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; max-height: 55vh; overflow-y: auto; padding-right: 2px;">`;
+
+  scored.forEach((item, index) => {
+    const title = lang === 'el' ? item.name : (item['name' + suffix] || item.nameEn);
+    const tag = item['tag' + suffix] || item.tagEl;
+    const desc = item['desc' + suffix] || item.descEl;
+
+    html += `
+      <div style="border: 1px solid rgba(212, 169, 106, 0.35); border-radius: 14px; padding: 14px; background: rgba(212, 169, 106, 0.06); text-align: left; position: relative;">
+        ${index === 0 ? `<div style="position: absolute; top: 10px; right: 10px; background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 9.5px; font-weight: 700; letter-spacing: 1px;">#1 PICK</div>` : ''}
+        <div style="font-size: 10px; font-weight: 700; color: var(--sub); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px; padding-right: 60px;">${tag}</div>
+        <div style="font-family: 'Literata', serif; font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+          <span>${title}</span>
+          <span style="font-family: 'Jost', sans-serif; font-size: 15px; color: var(--accent); white-space: nowrap;">€${item.price}</span>
+        </div>
+        <div style="font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-bottom: 8px;">${desc}</div>
+        <button onclick="jumpToDrinkCategory('${item.catId}')" style="background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Jost', sans-serif; letter-spacing: 0.6px; text-transform: uppercase;">
+          ${viewMenuMap[lang] || viewMenuMap.el} <i class="fa-solid fa-arrow-right" style="margin-left: 4px;"></i>
+        </button>
+      </div>
+    `;
+  });
+
+  html += `</div>
+    <button onclick="openWinterQuiz()" style="display:block; width:100%; margin-top:16px; padding:11px; background: transparent; border: 1.5px solid var(--accent); border-radius: 25px; color:var(--accent); font-weight:600; font-size:14px; cursor:pointer; text-transform: uppercase; letter-spacing: 1px;">
+      ${restartMap[lang] || restartMap.el}
     </button>
   </div>`;
 

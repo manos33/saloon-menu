@@ -737,42 +737,167 @@
     }
 
     /* Palm Leaf Decorations - wrapper approach prevents mobile scroll jump */
-    .leaf-overlay {
+    /* =========================================
+       WINTER FROST & GOLDEN-GLOW FRAME
+    ========================================= */
+    .winter-glow-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
+      box-shadow: inset 0 0 90px rgba(212, 169, 106, 0.08);
     }
 
-    .decor-leaf {
+    .winter-corner-glow {
       position: fixed;
-      width: 250px;
-      opacity: 0.1;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
       pointer-events: none;
-      mix-blend-mode: multiply;
+      filter: blur(28px);
       will-change: transform;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-    }
-    body.theme-dark .decor-leaf {
-      mix-blend-mode: screen;
-      opacity: 0.15;
-      filter: sepia(1) saturate(2.5) hue-rotate(15deg) brightness(1.2) contrast(0.95);
     }
 
-    .decor-tl {
-      top: -50px;
-      left: -50px;
-      transform: rotate(135deg) translateZ(0);
+    .winter-glow-tl {
+      top: -120px;
+      left: -110px;
+      background: radial-gradient(circle, rgba(212, 169, 106, 0.22) 0%, rgba(214, 124, 94, 0.08) 45%, transparent 72%);
     }
 
-    .decor-br {
-      right: -50px;
-      transform: rotate(-45deg) translateZ(0);
+    .winter-glow-br {
+      bottom: -130px;
+      right: -110px;
+      background: radial-gradient(circle, rgba(214, 124, 94, 0.16) 0%, rgba(212, 169, 106, 0.1) 45%, transparent 72%);
+    }
+
+    body.theme-dark .winter-glow-overlay {
+      box-shadow: inset 0 0 100px rgba(212, 169, 106, 0.06);
+    }
+
+    body.theme-dark .winter-glow-tl {
+      background: radial-gradient(circle, rgba(212, 169, 106, 0.16) 0%, rgba(224, 145, 118, 0.06) 45%, transparent 72%);
+    }
+
+    body.theme-dark .winter-glow-br {
+      background: radial-gradient(circle, rgba(224, 145, 118, 0.14) 0%, rgba(212, 169, 106, 0.06) 45%, transparent 72%);
+    }
+
+    /* =========================================
+       SUBTLE SNOWFALL LAYER & TINY TOGGLE
+    ========================================= */
+    .winter-snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+      transition: opacity 0.4s ease;
+    }
+
+    body.snow-off .winter-snow-layer {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .winter-flake {
+      position: absolute;
+      top: -24px;
+      left: 0;
+      user-select: none;
+      pointer-events: none;
+      color: rgba(178, 132, 93, 0.34);
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.85), 0 0 10px rgba(212, 169, 106, 0.25);
+      animation: winterSnowFall var(--fall-dur, 14s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+      will-change: transform, opacity;
+    }
+
+    .winter-flake.flake-dot {
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(212, 169, 106, 0.45) 65%, transparent 100%);
+      box-shadow: 0 0 8px rgba(212, 169, 106, 0.28);
+      text-shadow: none;
+    }
+
+    body.theme-dark .winter-flake {
+      color: rgba(255, 249, 240, 0.34);
+      text-shadow: 0 0 8px rgba(255, 249, 240, 0.28);
+    }
+
+    body.theme-dark .winter-flake.flake-dot {
+      background: radial-gradient(circle, rgba(255, 249, 240, 0.75) 0%, rgba(212, 169, 106, 0.25) 70%, transparent 100%);
+      box-shadow: 0 0 8px rgba(255, 249, 240, 0.2);
+    }
+
+    @keyframes winterSnowFall {
+      0% {
+        transform: translate3d(0, -24px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: var(--flake-op, 0.28);
+      }
+      50% {
+        transform: translate3d(var(--sway-x, 18px), 52vh, 0) rotate(180deg);
+      }
+      90% {
+        opacity: var(--flake-op, 0.28);
+      }
+      100% {
+        transform: translate3d(calc(var(--sway-x, 18px) * -0.6), 106vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .snow-toggle-btn {
+      position: fixed;
+      bottom: 142px;
+      left: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(214, 124, 94, 0.38);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 999;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 16px;
+    }
+
+    .snow-toggle-btn.active {
+      color: var(--accent);
+      border-color: rgba(214, 124, 94, 0.55);
+      box-shadow: 0 4px 15px rgba(214, 124, 94, 0.18);
+    }
+
+    .snow-toggle-btn:not(.active) {
+      opacity: 0.55;
+    }
+
+    .snow-toggle-btn:active {
+      transform: scale(0.9);
+    }
+
+    body.theme-dark .snow-toggle-btn {
+      background: rgba(28, 21, 18, 0.85);
+      border-color: rgba(224, 145, 118, 0.38);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .winter-flake,
+      .splash-snow span {
+        animation: none !important;
+        display: none !important;
+      }
     }
 
     /* Announcement Banner */
@@ -1408,40 +1533,93 @@
       opacity: 0;
       animation: splashPulse 2s infinite, splashFadeUp 1s ease forwards 1.8s;
     }
-    .splash-view {
+    .splash-winter-sub {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--accent);
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+    .splash-snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .splash-snow span {
+      position: absolute;
+      top: -12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(212, 169, 106, 0.45));
+      opacity: 0.35;
+      animation: splashSnowFall 7s linear infinite;
+    }
+    .splash-snow span:nth-child(1) { left: 8%; animation-delay: -1s; animation-duration: 6.5s; }
+    .splash-snow span:nth-child(2) { left: 17%; width: 4px; height: 4px; animation-delay: -3.2s; animation-duration: 7.5s; }
+    .splash-snow span:nth-child(3) { left: 26%; animation-delay: -2s; animation-duration: 5.8s; }
+    .splash-snow span:nth-child(4) { left: 35%; width: 5px; height: 5px; animation-delay: -4.5s; animation-duration: 7.2s; }
+    .splash-snow span:nth-child(5) { left: 45%; width: 4px; height: 4px; animation-delay: -0.6s; animation-duration: 6.8s; }
+    .splash-snow span:nth-child(6) { left: 54%; animation-delay: -2.8s; animation-duration: 6.2s; }
+    .splash-snow span:nth-child(7) { left: 63%; width: 5px; height: 5px; animation-delay: -4s; animation-duration: 7.8s; }
+    .splash-snow span:nth-child(8) { left: 72%; width: 4px; height: 4px; animation-delay: -1.4s; animation-duration: 6.4s; }
+    .splash-snow span:nth-child(9) { left: 81%; animation-delay: -3.6s; animation-duration: 7s; }
+    .splash-snow span:nth-child(10) { left: 89%; width: 5px; height: 5px; animation-delay: -2.2s; animation-duration: 6.1s; }
+    .splash-snow span:nth-child(11) { left: 13%; width: 3px; height: 3px; animation-delay: -5s; animation-duration: 8s; }
+    .splash-snow span:nth-child(12) { left: 68%; width: 3px; height: 3px; animation-delay: -5.5s; animation-duration: 7.4s; }
+    @keyframes splashSnowFall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(105vh) translateX(18px); opacity: 0; }
+    }
+    .splash-winter-horizon {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 200px;
-      overflow: hidden; 
+      height: 180px;
+      overflow: hidden;
       z-index: 1;
+      pointer-events: none;
     }
-    .splash-water {
+    .splash-glow-orb {
       position: absolute;
-      background: rgba(230, 216, 195, 0.5); /* --dark-sand */
-      width: 250vw;
-      height: 250vw;
-      left: -75vw;
-      top: 90px;
-      border-radius: 40%;
-      animation: tideRot 14s infinite linear;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130vw;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(212, 169, 106, 0.25) 0%, rgba(214, 124, 94, 0.12) 42%, transparent 72%);
+      filter: blur(18px);
     }
-    .splash-water:nth-child(2) {
-      background: rgba(245, 235, 221, 0.85); /* --sand */
-      top: 110px;
-      border-radius: 43%;
-      animation: tideRot 17s infinite linear;
+    .splash-frost-hill {
+      position: absolute;
+      left: -15vw;
+      width: 130vw;
+      height: 150px;
+      border-radius: 50% 50% 0 0;
     }
-    .splash-water:nth-child(3) {
-      background: rgba(139, 94, 60, 0.1); 
-      top: 130px;
-      border-radius: 45%;
-      animation: tideRot 20s infinite linear;
+    .splash-frost-hill-1 {
+      bottom: -68px;
+      background: linear-gradient(180deg, rgba(245, 235, 221, 0.85), rgba(230, 216, 195, 0.45));
+      border-top: 1px solid rgba(212, 169, 106, 0.35);
     }
-    @keyframes tideRot {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    .splash-frost-hill-2 {
+      bottom: -85px;
+      left: -5vw;
+      background: linear-gradient(180deg, rgba(255, 249, 240, 0.9), rgba(245, 235, 221, 0.65));
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    body.theme-dark .splash-frost-hill-1 {
+      background: linear-gradient(180deg, rgba(61, 38, 22, 0.65), rgba(28, 21, 18, 0.45));
+      border-top-color: rgba(212, 169, 106, 0.25);
+    }
+    body.theme-dark .splash-frost-hill-2 {
+      background: linear-gradient(180deg, rgba(44, 26, 14, 0.85), rgba(28, 21, 18, 0.9));
+      border-top-color: rgba(212, 169, 106, 0.2);
     }
     /* Keyframes cleaned up */
     @keyframes splashPulse {
@@ -1518,7 +1696,7 @@
     /* Swipe Gestures CSS */
     .sec-wrapper {
       position: relative;
-      overflow: hidden; /* Contains slides */
+      overflow-x: clip; /* Clips horizontal slide animations without breaking position:sticky */
     }
     .sec.slide-out-left {
       animation: slideOutLeft 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
@@ -2183,4 +2361,603 @@ body.theme-dark .badge-olive {
 /* Floating Feedback Button Hidden */
 .floating-feedback-btn {
   display: none !important;
+}
+
+/* =========================================
+   WINTER EDITION TYPOGRAPHY
+========================================= */
+.winter-edition-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 8px auto 0;
+  padding: 2px 6px;
+}
+
+.winter-edition-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
+  color: var(--br);
+}
+
+.winter-edition-badge i {
+  font-size: 9px;
+  color: var(--accent);
+  opacity: 0.75;
+  animation: winterSpin 16s linear infinite;
+}
+
+.winter-line {
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 124, 94, 0.45), transparent);
+}
+
+@keyframes winterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+body.theme-dark .winter-edition-text {
+  color: var(--sub);
+}
+
+/* =========================================
+   DISCOVER OPTION A: WINTER SIP FINDER CARD
+========================================= */
+.winter-finder-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(214, 124, 94, 0.12), rgba(212, 169, 106, 0.12));
+  border: 1px solid rgba(214, 124, 94, 0.45);
+  box-shadow: 0 8px 24px rgba(139, 94, 60, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.winter-finder-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: quizShimmer 4.5s infinite linear;
+  pointer-events: none;
+}
+
+.winter-finder-card:active {
+  transform: scale(0.98);
+}
+
+.winter-finder-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--br));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(214, 124, 94, 0.32);
+}
+
+.winter-finder-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Jost', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.winter-finder-title {
+  font-family: 'Literata', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--br);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.winter-finder-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+body.theme-dark .winter-finder-card {
+  background: linear-gradient(135deg, rgba(224, 145, 118, 0.14), rgba(44, 26, 14, 0.7));
+  border-color: rgba(224, 145, 118, 0.4);
+}
+
+body.theme-dark .quiz-content {
+  background: linear-gradient(160deg, #241710, #1c1512);
+  border: 1px solid rgba(212, 169, 106, 0.25);
+}
+
+/* =========================================
+   DISCOVER OPTION B: WINTER CHEF HIGHLIGHTS (BRIGHT & AESTHETIC)
+========================================= */
+.winter-highlights-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 24px 18px 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(145deg, #fffdf9 0%, #fbf2e6 55%, #f7ead9 100%);
+  border: 1px solid rgba(212, 169, 106, 0.38);
+  box-shadow: 0 10px 28px rgba(139, 94, 60, 0.08);
+  color: var(--dark);
+}
+
+.winter-highlights-glow {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 124, 94, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.wh-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.wh-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.wh-heading {
+  font-family: 'Literata', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--br);
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.wh-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.45;
+  position: relative;
+  z-index: 2;
+}
+
+.wh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.wh-tile {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(212, 169, 106, 0.3);
+  border-radius: 16px;
+  padding: 13px 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(139, 94, 60, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wh-tile:active {
+  transform: scale(0.97);
+  border-color: rgba(214, 124, 94, 0.55);
+  box-shadow: 0 6px 16px rgba(214, 124, 94, 0.14);
+}
+
+.wh-tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.wh-tile-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(214, 124, 94, 0.12);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.wh-tile-price {
+  font-family: 'Literata', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.wh-tile-name {
+  font-family: 'Literata', serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.25;
+}
+
+.wh-tile-note {
+  font-family: 'Jost', sans-serif;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.wh-cta {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), #e58766);
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(214, 124, 94, 0.28);
+  transition: transform 0.2s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.wh-cta:active {
+  transform: scale(0.98);
+}
+
+body.theme-dark .winter-highlights-card {
+  background: linear-gradient(145deg, var(--sand), var(--cream));
+  border-color: rgba(212, 169, 106, 0.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+body.theme-dark .wh-tile {
+  background: rgba(255, 249, 240, 0.05);
+  border-color: rgba(212, 169, 106, 0.2);
+  box-shadow: none;
+}
+
+body.theme-dark .wh-heading {
+  color: var(--sub);
+}
+
+body.theme-dark .wh-tile-name {
+  color: var(--dark);
+}
+
+/* =========================================
+   STICKY FOOD CATEGORY JUMP BAR
+========================================= */
+.food-jump-bar {
+  position: sticky;
+  top: var(--nav-h, 54px);
+  z-index: 90;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -20px 18px;
+  padding: 10px 20px;
+  background: rgba(255, 249, 240, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 169, 106, 0.28);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.food-jump-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.food-jump-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--br);
+  background: var(--sand);
+  border: 1px solid var(--dark-sand);
+  padding: 6px 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.food-jump-pill i {
+  color: var(--accent);
+  font-size: 11px;
+  transition: color 0.2s ease;
+}
+
+.food-jump-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(214, 124, 94, 0.28);
+}
+
+.food-jump-pill.active i {
+  color: #fff;
+}
+
+body.theme-dark .food-jump-bar {
+  background: rgba(28, 21, 18, 0.92);
+  border-bottom-color: rgba(212, 169, 106, 0.2);
+}
+
+body.theme-dark .food-jump-pill {
+  background: var(--sand);
+  border-color: rgba(212, 169, 106, 0.22);
+  color: var(--sub);
+}
+
+body.theme-dark .food-jump-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* =========================================
+   COMPACT 2-COLUMN STARTERS (MEZE) GRID
+========================================= */
+.appetizers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.appetizers-grid .item.appetizer-card {
+  margin-bottom: 0;
+  padding: 12px 12px 11px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(212, 169, 106, 0.3);
+  box-shadow: 0 3px 10px rgba(139, 94, 60, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.appetizers-grid .item.appetizer-card .item-header {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+}
+
+.appetizers-grid .item.appetizer-card .item-title {
+  font-size: 14.5px;
+  line-height: 1.28;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.appetizers-grid .item.appetizer-card .item-price {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--accent);
+  top: 0;
+  align-self: flex-end;
+}
+
+.appetizers-grid .item.appetizer-card.appetizer-card-wide {
+  grid-column: 1 / -1;
+  padding: 13px 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(245, 235, 221, 0.55));
+}
+
+.appetizers-grid .item.appetizer-card.appetizer-card-wide .item-header {
+  flex-direction: row;
+  align-items: center;
+}
+
+.appetizers-grid .item.appetizer-card.appetizer-card-wide .item-price {
+  align-self: center;
+  font-size: 17px;
+}
+
+body.theme-dark .appetizers-grid .item.appetizer-card {
+  background: var(--sand);
+  border-color: rgba(212, 169, 106, 0.22);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+body.theme-dark .appetizers-grid .item.appetizer-card.appetizer-card-wide {
+  background: linear-gradient(135deg, var(--sand), rgba(61, 38, 22, 0.85));
+}
+
+/* =========================================
+   PSOMAKIA (GRILL SANDWICHES) CARD DESIGN
+========================================= */
+.psomakia-card {
+  background: linear-gradient(145deg, #fffdf9 0%, #fbf2e6 100%);
+  border: 1px solid rgba(212, 169, 106, 0.36);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(139, 94, 60, 0.06);
+}
+
+.psomakia-subhead {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.psomakia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.psomakia-grid .item.psomaki-tile {
+  margin-bottom: 0;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(212, 169, 106, 0.28);
+  box-shadow: 0 3px 9px rgba(139, 94, 60, 0.04);
+}
+
+.psomakia-grid .item.psomaki-tile .item-header {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  height: 100%;
+}
+
+.psomakia-grid .item.psomaki-tile .item-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--dark);
+}
+
+.psomakia-grid .item.psomaki-tile .item-price {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--accent);
+  top: 0;
+  align-self: flex-end;
+}
+
+.psomakia-grid .item.psomaki-tile.psomaki-wide {
+  grid-column: 1 / -1;
+}
+
+.psomakia-grid .item.psomaki-tile.psomaki-wide .item-header {
+  flex-direction: row;
+  align-items: center;
+}
+
+.psomakia-grid .item.psomaki-tile.psomaki-wide .item-price {
+  align-self: center;
+  font-size: 16.5px;
+}
+
+.psomakia-toppings {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(212, 169, 106, 0.45);
+}
+
+.psomakia-toppings-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--br);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.psomakia-toppings-label i {
+  color: var(--accent);
+}
+
+.psomakia-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.psomakia-chip {
+  font-family: 'Jost', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--br);
+  background: rgba(214, 124, 94, 0.08);
+  border: 1px solid rgba(214, 124, 94, 0.22);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+body.theme-dark .psomakia-card {
+  background: linear-gradient(145deg, var(--sand), var(--cream));
+  border-color: rgba(212, 169, 106, 0.24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+body.theme-dark .psomakia-grid .item.psomaki-tile {
+  background: rgba(255, 249, 240, 0.05);
+  border-color: rgba(212, 169, 106, 0.22);
+  box-shadow: none;
+}
+
+body.theme-dark .psomakia-toppings-label,
+body.theme-dark .psomakia-chip {
+  color: var(--sub);
+}
+
+body.theme-dark .psomakia-chip {
+  background: rgba(224, 145, 118, 0.12);
+  border-color: rgba(224, 145, 118, 0.28);
 }

@@ -42,6 +42,10 @@
 
   <!-- SPLASH SCREEN -->
   <div id="splash-screen" class="splash-screen">
+    <div class="splash-snow" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
     <div class="splash-content">
       <div class="splash-welcome">Welcome to</div>
       <div class="splash-logo">
@@ -56,23 +60,31 @@
         </svg>
         O N
       </div>
+      <div class="splash-winter-sub">Winter Edition</div>
     </div>
-    <div class="splash-view">
-      <div class="splash-water"></div>
-      <div class="splash-water"></div>
-      <div class="splash-water"></div>
+    <div class="splash-winter-horizon">
+      <div class="splash-glow-orb"></div>
+      <div class="splash-frost-hill splash-frost-hill-1"></div>
+      <div class="splash-frost-hill splash-frost-hill-2"></div>
     </div>
-    <div class="splash-wave"></div>
   </div>
 
-  <!-- DECORATIVE LEAVES: fixed wrapper prevents mobile address-bar jump -->
-  <div class="leaf-overlay">
-    <img loading="lazy" src="palm-leaf.png" class="decor-leaf decor-tl" alt="">
-    <img loading="lazy" src="palm-leaf.png" class="decor-leaf decor-br" alt="">
+  <!-- SUBTLE WINTER FROST & GOLDEN-GLOW FRAME -->
+  <div class="winter-glow-overlay" aria-hidden="true">
+    <div class="winter-corner-glow winter-glow-tl"></div>
+    <div class="winter-corner-glow winter-glow-br"></div>
   </div>
+
+  <!-- SUBTLE SNOWFALL LAYER -->
+  <div id="winter-snow-layer" class="winter-snow-layer" aria-hidden="true"></div>
 
   <!-- HEADER -->
   <div class="mh">
+    <!-- Snow Toggle (tiny floating pill) -->
+    <button id="snow-toggle" class="snow-toggle-btn active" onclick="toggleSnow()" aria-label="Toggle Snowfall" title="Toggle Snow">
+      <i class="fa-regular fa-snowflake"></i>
+    </button>
+
     <!-- Theme Toggle -->
     <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
       <i class="fa-solid fa-moon"></i>
@@ -102,6 +114,13 @@
       </svg> O N
     </div>
     <div class="mh-sub">Beachbar &nbsp;·&nbsp; Restaurant</div>
+    <div class="winter-edition-badge">
+      <span class="winter-line"></span>
+      <i class="fa-regular fa-snowflake"></i>
+      <span class="winter-edition-text">Winter Edition</span>
+      <i class="fa-regular fa-snowflake"></i>
+      <span class="winter-line"></span>
+    </div>
 
     <div style="margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px;">
       <div
@@ -163,28 +182,28 @@
   <div class="announce-bar" id="announceBanner" style="cursor:pointer;" onclick="navigateToOffers(event)">
     <div class="announce-slides">
       <div class="announce-slide active">
-        <i class="fa-solid fa-burger"></i>
-        <span lang-el>Τα καλύτερα burgers &amp; πίτσες στην πόλη!</span>
-        <span lang-en>Best burger &amp; pizza in town!</span>
-        <span lang-de>Die besten Burger &amp; Pizza der Stadt!</span>
-        <span lang-fr>Les meilleurs burgers &amp; pizzas de la ville!</span>
-        <span lang-it>I migliori burger &amp; pizza della città!</span>
+        <i class="fa-solid fa-fire-burner"></i>
+        <span lang-el>Ζεσταθείτε με το νέο μας χειμερινό μενού — Σχάρα, Πίτσες &amp; Ζυμαρικά!</span>
+        <span lang-en>Warm up with our new Winter Menu — Grill, Pizzas &amp; Pasta!</span>
+        <span lang-de>Wärmen Sie sich mit unserem neuen Wintermenü — Grill, Pizza &amp; Pasta!</span>
+        <span lang-fr>Réchauffez-vous avec notre nouveau Menu d'Hiver — Grill, Pizzas &amp; Pâtes !</span>
+        <span lang-it>Scaldati con il nostro nuovo Menu Invernale — Griglia, Pizze &amp; Pasta!</span>
+      </div>
+      <div class="announce-slide">
+        <i class="fa-solid fa-wine-glass"></i>
+        <span lang-el>Εκλεκτά ελληνικά κρασιά &amp; ιταλικός Vescovi espresso δίπλα στη θάλασσα</span>
+        <span lang-en>Fine Greek wines &amp; Italian Vescovi espresso for cozy winter evenings</span>
+        <span lang-de>Erlesene griechische Weine &amp; italienischer Vescovi Espresso am Meer</span>
+        <span lang-fr>Vins grecs raffinés &amp; espresso italien Vescovi pour vos soirées d'hiver</span>
+        <span lang-it>Pregiati vini greci &amp; espresso italiano Vescovi per le sere d'inverno</span>
       </div>
       <div class="announce-slide">
         <i class="fa-solid fa-camera-retro"></i>
-        <span lang-el>Απαθανατίστε τις Saloon στιγμές σας!</span>
-        <span lang-en>Capture your Saloon Moments!</span>
-        <span lang-de>Halten Sie Ihre Saloon-Momente fest!</span>
-        <span lang-fr>Capturez vos moments Saloon!</span>
-        <span lang-it>Cattura i tuoi momenti Saloon!</span>
-      </div>
-      <div class="announce-slide">
-        <i class="fa-solid fa-martini-glass-citrus"></i>
-        <span lang-el>Απολαύστε το ηλιοβασίλεμα με ένα cocktail</span>
-        <span lang-en>Enjoy the sunset with a signature cocktail</span>
-        <span lang-de>Sonnenuntergang mit Cocktail genießen</span>
-        <span lang-fr>Coucher de soleil avec cocktail à savourer</span>
-        <span lang-it>Goditi il tramonto con un cocktail</span>
+        <span lang-el>Απαθανατίστε τις χειμωνιάτικες Saloon στιγμές σας!</span>
+        <span lang-en>Capture your cozy Saloon Winter Moments!</span>
+        <span lang-de>Halten Sie Ihre gemütlichen Saloon-Wintermomente fest!</span>
+        <span lang-fr>Capturez vos doux moments d'hiver au Saloon !</span>
+        <span lang-it>Cattura i tuoi momenti invernali al Saloon!</span>
       </div>
     </div>
     <button class="announce-dismiss" onclick="this.parentElement.style.display='none'" aria-label="Close">×</button>
@@ -212,7 +231,7 @@
         <i class="fa-solid fa-compass" style="margin-right:5px;"></i><span lang-el>Ανακαλύψτε</span><span
           lang-en>Discover</span><span lang-de>Entdecken</span><span lang-fr>Découvrir</span><span lang-it>Scopri</span>
       </button>
-      <button class="nav-btn nav-btn-drinks" onclick="showCategory('d1',this, 'drinks')">
+      <button class="nav-btn nav-btn-drinks" onclick="showCategory('d1',this, 'drinks')" style="display: none;">
         <i class="fa-solid fa-cocktail" style="margin-right:5px;opacity:0.8;"></i>Cocktails
       </button>
       <button class="nav-btn nav-btn-drinks" onclick="showCategory('d2',this, 'drinks')">
@@ -268,8 +287,162 @@
         <span lang-it>Esperienze <span style="font-family: 'Jost', sans-serif;">&amp;</span> Servizi</span>
       </div>
 
-      <!-- Build Your Cocktail Quiz Trigger -->
-      <div class="quiz-trigger-card" onclick="openQuizModal()">
+      <!-- OPTION A: Winter Sommelier & Warm Drinks Finder (Hidden) -->
+      <div class="winter-finder-card" onclick="openWinterQuiz()" style="display: none;">
+        <div class="winter-finder-icon">
+          <i class="fa-solid fa-wine-glass fa-beat-fade" style="--fa-animation-duration: 3.5s;"></i>
+        </div>
+        <div class="quiz-trigger-content">
+          <div class="winter-finder-pill">
+            <i class="fa-regular fa-snowflake"></i>
+            <span lang-el>Χειμερινός Οδηγός</span>
+            <span lang-en>Winter Pairing</span>
+            <span lang-de>Winter-Empfehlung</span>
+            <span lang-fr>Sélection d'Hiver</span>
+            <span lang-it>Guida Invernale</span>
+          </div>
+          <div class="winter-finder-title">
+            <span lang-el>Βρείτε το Ιδανικό σας Ποτό</span>
+            <span lang-en>Find Your Winter Sip</span>
+            <span lang-de>Finden Sie Ihr Wintergetränk</span>
+            <span lang-fr>Trouvez votre Boisson d'Hiver</span>
+            <span lang-it>Trova il tuo Drink Invernale</span>
+          </div>
+          <div class="winter-finder-desc">
+            <span lang-el>3 γρήγορες ερωτήσεις για το τέλειο ελληνικό κρασί ή ζεστό καφέ.</span>
+            <span lang-en>3 quick questions to match you with our Greek wines or cozy coffees.</span>
+            <span lang-de>3 schnelle Fragen für den perfekten griechischen Wein oder warmen Kaffee.</span>
+            <span lang-fr>3 questions rapides pour trouver votre vin grec ou café idéal.</span>
+            <span lang-it>3 rapide domande per scegliere il tuo vino greco o caffè ideale.</span>
+          </div>
+        </div>
+        <div class="quiz-trigger-arrow">
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </div>
+
+      <!-- OPTION B: Winter Chef's Highlights Showcase -->
+      <div class="winter-highlights-card">
+        <div class="winter-highlights-glow"></div>
+        <div class="wh-top-row">
+          <span class="wh-kicker">
+            <i class="fa-solid fa-fire-burner"></i>
+            <span lang-el>Επιλογές Σεφ</span>
+            <span lang-en>Winter Table</span>
+            <span lang-de>Winter-Highlights</span>
+            <span lang-fr>Table d'Hiver</span>
+            <span lang-it>Speciale Inverno</span>
+          </span>
+        </div>
+        <div class="wh-heading">
+          <span lang-el>Τα Αγαπημένα του Χειμώνα</span>
+          <span lang-en>Chef's Cozy Favorites</span>
+          <span lang-de>Unsere Winter-Favoriten</span>
+          <span lang-fr>Nos Incontournables d'Hiver</span>
+          <span lang-it>I Preferiti dell'Inverno</span>
+        </div>
+        <div class="wh-sub">
+          <span lang-el>Ζεστά πιάτα σχάρας, burgers &amp; γλυκά — πατήστε για να τα δείτε στο μενού.</span>
+          <span lang-en>Signature grills, juicy burgers &amp; warm desserts — tap to jump to the dish.</span>
+          <span lang-de>Grillspezialitäten, saftige Burger &amp; Desserts — tippen für mehr Details.</span>
+          <span lang-fr>Grillades signature, burgers &amp; desserts chauds — appuyez pour découvrir.</span>
+          <span lang-it>Grigliate, burger succosi &amp; dolci caldi — tocca per scoprire il piatto.</span>
+        </div>
+
+        <div class="wh-grid">
+          <div class="wh-tile" onclick="jumpToFoodCategory('cat-mains')">
+            <div class="wh-tile-top">
+              <div class="wh-tile-icon"><i class="fa-solid fa-fire"></i></div>
+              <div class="wh-tile-price">18.00€</div>
+            </div>
+            <div>
+              <div class="wh-tile-name">Tomahawk</div>
+              <div class="wh-tile-note">
+                <span lang-el>Με πατάτες, ρύζι &amp; πίτες</span>
+                <span lang-en>With fries, rice &amp; pitas</span>
+                <span lang-de>Mit Pommes, Reis &amp; Pita</span>
+                <span lang-fr>Frites, riz &amp; pains pita</span>
+                <span lang-it>Patatine, riso &amp; pita</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wh-tile" onclick="jumpToFoodCategory('cat-mains')">
+            <div class="wh-tile-top">
+              <div class="wh-tile-icon"><i class="fa-solid fa-users"></i></div>
+              <div class="wh-tile-price">28.00€</div>
+            </div>
+            <div>
+              <div class="wh-tile-name">
+                <span lang-el>Mix Grill για 2</span>
+                <span lang-en>Mix Grill for 2</span>
+                <span lang-de>Mix Grill für 2</span>
+                <span lang-fr>Mix Grill pour 2</span>
+                <span lang-it>Grigliata per 2</span>
+              </div>
+              <div class="wh-tile-note">
+                <span lang-el>Ιδανικό για μοίρασμα</span>
+                <span lang-en>Made for sharing</span>
+                <span lang-de>Perfekt zum Teilen</span>
+                <span lang-fr>Idéal à partager</span>
+                <span lang-it>Ideale da condividere</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wh-tile" onclick="jumpToFoodCategory('cat-burgers')">
+            <div class="wh-tile-top">
+              <div class="wh-tile-icon"><i class="fa-solid fa-burger"></i></div>
+              <div class="wh-tile-price">10.00€</div>
+            </div>
+            <div>
+              <div class="wh-tile-name">Truffle Burger</div>
+              <div class="wh-tile-note">
+                <span lang-el>Καπνιστό τυρί &amp; τρούφα</span>
+                <span lang-en>Smoked cheese &amp; truffle</span>
+                <span lang-de>Räucherkäse &amp; Trüffel</span>
+                <span lang-fr>Fromage fumé &amp; truffe</span>
+                <span lang-it>Affumicato &amp; tartufo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wh-tile" onclick="jumpToFoodCategory('cat-desserts')">
+            <div class="wh-tile-top">
+              <div class="wh-tile-icon"><i class="fa-solid fa-cake-candles"></i></div>
+              <div class="wh-tile-price">9.00€</div>
+            </div>
+            <div>
+              <div class="wh-tile-name">
+                <span lang-el>Γλυκό Καλτσόνε</span>
+                <span lang-en>Sweet Calzone</span>
+                <span lang-de>Süße Calzone</span>
+                <span lang-fr>Calzone Sucrée</span>
+                <span lang-it>Calzone Dolce</span>
+              </div>
+              <div class="wh-tile-note">
+                <span lang-el>Μπανάνα, μπισκότο &amp; σοκολάτα</span>
+                <span lang-en>Banana, biscuit &amp; chocolate</span>
+                <span lang-de>Banane, Keks &amp; Schokolade</span>
+                <span lang-fr>Banane, biscuit &amp; chocolat</span>
+                <span lang-it>Banana, biscotto &amp; cioccolato</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="wh-cta" onclick="jumpToFoodCategory('cat-appetizers')">
+          <span lang-el>Δείτε Όλο το Χειμερινό Μενού</span>
+          <span lang-en>Explore Full Winter Menu</span>
+          <span lang-de>Gesamtes Wintermenü ansehen</span>
+          <span lang-fr>Découvrir Tout le Menu d'Hiver</span>
+          <span lang-it>Scopri Tutto il Menu Invernale</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Build Your Cocktail Quiz Trigger (Hidden for Winter) -->
+      <div class="quiz-trigger-card" onclick="openQuizModal()" style="display: none;">
         <div class="quiz-trigger-icon">
           <i class="fa-solid fa-wand-magic-sparkles fa-bounce" style="--fa-animation-duration: 3s;"></i>
         </div>
@@ -438,191 +611,7 @@
         </div>
       </div>
 
-      <template>
-        <div class="cat-label">
-          <span lang-el>Happy Hour & Combos</span>
-          <span lang-en>Happy Hour & Combos</span>
-          <span lang-de>Happy Hour & Combos</span>
-          <span lang-fr>Happy Hour & Combos</span>
-          <span lang-it>Happy Hour & Combo</span>
-        </div>
-
-        <!-- Happy Hour and combos are hidden for now.-->
-        <div class="happy-hour-card">
-          <div class="hh-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
-          <div class="hh-title">Happy Hour</div>
-          <div class="hh-time">
-            <span lang-el>ΚΑΘΕ ΜΕΡΑ · 17:00 – 19:00</span>
-            <span lang-en>DAILY · 5:00 PM – 7:00 PM</span>
-            <span lang-fr>CHAQUE JOUR · 17:00 – 19:00</span>
-            <span lang-it>OGNI GIORNO · 17:00 – 19:00</span>
-          </div>
-          <div class="hh-deals">
-            <div class="hh-deal">
-              <div class="hh-deal-name">
-                <span lang-el>Ολα τα Cocktails</span>
-                <span lang-en>All Cocktails</span>
-                <span lang-fr>Tous les Cocktails</span>
-                <span lang-it>Tutti i Cocktail</span>
-              </div>
-              <div class="hh-deal-price">-30%</div>
-            </div>
-            <div class="hh-deal">
-              <div class="hh-deal-name">
-                <span lang-el>Μπύρα Barrel</span>
-                <span lang-en>Draft Beer</span>
-                <span lang-fr>Bière Pression</span>
-                <span lang-it>Birra alla Spina</span>
-              </div>
-              <div class="hh-deal-price">3.50</div>
-            </div>
-            <div class="hh-deal">
-              <div class="hh-deal-name">
-                <span lang-el>Spritz Aperol / Hugo</span>
-                <span lang-en>Aperol / Hugo Spritz</span>
-                <span lang-fr>Aperol / Hugo Spritz</span>
-                <span lang-it>Aperol / Hugo Spritz</span>
-              </div>
-              <div class="hh-deal-price">6.00</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COMING SOON CARD -->
-        <div class="coming-soon-card"
-          style="background: linear-gradient(135deg, #FF7E5F 0%, #FEB47B 100%); border-radius: 16px; padding: 30px 20px; text-align: center; margin-bottom: 24px; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(255, 126, 95, 0.4);">
-          <!-- Animated Background Elements -->
-          <div
-            style="position: absolute; top: -30px; right: -30px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%); border-radius: 50%;">
-          </div>
-          <div
-            style="position: absolute; bottom: -40px; left: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%); border-radius: 50%;">
-          </div>
-
-          <!-- Content -->
-          <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;">
-            <div
-              style="width: 60px; height: 60px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(5px); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-              <i class="fa-solid fa-wand-magic-sparkles fa-bounce"
-                style="font-size: 24px; color: #fff; --fa-animation-duration: 3s;"></i>
-            </div>
-
-            <h3
-              style="font-family: 'Literata', serif; font-size: 28px; color: #fff; font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-              <span lang-el>Σύντομα...</span>
-              <span lang-en>Coming Soon...</span>
-              <span lang-de>Bald...</span>
-              <span lang-fr>Bientôt...</span>
-              <span lang-it>In arrivo...</span>
-            </h3>
-
-            <p
-              style="font-family: 'Jost', sans-serif; font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.95); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
-              <span lang-el>Μείνετε συντονισμένοι!</span>
-              <span lang-en>Stay tuned!</span>
-              <span lang-de>Bleibt dran!</span>
-              <span lang-fr>Restez connectés !</span>
-              <span lang-it>Resta sintonizzato!</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="cat-label">
-          <span lang-el>Combos</span>
-          <span lang-en>Combos</span>
-        </div>
-
-        <!-- Combo 1 -->
-        <div class="promo-card">
-          <div class="promo-badge">
-            <span lang-el>Δημοφιλές</span>
-            <span lang-en>Popular</span>
-          </div>
-          <div class="promo-title">
-            <span lang-el>Burger <span style="font-family: 'Jost', sans-serif;">&amp;</span> Μπύρα</span>
-            <span lang-en>Burger <span style="font-family: 'Jost', sans-serif;">&amp;</span> Beer</span>
-          </div>
-          <div class="promo-subtitle">
-            <span lang-el>Οποιοδήποτε burger + μπύρα barrel 400ml</span>
-            <span lang-en>Any burger + 400ml draft beer</span>
-          </div>
-          <div class="promo-items">
-            <div class="promo-item"><i class="fa-solid fa-burger"></i> <span lang-el>Burger της επιλογής σας</span><span
-                lang-en>Any burger of your choice</span></div>
-            <div class="promo-item"><i class="fa-solid fa-beer-mug-empty"></i> <span lang-el>Μπύρα βαρέλι
-                400ml</span><span lang-en>Draft beer 400ml</span></div>
-            <div class="promo-item"><i class="fa-solid fa-french-fries"></i> <span lang-el>Πατάτες τηγανητές</span><span
-                lang-en>French fries</span></div>
-          </div>
-          <div class="promo-price-row">
-            <div class="promo-price">16.00</div>
-            <div class="promo-savings">
-              <span lang-el>Εξοικονομείτε ~€4</span>
-              <span lang-en>You save ~€4</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Combo 2 -->
-        <div class="promo-card">
-          <div class="promo-badge">
-            <span lang-el>Για 2</span>
-            <span lang-en>For 2</span>
-          </div>
-          <div class="promo-title">
-            <span lang-el>Πλατώ <span style="font-family: 'Jost', sans-serif;">&amp;</span> Κρασί</span>
-            <span lang-en>Platter <span style="font-family: 'Jost', sans-serif;">&amp;</span> Wine</span>
-          </div>
-          <div class="promo-subtitle">
-            <span lang-el>Μεικτό πλατώ + μπουκάλι κρασί της επιλογής σας</span>
-            <span lang-en>Mixed platter + bottle of wine of your choice</span>
-          </div>
-          <div class="promo-items">
-            <div class="promo-item"><i class="fa-solid fa-cheese"></i> <span lang-el>Μεικτό Πλατώ (αλλαντικά <span
-                  style="font-family: 'Jost', sans-serif;">&amp;</span>
-                τυριά)</span><span lang-en>Mixed Platter (cold cuts <span
-                  style="font-family: 'Jost', sans-serif;">&amp;</span> cheese)</span></div>
-            <div class="promo-item"><i class="fa-solid fa-wine-bottle"></i> <span lang-el>Μπουκάλι κρασί</span><span
-                lang-en>Bottle of wine</span></div>
-            <div class="promo-item"><i class="fa-solid fa-bread-slice"></i> <span lang-el>Ψωμί <span
-                  style="font-family: 'Jost', sans-serif;">&amp;</span> πίτες</span><span lang-en>Bread <span
-                  style="font-family: 'Jost', sans-serif;">&amp;</span> pitta</span></div>
-          </div>
-          <div class="promo-price-row">
-            <div class="promo-price">28.00</div>
-            <div class="promo-savings">
-              <span lang-el>Εξοικονομείτε ~€6</span>
-              <span lang-en>You save ~€6</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Combo 3 -->
-        <div class="promo-card">
-          <div class="promo-badge">Brunch</div>
-          <div class="promo-title">
-            <span lang-el>Brunch για 2</span>
-            <span lang-en>Brunch for 2</span>
-          </div>
-          <div class="promo-subtitle">
-            <span lang-el>2 πιάτα brunch + 2 καφέδες/χυμοί</span>
-            <span lang-en>2 brunch dishes + 2 coffees or juices</span>
-          </div>
-          <div class="promo-items">
-            <div class="promo-item"><i class="fa-solid fa-egg"></i> <span lang-el>2x Brunch πιάτο (επιλογή
-                σας)</span><span lang-en>2x Brunch dish (your choice)</span></div>
-            <div class="promo-item"><i class="fa-solid fa-mug-saucer"></i> <span lang-el>2x Καφές ή φρέσκος
-                χυμός</span><span lang-en>2x Coffee or fresh juice</span></div>
-          </div>
-          <div class="promo-price-row">
-            <div class="promo-price">25.00</div>
-            <div class="promo-savings">
-              <span lang-el>Εξοικονομείτε ~€5</span>
-              <span lang-en>You save ~€5</span>
-            </div>
-          </div>
-        </div>
-      </template>
+      <!-- Happy Hour & Combos template removed for Winter -->
 
       <div class="cat-label">
         <span lang-el>Πληροφορίες</span>
@@ -676,11 +665,11 @@
           </div>
           <div
             style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-top: 8px; opacity: 0.8; font-family: 'Jost', sans-serif;">
-            <span lang-el>Cocktails δίπλα στο κύμα</span>
-            <span lang-en>Cocktails by the waves</span>
-            <span lang-de>Cocktails am Meer</span>
-            <span lang-fr>Cocktails au bord de l'eau</span>
-            <span lang-it>Cocktail in riva al mare</span>
+            <span lang-el>Κρασί &amp; ζεστός καφές δίπλα στη θάλασσα</span>
+            <span lang-en>Wine &amp; warm vibes by the sea</span>
+            <span lang-de>Wein &amp; gemütliche Stimmung am Meer</span>
+            <span lang-fr>Vin &amp; douceur d'hiver au bord de la mer</span>
+            <span lang-it>Vino &amp; calde atmosfere in riva al mare</span>
           </div>
         </div>
       </div>
@@ -736,551 +725,273 @@
 
     </div>
 
-    <!-- S_TEMP: NEW TEMPORARY MENU -->
+    <!-- S_TEMP: WINTER FOOD MENU -->
     <div class="sec" id="s_temp">
       <div class="sec-title">
-        <span lang-el>Μενού</span>
-        <span lang-en>Menu</span>
-        <span lang-de>Menü</span>
-        <span lang-fr>Menu</span>
-        <span lang-it>Menu</span>
+        <span lang-el>Χειμερινό Μενού</span>
+        <span lang-en>Winter Menu</span>
+        <span lang-de>Wintermenü</span>
+        <span lang-fr>Menu d'Hiver</span>
+        <span lang-it>Menu Invernale</span>
       </div>
       <div class="sec-en">
-        <span lang-el>Όλη μέρα</span>
-        <span lang-en>All Day Menu</span>
-        <span lang-de>All-Day-Menü</span>
-        <span lang-fr>Menu Toute la Journée</span>
-        <span lang-it>Menu Tutto il Giorno</span>
+        <span lang-el>Γεύσεις Χειμώνα · Όλη μέρα</span>
+        <span lang-en>Winter Flavors · All Day Menu</span>
+        <span lang-de>Winteraromen · All-Day-Menü</span>
+        <span lang-fr>Saveurs d'Hiver · Toute la Journée</span>
+        <span lang-it>Sapori d'Inverno · Tutto il Giorno</span>
       </div>
       <div class="sec-divider"></div>
 
-      <!-- BREAKFAST SPECIALS -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
-          <i class="fa-solid fa-egg"></i>
-        </div>
-        <span>
-          <span lang-el>Πρωινές Επιλογές</span>
-          <span lang-en>Breakfast Specials</span>
-          <span lang-de>Frühstücks-Specials</span>
-          <span lang-fr>Spéciaux Petit-Déjeuner</span>
-          <span lang-it>Specialità Colazione</span>
-        </span>
-      </div>
-
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Κλασική Ομελέτα</span>
-            <span lang-en>Plain Omelette</span>
-            <span lang-de>Klassisches Omelett</span>
-            <span lang-fr>Omelette Nature</span>
-            <span lang-it>Omelette Semplice</span>
-          </div>
-          <div class="item-price">7.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Με 3 αυγά. Συνοδεύεται από φρυγανισμένο ψωμί και φρέσκια σαλάτα</span>
-          <span lang-en>With 3 eggs. Served with toasted bread and fresh salad</span>
-          <span lang-de>Mit 3 Eiern. Serviert mit getoastetem Brot und frischem Salat</span>
-          <span lang-fr>Avec 3 œufs. Servie avec du pain grillé et de la salade fraîche</span>
-          <span lang-it>Con 3 uova. Servita con pane tostato e insalata fresca</span>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Σπέσιαλ Ομελέτα</span>
-            <span lang-en>Special Omelette</span>
-            <span lang-de>Spezial-Omelett</span>
-            <span lang-fr>Omelette Spéciale</span>
-            <span lang-it>Omelette Speciale</span>
-          </div>
-          <div class="item-price">8.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Ζαμπόν, τυρί, πιπεριά. Συνοδεύεται από φρυγανισμένο ψωμί και φρέσκια σαλάτα</span>
-          <span lang-en>Ham, cheese, bell pepper. Served with toasted bread and fresh salad</span>
-          <span lang-de>Schinken, Käse, Paprika. Serviert mit getoastetem Brot und frischem Salat</span>
-          <span lang-fr>Jambon, fromage, poivron. Servie avec du pain grillé et de la salade fraîche</span>
-          <span lang-it>Prosciutto, formaggio, peperone. Servita con pane tostato e insalata fresca</span>
-        </div>
-      </div>
-
-      <!-- Beautiful OR Divider -->
-      <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin: 25px 0;">
-        <div style="flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 169, 106, 0.4));">
-        </div>
-        <div
-          style="font-family: 'Literata', serif; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 2px; text-transform: uppercase;">
-          <span lang-el>ή</span>
-          <span lang-en>or</span>
-          <span lang-de>oder</span>
-          <span lang-fr>ou</span>
-          <span lang-it>o</span>
-        </div>
-        <div style="flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212, 169, 106, 0.4), transparent);">
-        </div>
-      </div>
-
-      <!-- Continental Recommendation Box -->
-      <div
-        style="background: linear-gradient(135deg, rgba(212, 169, 106, 0.06) 0%, rgba(214, 124, 94, 0.03) 100%); border: 1px solid rgba(212, 169, 106, 0.22); border-radius: 16px; padding: 18px 20px; margin-bottom: 24px; position: relative; overflow: hidden; box-shadow: 0 6px 18px rgba(139, 94, 60, 0.03);">
-
-        <!-- Decorative background icon -->
-        <div
-          style="position: absolute; bottom: -8px; right: -8px; opacity: 0.04; pointer-events: none; transform: rotate(15deg);">
-          <i class="fa-solid fa-bread-slice" style="font-size: 70px; color: var(--accent);"></i>
-        </div>
-
-        <div style="position: relative; z-index: 2;">
-          <div
-            style="font-family: 'Literata', serif; font-size: 16px; font-weight: 700; color: var(--br); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <i class="fa-solid fa-bread-slice" style="color: var(--accent); font-size: 14px;"></i>
-              <span>
-                <span lang-el>Continental Plate <span class="vbadge">V</span></span>
-                <span lang-en>Continental Plate <span class="vbadge">V</span></span>
-                <span lang-de>Kontinentaler Frühstücksteller <span class="vbadge">V</span></span>
-                <span lang-fr>Assiette Continentale <span class="vbadge">V</span></span>
-                <span lang-it>Piatto Continentale <span class="vbadge">V</span></span>
-              </span>
-            </div>
-            <span
-              style="font-family: 'Jost', sans-serif; font-size: 16px; color: var(--accent); font-weight: 700;">6.50</span>
-          </div>
-          <div style="font-size: 12.5px; color: var(--muted); line-height: 1.45; padding-left: 22px;">
-            <span lang-el>Δύο φέτες ψωμί με βούτυρο και σπιτική μαρμελάδα, συνοδευόμενες από ένα ποτήρι χυμό της
-              επιλογής σας</span>
-            <span lang-en>Two slices of bread with butter and homemade jam, served with a glass of juice of your
-              choice</span>
-            <span lang-de>Zwei Scheiben Brot mit Butter und hausgemachter Marmelade, serviert mit einem Glas Saft Ihrer
-              Wahl</span>
-            <span lang-fr>Deux tranches de pain avec du beurre et de la confiture maison, servies avec un verre de jus
-              de votre choix</span>
-            <span lang-it>Due fette di pane con burro e marmellata fatta in casa, servite con un bicchiere di succo a
-              vostra scelta</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CLUB SANDWICHES -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
-          <i class="fa-solid fa-cheese"></i>
-        </div>
-        <span>
-          <span lang-el>Club Sandwich</span>
-          <span lang-en>Club Sandwich</span>
-          <span lang-de>Club Sandwich</span>
-          <span lang-fr>Club Sandwich</span>
-          <span lang-it>Club Sandwich</span>
-        </span>
-      </div>
-
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Κοτόπουλο</span>
-            <span lang-en>Chicken</span>
-            <span lang-de>Hähnchen</span>
-            <span lang-fr>Poulet</span>
-            <span lang-it>Pollo</span>
-          </div>
-          <div class="item-price">9.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Τυρί, ντομάτα, πράσινη σαλάτα, μπέικον, cocktail σως. Συνοδεύεται από πατάτες τηγανητές</span>
-          <span lang-en>Cheese, tomato, green salad, bacon, cocktail sauce. Served with french fries</span>
-          <span lang-de>Käse, Tomate, grüner Salat, Speck, Cocktailsauce. Serviert mit Pommes frites</span>
-          <span lang-fr>Fromage, tomate, salade verte, bacon, sauce cocktail. Servi avec frites</span>
-          <span lang-it>Formaggio, pomodoro, insalata verde, bacon, salsa cocktail. Servito con patatine fritte</span>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Αλλαντικών (Ζαμπόν ή Γαλοπούλα)</span>
-            <span lang-en>Cold Cuts (Ham or Turkey)</span>
-            <span lang-de>Aufschnitt (Schinken oder Pute)</span>
-            <span lang-fr>Charcuterie (Jambon ou Dinde)</span>
-            <span lang-it>Affettati (Prosciutto o Tacchino)</span>
-          </div>
-          <div class="item-price">8.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Τυρί, μπέικον, πράσινη σαλάτα, ντομάτα, αυγό, cocktail σως. Συνοδεύεται από πατάτες
-            τηγανητές</span>
-          <span lang-en>Cheese, bacon, green salad, tomato,egg,cocktail sauce. Served with french fries</span>
-          <span lang-de>Käse, Speck, grüner Salat, Tomate, Ei, Cocktailsauce. Serviert mit Pommes frites</span>
-          <span lang-fr>Fromage, bacon, salade verte, tomate, œuf, sauce cocktail. Servi avec frites</span>
-          <span lang-it>Formaggio, bacon, insalata verde, pomodoro, uovo, salsa cocktail. Servito con patatine
-            fritte</span>
-        </div>
-      </div>
-
-
-
-      <!-- HIDDEN KATIMERIA SECTION-->
-      <template>
-        <!-- FRESH OF THE DAY BOX -->
-        <div
-          style="background: rgba(212, 169, 106, 0.05); border: 1px solid rgba(212, 169, 106, 0.3); border-radius: 16px; padding: 18px 20px 14px; margin-bottom: 24px; margin-top: 16px; position: relative; overflow: visible;">
-          <div
-            style="position: absolute; top: -11px; right: 20px; background: #d67c5e; color: #fff; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 3px 12px; border-radius: 20px; box-shadow: 0 4px 10px rgba(214,124,94,0.3);">
-            Fresh of the Day
-          </div>
-          <div class="item" style="margin-bottom: 0;">
-            <div class="item-header">
-              <div class="item-title" style="color: var(--accent); font-size: 20px;">
-                <span lang-el>Κατιμέρια (Τοπική Παράδοση) <span class="vbadge"
-                    style="vertical-align: middle;">V</span></span>
-                <span lang-en>Katimeria (Local Tradition) <span class="vbadge"
-                    style="vertical-align: middle;">V</span></span>
-                <span lang-de>Katimeria (Lokale Tradition) <span class="vbadge"
-                    style="vertical-align: middle;">V</span></span>
-              </div>
-              <div class="item-price">6.00</div>
-            </div>
-            <div class="item-desc" style="opacity: 0.9;">
-              <span lang-el>Παραδοσιακό τηγανητό φύλλο γεμιστό με τυρί και περιχυμένο με ντόπιο μέλι. Ένα αυθεντικό
-                ταξίδι
-                στις γεύσεις της περιοχής!</span>
-              <span lang-en>Traditional fried pastry filled with cheese and drizzled with local honey. An authentic
-                taste
-                of the island!</span>
-              <span lang-de>Traditionelles frittiertes Gebäck, gefüllt mit Käse und beträufelt mit lokalem Honig. Ein
-                authentischer Geschmack der Insel!</span>
-            </div>
-          </div>
-        </div>
-      </template>
-
-      <!-- Energy Bowls -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
+      <!-- Sticky Quick Category Jump Bar -->
+      <div class="food-jump-bar" id="foodJumpBar">
+        <a href="#cat-appetizers" class="food-jump-pill active" data-cat="cat-appetizers" onclick="jumpToSectionPill('cat-appetizers', this); return false;">
+          <i class="fa-solid fa-utensils"></i>
+          <span lang-el>Ορεκτικά</span><span lang-en>Appetizers</span><span lang-de>Vorspeisen</span><span lang-fr>Entrées</span><span lang-it>Antipasti</span>
+        </a>
+        <a href="#cat-salads" class="food-jump-pill" data-cat="cat-salads" onclick="jumpToSectionPill('cat-salads', this); return false;">
+          <i class="fa-solid fa-leaf"></i>
+          <span lang-el>Σαλάτες</span><span lang-en>Salads</span><span lang-de>Salate</span><span lang-fr>Salades</span><span lang-it>Insalate</span>
+        </a>
+        <a href="#cat-pasta" class="food-jump-pill" data-cat="cat-pasta" onclick="jumpToSectionPill('cat-pasta', this); return false;">
           <i class="fa-solid fa-bowl-food"></i>
-        </div>
-        <span>
-          <span lang-el>Μπολ Ενέργειας</span>
-          <span lang-en>Energy Bowls</span>
-          <span lang-de>Energy Bowls</span>
-          <span lang-fr>Bols Énergie</span>
-          <span lang-it>Bowl Energetiche</span>
-        </span>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Protein Bowl <span class="vbadge">V</span></span>
-            <span lang-en>Protein Bowl <span class="vbadge">V</span></span>
-            <span lang-de>Protein-Bowl <span class="vbadge">V</span></span>
-            <span lang-fr>Bol Protéiné <span class="vbadge">V</span></span>
-            <span lang-it>Protein Bowl <span class="vbadge">V</span></span>
-          </div>
-          <div class="item-price">9.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Γιαούρτι,1 scoop πρωτεΐνης, καρύδια, μπανάνα, μπισκότα</span>
-          <span lang-en>Yogurt, 1 scoop of protein powder, walnuts, banana, cookies</span>
-          <span lang-de>Joghurt, 1 Scoop Eiweißpulver, Walnüsse, Banane, Kekse</span>
-          <span lang-fr>Yaourt, 1 mesure de protéines en poudre, noix, banane, biscuits</span>
-          <span lang-it>Yogurt, 1 misurino di proteine in polvere, noci, banana, biscotti</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Energy Bowl <span class="vbadge">V</span></span>
-            <span lang-en>Energy Bowl <span class="vbadge">V</span></span>
-            <span lang-de>Energy-Bowl <span class="vbadge">V</span></span>
-            <span lang-fr>Bol Énergie <span class="vbadge">V</span></span>
-            <span lang-it>Energy Bowl <span class="vbadge">V</span></span>
-          </div>
-          <div class="item-price">9.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Γιαούρτι, φρέσκα φρούτα εποχής, μέλι, granola, φυστικοβούτυρο</span>
-          <span lang-en>Yogurt, fresh seasonal fruits, honey, granola, peanut butter</span>
-          <span lang-de>Joghurt, frische Früchte der Saison, Honig, Granola, Erdnussbutter</span>
-          <span lang-fr>Yaourt, fruits frais de saison, miel, granola, beurre de cacahuète</span>
-          <span lang-it>Yogurt, frutta fresca di stagione, miele, granola, burro di arachidi</span>
-        </div>
-      </div>
-
-
-
-      <!-- GREEK YOGURT CLASSICS BOX -->
-      <div
-        style="background: linear-gradient(135deg, rgba(212, 169, 106, 0.06) 0%, rgba(214, 124, 94, 0.04) 100%); border: 1.5px solid rgba(212, 169, 106, 0.25); border-radius: 24px; padding: 26px 22px; margin: 30px 0; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(139, 94, 60, 0.025);">
-        <!-- Decorative spoon/honey background -->
-        <div
-          style="position: absolute; bottom: -15px; right: -15px; opacity: 0.04; pointer-events: none; transform: rotate(-35deg); color: var(--accent);">
-          <i class="fa-solid fa-spoon" style="font-size: 110px;"></i>
-        </div>
-
-        <div
-          style="font-family: 'Literata', serif; font-size: 17px; font-weight: 700; color: var(--br); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1.5px dashed rgba(212, 169, 106, 0.25); padding-bottom: 12px; position: relative; z-index: 2;">
-          <div
-            style="width: 32px; height: 32px; border-radius: 50%; background: rgba(214, 124, 94, 0.08); display: flex; align-items: center; justify-content: center; color: var(--accent);">
-            <i class="fa-solid fa-cow" style="font-size: 14px;"></i>
-          </div>
-          <span>
-            <span lang-el>Κλασικές Επιλογές Γιαουρτιού</span>
-            <span lang-en>Greek Yogurt Classics</span>
-            <span lang-de>Klassischer griechischer Joghurt</span>
-            <span lang-fr>Yaourt Grec Classique</span>
-            <span lang-it>Classici allo Yogurt Greco</span>
-          </span>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2;">
-          <!-- Option 1: Yogurt with Honey -->
-          <div
-            style="background: rgba(255, 255, 255, 0.5); border: 1.5px solid rgba(212, 169, 106, 0.15); border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(139, 94, 60, 0.015); transition: all 0.3s;">
-            <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;">
-              <!-- Mini Icon Circle -->
-              <div
-                style="width: 30px; height: 30px; border-radius: 50%; background: rgba(212, 169, 106, 0.08); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;">
-                <i class="fa-solid fa-droplet" style="font-size: 11px;"></i>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
-                <div
-                  style="font-family: 'Literata', serif; font-size: 15.5px; font-weight: 700; color: var(--br); line-height: 1.25;">
-                  <span lang-el>Γιαούρτι με Μέλι</span>
-                  <span lang-en>Yogurt with Honey</span>
-                  <span lang-de>Joghurt mit Honig</span>
-                  <span lang-fr>Yaourt au Miel</span>
-                  <span lang-it>Yogurt con Miele</span>
-                </div>
-                <div style="font-size: 12px; color: var(--muted); line-height: 1.3; font-family: 'Jost', sans-serif;">
-                  <span lang-el>Κλασικό στραγγιστό γιαούρτι με αγνό, ντόπιο μέλι</span>
-                  <span lang-en>Classic strained yogurt with pure, local honey</span>
-                  <span lang-de>Klassischer Joghurt mit reinem, lokalem Honig</span>
-                  <span lang-fr>Yaourt grec traditionnel avec du miel local pur</span>
-                  <span lang-it>Classico yogurt colato con miele locale puro</span>
-                </div>
-              </div>
-            </div>
-            <div
-              style="font-family: 'Literata', serif; font-size: 18.5px; font-weight: 700; color: var(--accent); margin-left: 12px; flex-shrink: 0;">
-              6.00</div>
-          </div>
-
-          <!-- Option 2: Yogurt with Honey and Fruits -->
-          <div
-            style="background: rgba(255, 255, 255, 0.5); border: 1.5px solid rgba(212, 169, 106, 0.15); border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(139, 94, 60, 0.015); transition: all 0.3s;">
-            <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;">
-              <!-- Mini Icon Circle -->
-              <div
-                style="width: 30px; height: 30px; border-radius: 50%; background: rgba(212, 169, 106, 0.08); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;">
-                <i class="fa-solid fa-lemon" style="font-size: 11px;"></i>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
-                <div
-                  style="font-family: 'Literata', serif; font-size: 15.5px; font-weight: 700; color: var(--br); line-height: 1.25;">
-                  <span lang-el>Γιαούρτι με Μέλι &amp; Φρούτα</span>
-                  <span lang-en>Yogurt with Honey &amp; Fruits</span>
-                  <span lang-de>Joghurt mit Honig &amp; Früchten</span>
-                  <span lang-fr>Yaourt au Miel &amp; Fruits</span>
-                  <span lang-it>Yogurt con Miele &amp; Frutta</span>
-                </div>
-                <div style="font-size: 12px; color: var(--muted); line-height: 1.3; font-family: 'Jost', sans-serif;">
-                  <span lang-el>Με αγνό ντόπιο μέλι και ολόφρεσκα φρούτα εποχής</span>
-                  <span lang-en>With pure local honey and fresh seasonal fruits</span>
-                  <span lang-de>Mit reinem lokalen Honig und frischen Früchten der Saison</span>
-                  <span lang-fr>Avec du miel local pur et des fruits frais de saison</span>
-                  <span lang-it>Con miele locale puro e frutta fresca di stagione</span>
-                </div>
-              </div>
-            </div>
-            <div
-              style="font-family: 'Literata', serif; font-size: 18.5px; font-weight: 700; color: var(--accent); margin-left: 12px; flex-shrink: 0;">
-              7.00</div>
-          </div>
-
-          <!-- Option 3: Yogurt with Peanut Butter and Honey -->
-          <div
-            style="background: rgba(255, 255, 255, 0.5); border: 1.5px solid rgba(212, 169, 106, 0.15); border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(139, 94, 60, 0.015); transition: all 0.3s;">
-            <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;">
-              <!-- Mini Icon Circle -->
-              <div
-                style="width: 30px; height: 30px; border-radius: 50%; background: rgba(212, 169, 106, 0.08); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;">
-                <i class="fa-solid fa-heart" style="font-size: 11px;"></i>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
-                <div
-                  style="font-family: 'Literata', serif; font-size: 15.5px; font-weight: 700; color: var(--br); line-height: 1.25;">
-                  <span lang-el>Γιαούρτι με Φυστικοβούτυρο &amp; Μέλι</span>
-                  <span lang-en>Yogurt with Peanut Butter &amp; Honey</span>
-                  <span lang-de>Joghurt mit Erdnussbutter &amp; Honig</span>
-                  <span lang-fr>Yaourt au Beurre de Cacahuète &amp; Miel</span>
-                  <span lang-it>Yogurt con Burro di Arachidi &amp; Miele</span>
-                </div>
-                <div style="font-size: 12px; color: var(--muted); line-height: 1.3; font-family: 'Jost', sans-serif;">
-                  <span lang-el>Πλούσιο φυστικοβούτυρο και αγνό μέλι για έξτρα ενέργεια</span>
-                  <span lang-en>Rich peanut butter and pure honey for an extra energy boost</span>
-                  <span lang-de>Erdnussbutter und Honig für den perfekten Energiekick</span>
-                  <span lang-fr>Beurre de cacahuète crémeux et miel pour un regain d'énergie</span>
-                  <span lang-it>Cremoso burro di arachidi e miele per una carica di energia</span>
-                </div>
-              </div>
-            </div>
-            <div
-              style="font-family: 'Literata', serif; font-size: 18.5px; font-weight: 700; color: var(--accent); margin-left: 12px; flex-shrink: 0;">
-              7.00</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Τοστ -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
+          <span lang-el>Ζυμαρικά</span><span lang-en>Pasta</span><span lang-de>Pasta</span><span lang-fr>Pâtes</span><span lang-it>Pasta</span>
+        </a>
+        <a href="#cat-pizzas" class="food-jump-pill" data-cat="cat-pizzas" onclick="jumpToSectionPill('cat-pizzas', this); return false;">
+          <i class="fa-solid fa-pizza-slice"></i>
+          <span lang-el>Πίτσες</span><span lang-en>Pizzas</span><span lang-de>Pizzas</span><span lang-fr>Pizzas</span><span lang-it>Pizze</span>
+        </a>
+        <a href="#cat-mains" class="food-jump-pill" data-cat="cat-mains" onclick="jumpToSectionPill('cat-mains', this); return false;">
+          <i class="fa-solid fa-fire-burner"></i>
+          <span lang-el>Κυρίως Πιάτα</span><span lang-en>Main Courses</span><span lang-de>Hauptgerichte</span><span lang-fr>Plats</span><span lang-it>Secondi</span>
+        </a>
+        <a href="#cat-psomakia" class="food-jump-pill" data-cat="cat-psomakia" onclick="jumpToSectionPill('cat-psomakia', this); return false;">
           <i class="fa-solid fa-bread-slice"></i>
+          <span lang-el>Ψωμάκια</span><span lang-en>Grill Sandwiches</span><span lang-de>Grillbrötchen</span><span lang-fr>Petits Pains</span><span lang-it>Panini</span>
+        </a>
+        <a href="#cat-burgers" class="food-jump-pill" data-cat="cat-burgers" onclick="jumpToSectionPill('cat-burgers', this); return false;">
+          <i class="fa-solid fa-burger"></i>
+          <span lang-el>Burgers</span><span lang-en>Burgers</span><span lang-de>Burgers</span><span lang-fr>Burgers</span><span lang-it>Burgers</span>
+        </a>
+        <a href="#cat-desserts" class="food-jump-pill" data-cat="cat-desserts" onclick="jumpToSectionPill('cat-desserts', this); return false;">
+          <i class="fa-solid fa-cake-candles"></i>
+          <span lang-el>Γλυκά</span><span lang-en>Desserts</span><span lang-de>Desserts</span><span lang-fr>Desserts</span><span lang-it>Dolci</span>
+        </a>
+      </div>
+
+      <!-- 1. ΟΡΕΚΤΙΚΑ / APPETIZERS -->
+      <div class="cat-label" id="cat-appetizers" style="scroll-margin-top: 124px;">
+        <div class="cat-icon-wrap">
+          <i class="fa-solid fa-utensils"></i>
         </div>
         <span>
-          <span lang-el>Τοστ</span>
-          <span lang-en>Toasts</span>
-          <span lang-de>Toasts</span>
-          <span lang-fr>Toasts</span>
-          <span lang-it>Toast</span>
+          <span lang-el>Ορεκτικά</span>
+          <span lang-en>Appetizers</span>
+          <span lang-de>Vorspeisen</span>
+          <span lang-fr>Entrées</span>
+          <span lang-it>Antipasti</span>
         </span>
       </div>
-      <div class="item">
+
+      <div class="appetizers-grid">
+      <div class="item appetizer-card">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Απλό</span>
-            <span lang-en>Plain</span>
-            <span lang-de>Einfach</span>
-            <span lang-fr>Simple</span>
-            <span lang-it>Classico</span>
-          </div>
-          <div class="item-price">3.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Ζαμπόν ή γαλοπούλα, τυρί, σως, ντομάτα</span>
-          <span lang-en>Ham or turkey, cheese, sauce, tomato</span>
-          <span lang-de>Schinken oder Pute, Käse, Sauce, Tomate</span>
-          <span lang-fr>Jambon ou dinde, fromage, sauce, tomate</span>
-          <span lang-it>Prosciutto o tacchino, formaggio, salsa, pomodoro</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Σπέσιαλ</span>
-            <span lang-en>Saloon Special</span>
-            <span lang-de>Saloon Spezial</span>
-            <span lang-fr>Saloon Spécial</span>
-            <span lang-it>Saloon Special</span>
+            <span lang-el>Σκορδόψωμο <span class="vbadge">V</span></span>
+            <span lang-en>Garlic Bread <span class="vbadge">V</span></span>
+            <span lang-de>Knoblauchbrot <span class="vbadge">V</span></span>
+            <span lang-fr>Pain à l'Ail <span class="vbadge">V</span></span>
+            <span lang-it>Pane all'Aglio <span class="vbadge">V</span></span>
           </div>
           <div class="item-price">4.50</div>
         </div>
-        <div class="item-desc">
-          <span lang-el>Ζαμπόν ή γαλοπούλα, τυρί, ντομάτα, μαγιονέζα, αυγό</span>
-          <span lang-en>Ham or turkey, cheese, tomato, mayo, egg</span>
-          <span lang-de>Schinken oder Pute, Käse, Tomate, Mayonnaise, Ei</span>
-          <span lang-fr>Jambon ou dinde, fromage, tomate, mayonnaise, œuf</span>
-          <span lang-it>Prosciutto o tacchino, formaggio, pomodoro, maionese, uovo</span>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Σκορδόψωμο με τυρί <span class="vbadge">V</span></span>
+            <span lang-en>Garlic Bread with Cheese <span class="vbadge">V</span></span>
+            <span lang-de>Knoblauchbrot mit Käse <span class="vbadge">V</span></span>
+            <span lang-fr>Pain à l'Ail au Fromage <span class="vbadge">V</span></span>
+            <span lang-it>Pane all'Aglio con Formaggio <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">5.00</div>
         </div>
       </div>
 
-      <!-- Μπαγκέτες -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
-          <i class="fa-solid fa-bread-slice"></i>
-        </div>
-        <span>
-          <span lang-el>Μπαγκέτες</span>
-          <span lang-en>Baguettes</span>
-          <span lang-de>Baguettes</span>
-          <span lang-fr>Baguettes</span>
-          <span lang-it>Baguette</span>
-        </span>
-      </div>
-      <div class="item">
+      <div class="item appetizer-card">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Καθημερινή Απόλαυση</span>
-            <span lang-en>Classic Deli</span>
-            <span lang-de>Klassisches Deli</span>
-            <span lang-fr>Déli Classique</span>
-            <span lang-it>Deli Classica</span>
+            <span lang-el>Τζατζίκι <span class="vbadge">V</span></span>
+            <span lang-en>Tzatziki <span class="vbadge">V</span></span>
+            <span lang-de>Tzatziki <span class="vbadge">V</span></span>
+            <span lang-fr>Tzatziki <span class="vbadge">V</span></span>
+            <span lang-it>Tzatziki <span class="vbadge">V</span></span>
           </div>
           <div class="item-price">5.50</div>
         </div>
-        <div class="item-desc">
-          <span lang-el>Ζαμπόν ή γαλοπούλα, τυρί, ντομάτα, μαρούλι, μαγιονέζα</span>
-          <span lang-en>Ham or turkey, cheese, tomato, lettuce, mayo</span>
-          <span lang-de>Schinken oder Pute, Käse, Tomate, Salat, Mayonnaise</span>
-          <span lang-fr>Jambon ou dinde, fromage, tomate, salade, mayonnaise</span>
-          <span lang-it>Prosciutto o tacchino, formaggio, pomodoro, lattuga, maionese</span>
-        </div>
       </div>
-      <div class="item">
+
+      <div class="item appetizer-card">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Μερακλίδικη <span class="chef-star"><i class="fa-solid fa-star"></i> Best Seller</span></span>
-            <span lang-en>Greek Gyro <span class="chef-star"><i class="fa-solid fa-star"></i> Best Seller</span></span>
-            <span lang-de>Traditionell Griechisch <span class="chef-star"><i class="fa-solid fa-star"></i> Best
-                Seller</span></span>
-            <span lang-fr>Gyros Grec <span class="chef-star"><i class="fa-solid fa-star"></i> Best Seller</span></span>
-            <span lang-it>Gyro Greco <span class="chef-star"><i class="fa-solid fa-star"></i> Best Seller</span></span>
+            <span lang-el>Κολοκυθάκια τηγανητά <span class="vbadge">V</span></span>
+            <span lang-en>Fried Zucchini <span class="vbadge">V</span></span>
+            <span lang-de>Gebratene Zucchini <span class="vbadge">V</span></span>
+            <span lang-fr>Courgettes Frites <span class="vbadge">V</span></span>
+            <span lang-it>Zucchine Fritte <span class="vbadge">V</span></span>
           </div>
-          <div class="item-price">7.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Γύρος χοιρινός, ντομάτα, κρεμμύδι, τζατζίκι ή σως. Συνοδεύεται με πατάτες</span>
-          <span lang-en>Gyros Pork, tomato, onion, tzatziki or sauce. Served with fries</span>
-          <span lang-de>Gyros Schwein, Tomate, Zwiebel, Tzatziki oder Sauce. Serviert mit Pommes</span>
-          <span lang-fr>Gyros porc, tomate, oignon, tzatziki ou sauce. Servi avec frites</span>
-          <span lang-it>Gyros maiale, pomodoro, cipolla, tzatziki o salsa. Servito con patatine</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Τραγανή</span>
-            <span lang-en>Crispy Bite</span>
-            <span lang-de>Knuspriger Happen</span>
-            <span lang-fr>Bouchée Croustillante</span>
-            <span lang-it>Morso Croccante</span>
-          </div>
-          <div class="item-price">7.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Κοτομπουκιές, τυρί, σως. Συνοδεύεται με πατάτες</span>
-          <span lang-en>Chicken nuggets, cheese, sauce. Served with fries</span>
-          <span lang-de>Chicken Nuggets, Käse, Sauce. Serviert mit Pommes</span>
-          <span lang-fr>Nuggets de poulet, fromage, sauce. Servi avec frites</span>
-          <span lang-it>Nuggets di pollo, formaggio, salsa. Servito con patatine</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Αιγαιοπελαγίτικη</span>
-            <span lang-en>Aegean Breeze</span>
-            <span lang-de>Ägäische Brise</span>
-            <span lang-fr>Brise de l'Égée</span>
-            <span lang-it>Brezza dell'Egeo</span>
-          </div>
-          <div class="vbadge">V</div>
-          <div class="item-price">6.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Ντομάτα, αγγούρι, κρεμμύδι, φέτα, πάστα ελιάς, ρίγανη, πιπεριά</span>
-          <span lang-en>Tomato, cucumber, onion, feta cheese, olive paste, oregano, pepper</span>
-          <span lang-de>Tomate, Gurke, Zwiebel, Feta-Käse, Olivenpaste, Oregano, Paprika</span>
-          <span lang-fr>Tomate, concombre, oignon, feta, tapenade d'olives, origan, poivron</span>
-          <span lang-it>Pomodoro, cetriolo, cipolla, feta, pasta di olive, origano, peperone</span>
+          <div class="item-price">5.50</div>
         </div>
       </div>
 
-      <!-- Σαλάτες -->
-      <div class="cat-label">
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Μελιτζάνες τηγανητές <span class="vbadge">V</span></span>
+            <span lang-en>Fried Eggplant <span class="vbadge">V</span></span>
+            <span lang-de>Gebratene Auberginen <span class="vbadge">V</span></span>
+            <span lang-fr>Aubergines Frites <span class="vbadge">V</span></span>
+            <span lang-it>Melanzane Fritte <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">6.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Τυροκαυτερή <span class="vbadge">V</span></span>
+            <span lang-en>Spicy Cheese Dip (Tyrokafteri) <span class="vbadge">V</span></span>
+            <span lang-de>Würziger Käsedip (Tyrokafteri) <span class="vbadge">V</span></span>
+            <span lang-fr>Crème de Fromage Épicée (Tyrokafteri) <span class="vbadge">V</span></span>
+            <span lang-it>Crema di Formaggio Piccante (Tyrokafteri) <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">6.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Τυρί σαγανάκι <span class="vbadge">V</span></span>
+            <span lang-en>Cheese Saganaki <span class="vbadge">V</span></span>
+            <span lang-de>Käse-Saganaki <span class="vbadge">V</span></span>
+            <span lang-fr>Fromage Saganaki <span class="vbadge">V</span></span>
+            <span lang-it>Formaggio Saganaki <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">6.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Κολοκυθοκεφτέδες <span class="vbadge">V</span></span>
+            <span lang-en>Zucchini Balls <span class="vbadge">V</span></span>
+            <span lang-de>Zucchinipuffer <span class="vbadge">V</span></span>
+            <span lang-fr>Beignets de Courgettes <span class="vbadge">V</span></span>
+            <span lang-it>Polpette di Zucchine <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">6.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Μανιτάρια σωτέ <span class="vbadge">V</span></span>
+            <span lang-en>Sautéed Mushrooms <span class="vbadge">V</span></span>
+            <span lang-de>Sautierte Pilze <span class="vbadge">V</span></span>
+            <span lang-fr>Champignons Sautés <span class="vbadge">V</span></span>
+            <span lang-it>Funghi Saltati <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">6.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Μανιτάρια αλά κρεμ <span class="vbadge">V</span></span>
+            <span lang-en>Mushrooms à la Crème <span class="vbadge">V</span></span>
+            <span lang-de>Pilze à la Crème <span class="vbadge">V</span></span>
+            <span lang-fr>Champignons à la Crème <span class="vbadge">V</span></span>
+            <span lang-it>Funghi alla Panna <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">7.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Φέτα μελιστάλαχτη <span class="vbadge">V</span></span>
+            <span lang-en>Crispy Feta with Honey <span class="vbadge">V</span></span>
+            <span lang-de>Knuspriger Feta mit Honig <span class="vbadge">V</span></span>
+            <span lang-fr>Feta Croustillante au Miel <span class="vbadge">V</span></span>
+            <span lang-it>Feta Croccante al Miele <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">7.50</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Γαρίδες σαγανάκι</span>
+            <span lang-en>Shrimp Saganaki</span>
+            <span lang-de>Garnelen-Saganaki</span>
+            <span lang-fr>Crevettes Saganaki</span>
+            <span lang-it>Gamberi Saganaki</span>
+          </div>
+          <div class="item-price">8.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Καβουρδιστό</span>
+            <span lang-en>Traditional Pan-Seared Pork (Kavourdisto)</span>
+            <span lang-de>Traditionell gebratenes Schweinefleisch (Kavourdisto)</span>
+            <span lang-fr>Porc Saisi à la Poêle (Kavourdisto)</span>
+            <span lang-it>Maiale Saltato Tradizionale (Kavourdisto)</span>
+          </div>
+          <div class="item-price">8.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Λουκάνικο χωριάτικο</span>
+            <span lang-en>Village Sausage</span>
+            <span lang-de>Bauernsalami / Dorf-Wurst</span>
+            <span lang-fr>Saucisse Villageoise</span>
+            <span lang-it>Salsiccia Rustica</span>
+          </div>
+          <div class="item-price">8.00</div>
+        </div>
+      </div>
+
+      <div class="item appetizer-card appetizer-card-wide">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Λουκάνικο γεμιστό</span>
+            <span lang-en>Stuffed Sausage</span>
+            <span lang-de>Gefüllte Wurst</span>
+            <span lang-fr>Saucisse Farcie</span>
+            <span lang-it>Salsiccia Farcita</span>
+          </div>
+          <div class="item-price">9.00</div>
+        </div>
+      </div>
+      </div>
+
+      <!-- 2. ΣΑΛΑΤΕΣ / SALADS -->
+      <div class="cat-label" id="cat-salads" style="scroll-margin-top: 124px;">
         <div class="cat-icon-wrap">
           <i class="fa-solid fa-leaf"></i>
         </div>
@@ -1292,713 +1003,589 @@
           <span lang-it>Insalate</span>
         </span>
       </div>
+
       <div class="item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Ceasar</span>
-            <span lang-en>Caesar</span>
-            <span lang-de>Caesar</span>
-            <span lang-fr>César</span>
-            <span lang-it>Caesar</span>
+            <span lang-el>Χωριάτικη <span class="vbadge">V</span></span>
+            <span lang-en>Greek Salad <span class="vbadge">V</span></span>
+            <span lang-de>Griechischer Bauernsalat <span class="vbadge">V</span></span>
+            <span lang-fr>Salade Grecque <span class="vbadge">V</span></span>
+            <span lang-it>Insalata Greca <span class="vbadge">V</span></span>
           </div>
-          <div class="item-price">9.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Πράσινη σαλάτα, κοτόπουλο, μπέικον, κρουτόν, σίζαρ σως, φλέικς παρμεζάνας</span>
-          <span lang-en>Green salad, chicken, bacon, croutons, caesar dressing, parmesan flakes</span>
-          <span lang-de>Grüner Salat, Hähnchen, Speck, Croutons, Caesar-Dressing, Parmesanflocken</span>
-          <span lang-fr>Salade verte, poulet, bacon, croûtons, sauce césar, copeaux de parmesan</span>
-          <span lang-it>Insalata verde, pollo, bacon, crostini, salsa caesar, scaglie di parmigiano</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Χωριάτικη</span>
-            <span lang-en>Greek Salad</span>
-            <span lang-de>Griechischer Bauernsalat</span>
-            <span lang-fr>Salade Grecque</span>
-            <span lang-it>Insalata Greca</span>
-          </div>
-          <div class="vbadge">V</div>
           <div class="item-price">8.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Ντομάτα, αγγούρι, κρεμμύδι, πιπεριά, φέτα, ελιές, ρίγανη</span>
-          <span lang-en>Tomato, cucumber, onion, pepper, feta cheese, olives, oregano</span>
-          <span lang-de>Tomate, Gurke, Zwiebel, Paprika, Feta-Käse, Oliven, Oregano</span>
-          <span lang-fr>Tomate, concombre, oignon, poivron, feta, olives, origan</span>
-          <span lang-it>Pomodoro, cetriolo, cipolla, peperone, feta, olive, origano</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Ντάκος</span>
-            <span lang-en>Dakos</span>
-            <span lang-de>Dakos</span>
-            <span lang-fr>Dakos</span>
-            <span lang-it>Dakos</span>
-          </div>
-          <div class="vbadge">V</div>
-          <div class="item-price">8.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Παξιμάδι, ντομάτα, φέτα, κάπαρη, πάστα ελιάς</span>
-          <span lang-en>Rusk, tomato, feta cheese, capers, olive paste</span>
-          <span lang-de>Gerstenbrot (Rusk), Tomate, Feta-Käse, Kapern, Olivenpaste</span>
-          <span lang-fr>Pain d'orge séché (rusk), tomate, feta, câpres, tapenade d'olives</span>
-          <span lang-it>Frisella di orzo (rusk), pomodoro, feta, capperi, pasta di olive</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Μεσογειακή με Χαλούμι</span>
-            <span lang-en>Mediterranean with Halloumi</span>
-            <span lang-de>Mediterraner Salat mit Halloumi</span>
-            <span lang-fr>Méditerranéenne au Halloumi</span>
-            <span lang-it>Mediterranea con Halloumi</span>
-          </div>
-          <div class="vbadge">V</div>
-          <div class="item-price">9.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Πράσινη σαλάτα, αποξηραμένα κράνμπερι, καρύδι, χαλούμι, βινεγκρέτ μελιού, μαύρο σουσάμι</span>
-          <span lang-en>Green salad, dried cranberries, walnuts, halloumi, honey vinaigrette, black sesame</span>
-          <span lang-de>Grüner Salat, getrocknete Cranberries, Walnüsse, Halloumi, Honig-Vinaigrette, schwarzer
-            Sesam</span>
-          <span lang-fr>Salade verte, canneberges séchées, noix, halloumi, vinaigrette au miel, sésame noir</span>
-          <span lang-it>Insalata verde, mirtilli rossi essiccati, noci, halloumi, vinaigrette al miele, sesamo
-            nero</span>
         </div>
       </div>
 
-      <!-- Saloon Bites -->
-      <div class="cat-label">
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Καίσαρα</span>
+            <span lang-en>Caesar Salad</span>
+            <span lang-de>Caesar Salat</span>
+            <span lang-fr>Salade César</span>
+            <span lang-it>Insalata Caesar</span>
+          </div>
+          <div class="item-price">9.00</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Λάχανο – καρότο <span class="vbadge">V</span></span>
+            <span lang-en>Cabbage &amp; Carrot Salad <span class="vbadge">V</span></span>
+            <span lang-de>Kraut-Karotten-Salat <span class="vbadge">V</span></span>
+            <span lang-fr>Salade Chou &amp; Carottes <span class="vbadge">V</span></span>
+            <span lang-it>Insalata Cavolo e Carote <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">6.00</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Μαρούλι – κρεμμύδι <span class="vbadge">V</span></span>
+            <span lang-en>Lettuce &amp; Onion Salad <span class="vbadge">V</span></span>
+            <span lang-de>Kopfsalat mit Zwiebeln <span class="vbadge">V</span></span>
+            <span lang-fr>Salade Laitue &amp; Oignons <span class="vbadge">V</span></span>
+            <span lang-it>Insalata Lattuga e Cipolla <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">5.00</div>
+        </div>
+      </div>
+
+      <!-- 3. ΖΥΜΑΡΙΚΑ / PASTA -->
+      <div class="cat-label" id="cat-pasta" style="scroll-margin-top: 124px;">
         <div class="cat-icon-wrap">
-          <i class="fa-solid fa-utensils"></i>
+          <i class="fa-solid fa-bowl-food"></i>
         </div>
         <span>
-          <span lang-el>Bites &amp; Shares</span>
-          <span lang-en>Bites &amp; Shares</span>
-          <span lang-de>Happen &amp; Teilen</span>
-          <span lang-fr>À Partager &amp; Tapas</span>
-          <span lang-it>Sfizi &amp; Condivisione</span>
+          <span lang-el>Ζυμαρικά</span>
+          <span lang-en>Pasta</span>
+          <span lang-de>Pasta</span>
+          <span lang-fr>Pâtes</span>
+          <span lang-it>Pasta</span>
         </span>
       </div>
+
       <div class="item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>The Aegean Five</span>
-            <span lang-en>The Aegean Five</span>
-            <span lang-de>Die ägäischen Fünf</span>
-            <span lang-fr>Les Cinq de l'Égée</span>
-            <span lang-it>I Cinque dell'Egeo</span>
+            <span lang-el>Μπολονέζ</span>
+            <span lang-en>Bolognese</span>
+            <span lang-de>Bolognese</span>
+            <span lang-fr>Bolognaise</span>
+            <span lang-it>Bolognese</span>
           </div>
-          <div class="vbadge">V</div>
-          <div class="item-price">8.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Τυροκαυτερή, μελιτζανοσαλάτα, τζατζίκι, τυροσαλάτα, χούμους, πίτες, ελιές</span>
-          <span lang-en>Spicy cheese dip, eggplant dip, tzatziki, cheese salad, hummus, pitta bread, olives</span>
-          <span lang-de>Scharfe Käsecreme, Auberginencreme, Tzatziki, Käsesalat, Hummus, Fladenbrot, Oliven</span>
-          <span lang-fr>Mousse de fromage épicée, caviar d'aubergine, tzatziki, salade de fromage, houmous, pain pita,
-            olives</span>
-          <span lang-it>Crema di formaggio piccante, crema di melanzane, tzatziki, insalata di formaggio, hummus, pane
-            pita, olive</span>
-          <div
-            style="display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 12px; background: rgba(214, 124, 94, 0.08); border: 1px solid rgba(214, 124, 94, 0.22); border-radius: 8px; font-size: 12.5px; color: var(--accent); font-weight: 500;">
-            <i class="fa-solid fa-circle-info" style="font-size: 11px;"></i>
-            <span>
-              <span lang-el>Τα ντιπ ενδέχεται να διαφέρουν / αλλάξουν ανάλογα με τη διαθεσιμότητα</span>
-              <span lang-en>Dips may vary based on availability</span>
-              <span lang-de>Die Dips können je nach Verfügbarkeit variieren</span>
-              <span lang-fr>Les sauces peuvent varier selon la disponibilité</span>
-              <span lang-it>I dip possono variare in base alla disponibilità</span>
-            </span>
-          </div>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Τραγανές Κοτομπουκιές</span>
-            <span lang-en>Crispy Chicken Nuggets</span>
-            <span lang-de>Knusprige Chicken Nuggets</span>
-            <span lang-fr>Nuggets de Poulet Croustillants</span>
-            <span lang-it>Nuggets di Pollo Croccanti</span>
-          </div>
-          <div class="item-price">8.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Μερίδα κοτομπουκιές, συνοδεύεται από πατάτες και σως</span>
-          <span lang-en>Portion of chicken nuggets, served with fries and sauce</span>
-          <span lang-de>Eine Portion Chicken Nuggets, serviert mit Pommes frites und Sauce</span>
-          <span lang-fr>Portion de nuggets de poulet, servie avec frites et sauce</span>
-          <span lang-it>Porzione di nuggets di pollo, servita con patatine fritte e salsa</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Πλατώ Αλλαντικών-Τυριών</span>
-            <span lang-en>Meat &amp; Cheese Platter</span>
-            <span lang-de>Aufschnitt- und Käseplatte</span>
-            <span lang-fr>Planche de Charcuteries &amp; Fromages</span>
-            <span lang-it>Tagliere di Salumi &amp; Formaggi</span>
-          </div>
-          <div class="item-price">14.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Ποικιλία από ελληνικά αλλαντικά και τυριά, με συνοδευτικά</span>
-          <span lang-en>Variety of Greek cold cuts and cheeses, with accompaniments</span>
-          <span lang-de>Auswahl an griechischen Wurst- und Käsesorten mit Beilagen</span>
-          <span lang-fr>Sélection de charcuteries et fromages grecs, avec accompagnements</span>
-          <span lang-it>Selezione di salumi e formaggi greci, con contorni</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Μερίδα Γύρος Χοιρινός</span>
-            <span lang-en>Pork Gyros Portion</span>
-            <span lang-de>Schweinegyros-Teller</span>
-            <span lang-fr>Portion de Gyros de Porc</span>
-            <span lang-it>Porzione di Gyros di Maiale</span>
-          </div>
-          <div class="item-price">14.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Γύρος χοιρινός, συνοδεύεται από πίτες, τζατζίκι και πατάτες</span>
-          <span lang-en>Pork gyros, served with pitta bread, tzatziki and fries</span>
-          <span lang-de>Schweinegyros, serviert mit Fladenbrot, Tzatziki und Pommes frites</span>
-          <span lang-fr>Gyros de porc, servi avec pain pita, tzatziki et frites</span>
-          <span lang-it>Gyros di maiale, servito con pane pita, tzatziki e patatine</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Πατάτες Τηγανητές <span class="vbadge">V</span></span>
-            <span lang-en>French Fries <span class="vbadge">V</span></span>
-            <span lang-de>Pommes frites <span class="vbadge">V</span></span>
-            <span lang-fr>Frites <span class="vbadge">V</span></span>
-            <span lang-it>Patatine Fritte <span class="vbadge">V</span></span>
-          </div>
-          <div class="item-price">4.50</div>
+          <div class="item-price">9.00</div>
         </div>
       </div>
 
-      <!-- Pinsa -->
-      <div class="cat-label">
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Ναπολιτάνα <span class="vbadge">V</span></span>
+            <span lang-en>Napolitana <span class="vbadge">V</span></span>
+            <span lang-de>Napolitana <span class="vbadge">V</span></span>
+            <span lang-fr>Napolitaine <span class="vbadge">V</span></span>
+            <span lang-it>Napoletana <span class="vbadge">V</span></span>
+          </div>
+          <div class="item-price">7.50</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Καρμπονάρα</span>
+            <span lang-en>Carbonara</span>
+            <span lang-de>Carbonara</span>
+            <span lang-fr>Carbonara</span>
+            <span lang-it>Carbonara</span>
+          </div>
+          <div class="item-price">10.00</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Γαριδομακαρονάδα</span>
+            <span lang-en>Shrimp Pasta</span>
+            <span lang-de>Garnelen-Pasta</span>
+            <span lang-fr>Pâtes aux Crevettes</span>
+            <span lang-it>Pasta ai Gamberi</span>
+          </div>
+          <div class="item-price">12.00</div>
+        </div>
+      </div>
+
+      <!-- 4. ΠΙΤΣΕΣ / PIZZAS -->
+      <div class="cat-label" id="cat-pizzas" style="scroll-margin-top: 124px;">
         <div class="cat-icon-wrap">
           <i class="fa-solid fa-pizza-slice"></i>
         </div>
         <span>
-          <span lang-el>Πίνσες</span>
-          <span lang-en>Pinsa</span>
-          <span lang-de>Pinsa</span>
-          <span lang-fr>Pinsa</span>
-          <span lang-it>Pinsa</span>
+          <span lang-el>Πίτσες</span>
+          <span lang-en>Pizzas</span>
+          <span lang-de>Pizzas</span>
+          <span lang-fr>Pizzas</span>
+          <span lang-it>Pizze</span>
         </span>
       </div>
-      <div style="font-size: 13.5px; color: var(--accent); font-weight: 600; margin: -8px 0 16px 4px; display: flex; align-items: center; gap: 6px;">
-        <i class="fa-solid fa-circle-plus" style="font-size: 13px;"></i>
-        <span lang-el>Έξτρα τυρί Philadelphia +3.00€</span>
-        <span lang-en>Extra Philadelphia cheese +3.00€</span>
-        <span lang-de>Extra Philadelphia-Käse +3.00€</span>
-        <span lang-fr>Supplément fromage Philadelphia +3.00€</span>
-        <span lang-it>Formaggio Philadelphia extra +3.00€</span>
-      </div>
+
       <div class="pinsa-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Πίνσα Μαργαρίτα <span class="vbadge">V</span></span>
-            <span lang-en>Margherita Pinsa <span class="vbadge">V</span></span>
-            <span lang-de>Margherita Pinsa <span class="vbadge">V</span></span>
-            <span lang-fr>Pinsa Margherita <span class="vbadge">V</span></span>
-            <span lang-it>Pinsa Margherita <span class="vbadge">V</span></span>
+            <span lang-el>Μαργαρίτα <span class="vbadge">V</span></span>
+            <span lang-en>Margherita <span class="vbadge">V</span></span>
+            <span lang-de>Margherita <span class="vbadge">V</span></span>
+            <span lang-fr>Margherita <span class="vbadge">V</span></span>
+            <span lang-it>Margherita <span class="vbadge">V</span></span>
           </div>
-          <div class="item-price">11.00</div>
+          <div class="item-price">9.50</div>
         </div>
         <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, μοτσαρέλα, βασιλικός</span>
-          <span lang-en>Tomato sauce, mozzarella, basil</span>
-          <span lang-de>Tomatensauce, Mozzarella, Basilikum</span>
-          <span lang-fr>Sauce tomate, mozzarella, basilic</span>
-          <span lang-it>Salsa di pomodoro, mozzarella, basilico</span>
+          <span lang-el>Σάλτσα ντομάτας, τυρί, βασιλικός</span>
+          <span lang-en>Tomato sauce, cheese, basil</span>
+          <span lang-de>Tomatensauce, Käse, Basilikum</span>
+          <span lang-fr>Sauce tomate, fromage, basilic</span>
+          <span lang-it>Salsa di pomodoro, formaggio, basilico</span>
         </div>
       </div>
+
       <div class="pinsa-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Πίνσα Σπέσιαλ</span>
-            <span lang-en>Special Pinsa</span>
-            <span lang-de>Special Pinsa</span>
-            <span lang-fr>Pinsa Spéciale</span>
-            <span lang-it>Pinsa Speciale</span>
+            <span lang-el>Σπέσιαλ</span>
+            <span lang-en>Special</span>
+            <span lang-de>Spezial</span>
+            <span lang-fr>Spéciale</span>
+            <span lang-it>Speciale</span>
           </div>
-          <div class="item-price">14.00</div>
+          <div class="item-price">13.00</div>
         </div>
         <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, πιπεριά, μανιτάρι, μπέικον, ζαμπόν, πεπερόνι, τυρί </span>
-          <span lang-en>Tomato sauce, bell pepper, mushroom, bacon, ham, pepperoni, cheese</span>
-          <span lang-de>Tomatensauce, Paprika, Pilze, Speck, Schinken, Salami, Käse</span>
-          <span lang-fr>Sauce tomate, poivron, champignons, bacon, jambon, salami, fromage</span>
-          <span lang-it>Salsa di pomodoro, peperoni, funghi, bacon, prosciutto, salame, formaggio</span>
+          <span lang-el>Σάλτσα ντομάτας, πιπεριά, μανιτάρια, μπέικον, ζαμπόν, πεπερόνι, τυρί</span>
+          <span lang-en>Tomato sauce, bell pepper, mushrooms, bacon, ham, pepperoni, cheese</span>
+          <span lang-de>Tomatensauce, Paprika, Pilze, Speck, Schinken, Pepperoni, Käse</span>
+          <span lang-fr>Sauce tomate, poivron, champignons, bacon, jambon, pepperoni, fromage</span>
+          <span lang-it>Salsa di pomodoro, peperone, funghi, bacon, prosciutto, salame piccante, formaggio</span>
         </div>
       </div>
+
       <div class="pinsa-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Πίνσα Προσούτο</span>
-            <span lang-en>Prosciutto Pinsa</span>
-            <span lang-de>Prosciutto Pinsa</span>
-            <span lang-fr>Pinsa Prosciutto</span>
-            <span lang-it>Pinsa Prosciutto</span>
+            <span lang-el>Κοτόπουλο BBQ</span>
+            <span lang-en>BBQ Chicken</span>
+            <span lang-de>BBQ-Hähnchen</span>
+            <span lang-fr>Poulet BBQ</span>
+            <span lang-it>Pollo BBQ</span>
           </div>
-          <div class="item-price">13.50</div>
+          <div class="item-price">12.00</div>
         </div>
         <div class="item-desc">
-          <span lang-el>Προσούτο, τυρί, ρόκα, βαλσάμικο</span>
-          <span lang-en>Prosciutto, cheese, arugula, balsamic glaze</span>
-          <span lang-de>Prosciutto, Käse, Rucola, Balsamico</span>
-          <span lang-fr>Prosciutto, fromage, roquette, vinaigre balsamique</span>
-          <span lang-it>Prosciutto, formaggio, rucola, glassa balsamica</span>
-        </div>
-      </div>
-      <div class="pinsa-item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Πίνσα Κοτόπουλο BBQ</span>
-            <span lang-en>Chicken BBQ Pinsa</span>
-            <span lang-de>Chicken BBQ Pinsa</span>
-            <span lang-fr>Pinsa Poulet BBQ</span>
-            <span lang-it>Pinsa Pollo BBQ</span>
-          </div>
-          <div class="item-price">14.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, τυρί, μπέικον, κοτόπουλο, σως BBQ</span>
+          <span lang-el>Σάλτσα ντομάτας, τυρί, μπέικον, κοτόπουλο, BBQ σως</span>
           <span lang-en>Tomato sauce, cheese, bacon, chicken, BBQ sauce</span>
           <span lang-de>Tomatensauce, Käse, Speck, Hähnchen, BBQ-Sauce</span>
           <span lang-fr>Sauce tomate, fromage, bacon, poulet, sauce BBQ</span>
           <span lang-it>Salsa di pomodoro, formaggio, bacon, pollo, salsa BBQ</span>
         </div>
       </div>
+
       <div class="pinsa-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Πίνσα Χωριάτικη <span class="vbadge">V</span></span>
-            <span lang-en>Greek Pinsa <span class="vbadge">V</span></span>
-            <span lang-de>Griechische Pinsa <span class="vbadge">V</span></span>
-            <span lang-fr>Pinsa Grecque <span class="vbadge">V</span></span>
-            <span lang-it>Pinsa Greca <span class="vbadge">V</span></span>
+            <span lang-el>Χωριάτικη <span class="vbadge">V</span></span>
+            <span lang-en>Greek Style <span class="vbadge">V</span></span>
+            <span lang-de>Griechische Art <span class="vbadge">V</span></span>
+            <span lang-fr>Grecque <span class="vbadge">V</span></span>
+            <span lang-it>Greca <span class="vbadge">V</span></span>
           </div>
-          <div class="item-price">13.00</div>
+          <div class="item-price">12.50</div>
         </div>
         <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, τυρί, πιπεριά, ντομάτα, κρεμμύδι, φέτα, ελιές</span>
-          <span lang-en>Tomato sauce, cheese, bell pepper, tomato, onion, feta cheese, olives</span>
-          <span lang-de>Tomatensauce, Käse, Paprika, Tomaten, Zwiebeln, Feta, Oliven</span>
-          <span lang-fr>Sauce tomate, fromage, poivron, tomate, oignon, féta, olives</span>
-          <span lang-it>Salsa di pomodoro, formaggio, peperoni, pomodoro, cipolla, feta, olive</span>
+          <span lang-el>Σάλτσα ντομάτας, τυρί, πιπεριά, ντομάτα, κρεμμύδι, ελιές</span>
+          <span lang-en>Tomato sauce, cheese, bell pepper, tomato, onion, olives</span>
+          <span lang-de>Tomatensauce, Käse, Paprika, Tomate, Zwiebel, Oliven</span>
+          <span lang-fr>Sauce tomate, fromage, poivron, tomate, oignon, olives</span>
+          <span lang-it>Salsa di pomodoro, formaggio, peperone, pomodoro, cipolla, olive</span>
         </div>
       </div>
+
       <div class="pinsa-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Πίνσα Campero</span>
-            <span lang-en>Pinsa Campero</span>
-            <span lang-de>Pinsa Campero</span>
-            <span lang-fr>Pinsa Campero</span>
-            <span lang-it>Pinsa Campero</span>
+            <span lang-el>Πεπερόνι</span>
+            <span lang-en>Pepperoni</span>
+            <span lang-de>Pepperoni</span>
+            <span lang-fr>Pepperoni</span>
+            <span lang-it>Pepperoni</span>
           </div>
-          <div class="item-price">13.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, τυρί, κρεμμύδι, σκορδόλαδο, γαρίδες</span>
-          <span lang-en>Tomato sauce, cheese, onion, garlic oil, shrimps</span>
-          <span lang-de>Tomatensauce, Käse, Zwiebeln, Knoblauchöl, Garnelen</span>
-          <span lang-fr>Sauce tomate, fromage, oignon, huile d'ail, crevettes</span>
-          <span lang-it>Salsa di pomodoro, formaggio, cipolla, olio all'aglio, gamberi</span>
-        </div>
-      </div>
-      <div class="pinsa-item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Πίνσα Γύρος</span>
-            <span lang-en>Gyros Pinsa</span>
-            <span lang-de>Gyros Pinsa</span>
-            <span lang-fr>Pinsa Gyros</span>
-            <span lang-it>Pinsa Gyros</span>
-          </div>
-          <div class="item-price">13.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, τυρί, γύρος, ντομάτα, κρεμμύδι</span>
-          <span lang-en>Tomato sauce, cheese, gyros, tomato, onion</span>
-          <span lang-de>Tomatensauce, Käse, Gyros, Tomaten, Zwiebeln</span>
-          <span lang-fr>Sauce tomate, fromage, gyros, tomate, oignon</span>
-          <span lang-it>Salsa di pomodoro, formaggio, gyros, pomodoro, cipolla</span>
-        </div>
-      </div>
-      <div class="pinsa-item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Πίνσα Πεπερόνι</span>
-            <span lang-en>Pepperoni Pinsa</span>
-            <span lang-de>Pepperoni Pinsa</span>
-            <span lang-fr>Pinsa Pepperoni</span>
-            <span lang-it>Pinsa Pepperoni</span>
-          </div>
-          <div class="item-price">12.00</div>
+          <div class="item-price">11.00</div>
         </div>
         <div class="item-desc">
           <span lang-el>Σάλτσα ντομάτας, τυρί, πεπερόνι</span>
           <span lang-en>Tomato sauce, cheese, pepperoni</span>
           <span lang-de>Tomatensauce, Käse, Pepperoni</span>
           <span lang-fr>Sauce tomate, fromage, pepperoni</span>
-          <span lang-it>Salsa di pomodoro, formaggio, pepperoni</span>
+          <span lang-it>Salsa di pomodoro, formaggio, salame piccante</span>
         </div>
       </div>
-      <div class="pinsa-item">
+
+      <!-- 5. ΚΥΡΙΩΣ ΠΙΑΤΑ / MAIN COURSES -->
+      <div class="cat-label" id="cat-mains" style="scroll-margin-top: 124px;">
+        <div class="cat-icon-wrap">
+          <i class="fa-solid fa-fire-burner"></i>
+        </div>
+        <span>
+          <span lang-el>Κυρίως Πιάτα</span>
+          <span lang-en>Main Courses</span>
+          <span lang-de>Hauptgerichte</span>
+          <span lang-fr>Plats Principaux</span>
+          <span lang-it>Piatti Principali</span>
+        </span>
+      </div>
+
+      <div class="main-course-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Πίνσα Spicy</span>
-            <span lang-en>Spicy Pinsa</span>
-            <span lang-de>Spicy Pinsa</span>
-            <span lang-fr>Pinsa Spicy</span>
-            <span lang-it>Pinsa Spicy</span>
+            <span lang-el>Κοτόπουλο φιλέτο σχάρας</span>
+            <span lang-en>Grilled Chicken Fillet</span>
+            <span lang-de>Gegrilltes Hähnchenfilet</span>
+            <span lang-fr>Filet de Poulet Grillé</span>
+            <span lang-it>Filetto di Pollo alla Griglia</span>
+          </div>
+          <div class="item-price">11.00</div>
+        </div>
+      </div>
+
+      <div class="main-course-item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Κοτόπουλο σουβλάκι</span>
+            <span lang-en>Chicken Souvlaki</span>
+            <span lang-de>Hähnchen-Souvlaki</span>
+            <span lang-fr>Souvlaki de Poulet</span>
+            <span lang-it>Souvlaki di Pollo</span>
           </div>
           <div class="item-price">13.00</div>
         </div>
-        <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, τυρί, spicy πεπερόνι, tabasco, καυτερή πιπεριά, μανιτάρια</span>
-          <span lang-en>Tomato sauce, cheese, pepperoni, tabasco, hot bell pepper, mushrooms</span>
-          <span lang-de>Tomatensauce, Käse, Pepperoni, Tabasco, scharfe Paprika, Pilze</span>
-          <span lang-fr>Sauce tomate, fromage, pepperoni, tabasco, piment fort, champignons</span>
-          <span lang-it>Salsa di pomodoro, formaggio, pepperoni, tabasco, peperoncino, funghi</span>
-        </div>
       </div>
-      <div class="pinsa-item">
+
+      <div class="main-course-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Πίνσα 4 Τυριά</span>
-            <span lang-en>Four Cheese Pinsa</span>
-            <span lang-de>Vier Käse Pinsa</span>
-            <span lang-fr>Pinsa aux quatre fromages</span>
-            <span lang-it>Pinsa ai quattro formaggi</span>
+            <span lang-el>Χοιρινό σουβλάκι</span>
+            <span lang-en>Pork Souvlaki</span>
+            <span lang-de>Schweinefleisch-Souvlaki</span>
+            <span lang-fr>Souvlaki de Porc</span>
+            <span lang-it>Souvlaki di Maiale</span>
           </div>
-          <div class="item-price">12.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Σάλτσα ντομάτας, μοτσαρέλα, γκούντα, blue cheese, παρμεζάνα</span>
-          <span lang-en>Tomato sauce, mozzarella, gouda, blue cheese, parmesan</span>
-          <span lang-de>Tomatensauce, Mozzarella, Gouda, Blauschimmelkäse, Parmesan</span>
-          <span lang-fr>Sauce tomate, mozzarella, gouda, blue cheese, parmesan</span>
-          <span lang-it>Salsa di pomodoro, mozzarella, gouda, blue cheese, parmigiano</span>
-        </div>
-      </div>
-      <div class="pinsa-item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Πίνσα Καρμπονάρα</span>
-            <span lang-en>Pinsa Carbonara</span>
-            <span lang-de>Pinsa Carbonara</span>
-            <span lang-fr>Pinsa Carbonara</span>
-            <span lang-it>Pinsa Carbonara</span>
-          </div>
-          <div class="item-price">13.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Κρέμα γάλακτος, τυρί, πανσέτα καπνιστή</span>
-          <span lang-en>Cream sauce, cheese, smoked pork belly</span>
-          <span lang-de>Sahnesauce, Käse, geräucherter Bauchspeck</span>
-          <span lang-fr>Crème fraîche, fromage, poitrine de porc fumée</span>
-          <span lang-it>Panna, formaggio, pancetta affumicata</span>
+          <div class="item-price">12.00</div>
         </div>
       </div>
 
-      <!-- BURGERS -->
-      <div class="cat-label"
-        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <div class="cat-icon-wrap">
-            <i class="fa-solid fa-burger"></i>
+      <div class="main-course-item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Tomahawk <span class="badge-tag badge-gold"><i class="fa-solid fa-fire"></i> GRILL</span></span>
+            <span lang-en>Tomahawk <span class="badge-tag badge-gold"><i class="fa-solid fa-fire"></i> GRILL</span></span>
+            <span lang-de>Tomahawk <span class="badge-tag badge-gold"><i class="fa-solid fa-fire"></i> GRILL</span></span>
+            <span lang-fr>Tomahawk <span class="badge-tag badge-gold"><i class="fa-solid fa-fire"></i> GRILL</span></span>
+            <span lang-it>Tomahawk <span class="badge-tag badge-gold"><i class="fa-solid fa-fire"></i> GRILL</span></span>
           </div>
-          <span>
-            <span lang-el>Burgers</span>
-            <span lang-en>Burgers</span>
-            <span lang-de>Burgers</span>
-            <span lang-fr>Burgers</span>
-            <span lang-it>Burgers</span>
-          </span>
+          <div class="item-price">18.00</div>
         </div>
-        <span
-          style="font-size: 11px; font-weight: 700; font-family: 'Jost', sans-serif; background: rgba(214, 124, 94, 0.12); color: var(--accent); border: 1px solid rgba(214, 124, 94, 0.3); padding: 3px 10px; border-radius: 14px; display: inline-flex; align-items: center; gap: 5px;">
-          <i class="fa-regular fa-clock" style="font-size: 12px;"></i>
-          <span lang-el>Διαθέσιμα μετά τις 14:00</span>
-          <span lang-en>Available after 14:00</span>
-          <span lang-de>Erhältlich ab 14:00 Uhr</span>
-          <span lang-fr>Disponible après 14h00</span>
-          <span lang-it>Disponibile dopo le 14:00</span>
-        </span>
       </div>
-      <div
-        style="font-size: 12.5px; color: var(--muted); font-family: 'Jost', sans-serif; margin-top: -8px; margin-bottom: 18px; font-style: italic; display: flex; align-items: center; gap: 6px;">
-        <i class="fa-solid fa-fire-burner" style="color: var(--accent); font-size: 13px;"></i>
+
+      <div class="main-course-item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Πανσέτα</span>
+            <span lang-en>Grilled Pork Belly (Panseta)</span>
+            <span lang-de>Gegrillter Schweinebauch (Panseta)</span>
+            <span lang-fr>Poitrine de Porc Grillée (Panseta)</span>
+            <span lang-it>Pancetta alla Griglia (Panseta)</span>
+          </div>
+          <div class="item-price">12.00</div>
+        </div>
+      </div>
+
+      <div class="main-course-item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Μπιφτέκια σχάρας</span>
+            <span lang-en>Grilled Beef Patties</span>
+            <span lang-de>Gegrillte Rinderfrikadellen</span>
+            <span lang-fr>Steaks Hachés Grillés</span>
+            <span lang-it>Hamburger di Manzo alla Griglia</span>
+          </div>
+          <div class="item-price">13.00</div>
+        </div>
+      </div>
+
+      <div class="main-course-item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Mix grill για 2 άτομα <span class="badge-tag badge-accent"><i class="fa-solid fa-users"></i> ΓΙΑ 2</span></span>
+            <span lang-en>Mix Grill for 2 <span class="badge-tag badge-accent"><i class="fa-solid fa-users"></i> FOR 2</span></span>
+            <span lang-de>Mix Grill für 2 Personen <span class="badge-tag badge-accent"><i class="fa-solid fa-users"></i> FÜR 2</span></span>
+            <span lang-fr>Mix Grill pour 2 <span class="badge-tag badge-accent"><i class="fa-solid fa-users"></i> POUR 2</span></span>
+            <span lang-it>Grigliata Mista per 2 <span class="badge-tag badge-accent"><i class="fa-solid fa-users"></i> PER 2</span></span>
+          </div>
+          <div class="item-price">28.00</div>
+        </div>
+      </div>
+
+      <!-- Main Courses Notes -->
+      <div style="background: rgba(212, 169, 106, 0.08); border: 1px solid rgba(212, 169, 106, 0.3); border-radius: 14px; padding: 14px 16px; margin: 14px 0 10px; display: flex; align-items: center; gap: 12px;">
+        <i class="fa-solid fa-plate-wheat" style="color: var(--accent); font-size: 18px; flex-shrink: 0;"></i>
+        <div style="font-size: 13.5px; color: var(--dark); font-style: italic; line-height: 1.45;">
+          <span lang-el>Όλα τα πιάτα μας συνοδεύονται από πατάτες, ρύζι και πίτες.</span>
+          <span lang-en>All our main dishes are served with french fries, rice, and pita bread.</span>
+          <span lang-de>Alle Hauptgerichte werden mit Pommes frites, Reis und Fladenbrot serviert.</span>
+          <span lang-fr>Tous nos plats sont accompagnés de frites, riz et pains pita.</span>
+          <span lang-it>Tutti i nostri piatti sono accompagnati da patatine, riso e pane pita.</span>
+        </div>
+      </div>
+
+      <div style="background: rgba(214, 124, 94, 0.07); border: 1px solid rgba(214, 124, 94, 0.28); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <i class="fa-solid fa-spoon" style="color: var(--accent); font-size: 16px; flex-shrink: 0;"></i>
+          <div style="font-size: 13.5px; color: var(--dark); line-height: 1.45;">
+            <span lang-el>Προσθέστε σάλτσα επιλογής σας: <strong>αλά κρεμ</strong>, <strong>κατσατόρε</strong>, <strong>σάλτσα μουστάρδας</strong>.</span>
+            <span lang-en>Add a sauce of your choice: <strong>à la crème</strong>, <strong>cacciatore</strong>, <strong>mustard sauce</strong>.</span>
+            <span lang-de>Sauce nach Wahl hinzufügen: <strong>à la crème</strong>, <strong>Cacciatore</strong>, <strong>Senfsauce</strong>.</span>
+            <span lang-fr>Ajoutez une sauce au choix : <strong>à la crème</strong>, <strong>cacciatore</strong>, <strong>sauce moutarde</strong>.</span>
+            <span lang-it>Aggiungi una salsa a scelta: <strong>alla panna</strong>, <strong>cacciatore</strong>, <strong>salsa alla senape</strong>.</span>
+          </div>
+        </div>
+        <div style="font-family: 'Literata', serif; font-size: 17px; font-weight: 700; color: var(--accent); white-space: nowrap;">+2.50</div>
+      </div>
+
+      <!-- 6. ΨΩΜΑΚΙΑ / GRILL SANDWICHES -->
+      <div class="cat-label" id="cat-psomakia" style="scroll-margin-top: 124px;">
+        <div class="cat-icon-wrap">
+          <i class="fa-solid fa-bread-slice"></i>
+        </div>
         <span>
-          <span lang-el>Όλα τα burgers μας παρασκευάζονται με 100% μοσχαρίσιο κιμά &amp; συνοδεύονται από τραγανές
-            πατάτες τηγανητές (Διαθέσιμα μετά τις 14:00)</span>
-          <span lang-en>All our burgers are crafted with 100% beef patties &amp; served with crispy french fries
-            (Available after 14:00)</span>
-          <span lang-de>Alle unsere Burger werden aus 100% Rindfleisch zubereitet &amp; mit knusprigen Pommes serviert
-            (Ab 14:00 Uhr)</span>
-          <span lang-fr>Tous nos burgers sont préparés avec du bœuf 100% &amp; servis avec des frites croustillantes
-            (Disponible après 14h00)</span>
-          <span lang-it>Tutti i nostri burger sono preparati con 100% carne di manzo &amp; serviti con patatine
-            croccanti (Disponibile dopo le 14:00)</span>
+          <span lang-el>Ψωμάκια</span>
+          <span lang-en>Grill Sandwiches</span>
+          <span lang-de>Grillbrötchen</span>
+          <span lang-fr>Petits Pains Grillés</span>
+          <span lang-it>Panini alla Griglia</span>
         </span>
       </div>
 
-      <!-- OKLAHOMA BURGER -->
-      <div class="burger-item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>OKLAHOMA BURGER <span class="badge-tag badge-accent">SMASHED</span></span>
-            <span lang-en>OKLAHOMA BURGER <span class="badge-tag badge-accent">SMASHED</span></span>
-            <span lang-de>OKLAHOMA BURGER <span class="badge-tag badge-accent">SMASHED</span></span>
-            <span lang-fr>OKLAHOMA BURGER <span class="badge-tag badge-accent">SMASHED</span></span>
-            <span lang-it>OKLAHOMA BURGER <span class="badge-tag badge-accent">SMASHED</span></span>
-          </div>
-          <div class="item-price">10.00</div>
+      <div class="psomakia-card">
+        <div class="psomakia-subhead">
+          <i class="fa-solid fa-fire"></i>
+          <span lang-el>Επιλέξτε Γέμιση σε Φρέσκο Ψωμάκι</span>
+          <span lang-en>Choose Your Filling in Warm Bread</span>
+          <span lang-de>Wählen Sie Ihre Füllung im Grillbrötchen</span>
+          <span lang-fr>Choisissez Votre Garniture en Pain Chaud</span>
+          <span lang-it>Scegli il Ripieno nel Pane Caldo</span>
         </div>
-        <div class="item-desc">
-          <span lang-el>2 smashed μοσχαρίσια μπιφτέκια, διπλό τσένταρ, πίκλες, iceberg, ντομάτα και secret sauce</span>
-          <span lang-en>2 smashed beef patties, double cheddar, pickles, iceberg lettuce, tomato &amp; secret
-            sauce</span>
-          <span lang-de>2 Smashed-Rinderpatties, doppelter Cheddar, Gewürzgurken, Iceberg-Salat, Tomate &amp; Secret
-            Sauce</span>
-          <span lang-fr>2 steaks hachés de bœuf smashés, double cheddar, pickles, iceberg, tomate &amp; secret
-            sauce</span>
-          <span lang-it>2 smashed hamburger di manzo, doppio cheddar, cetriolini, iceberg, pomodoro &amp; secret
-            sauce</span>
+
+        <div class="psomakia-grid">
+          <div class="item psomaki-tile">
+            <div class="item-header">
+              <div class="item-title">
+                <span lang-el>Σουβλάκι κοτόπουλο</span>
+                <span lang-en>Chicken Souvlaki</span>
+                <span lang-de>Hähnchen-Souvlaki</span>
+                <span lang-fr>Souvlaki de Poulet</span>
+                <span lang-it>Souvlaki di Pollo</span>
+              </div>
+              <div class="item-price">5.50</div>
+            </div>
+          </div>
+
+          <div class="item psomaki-tile">
+            <div class="item-header">
+              <div class="item-title">
+                <span lang-el>Σουβλάκι χοιρινό</span>
+                <span lang-en>Pork Souvlaki</span>
+                <span lang-de>Schweine-Souvlaki</span>
+                <span lang-fr>Souvlaki de Porc</span>
+                <span lang-it>Souvlaki di Maiale</span>
+              </div>
+              <div class="item-price">5.50</div>
+            </div>
+          </div>
+
+          <div class="item psomaki-tile">
+            <div class="item-header">
+              <div class="item-title">
+                <span lang-el>Πανσέτα</span>
+                <span lang-en>Pork Belly (Panseta)</span>
+                <span lang-de>Schweinebauch (Panseta)</span>
+                <span lang-fr>Poitrine de Porc (Panseta)</span>
+                <span lang-it>Pancetta (Panseta)</span>
+              </div>
+              <div class="item-price">5.50</div>
+            </div>
+          </div>
+
+          <div class="item psomaki-tile">
+            <div class="item-header">
+              <div class="item-title">
+                <span lang-el>Μπιφτέκι</span>
+                <span lang-en>Beef Patty</span>
+                <span lang-de>Rinderfrikadelle</span>
+                <span lang-fr>Steak Haché</span>
+                <span lang-it>Hamburger di Manzo</span>
+              </div>
+              <div class="item-price">6.00</div>
+            </div>
+          </div>
+
+          <div class="item psomaki-tile psomaki-wide">
+            <div class="item-header">
+              <div class="item-title">
+                <span lang-el>Κεμπάπ</span>
+                <span lang-en>Kebab</span>
+                <span lang-de>Kebab</span>
+                <span lang-fr>Kebab</span>
+                <span lang-it>Kebab</span>
+              </div>
+              <div class="item-price">6.50</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psomakia-toppings">
+          <div class="psomakia-toppings-label">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span lang-el>Προσθέστε υλικά της επιλογής σας:</span>
+            <span lang-en>Add toppings of your choice:</span>
+            <span lang-de>Zutaten nach Wahl hinzufügen:</span>
+            <span lang-fr>Ajoutez les garnitures de votre choix :</span>
+            <span lang-it>Aggiungi gli ingredienti a scelta:</span>
+          </div>
+          <div class="psomakia-chips">
+            <span class="psomakia-chip"><span lang-el>Πατάτα</span><span lang-en>Fries</span><span lang-de>Pommes</span><span lang-fr>Frites</span><span lang-it>Patatine</span></span>
+            <span class="psomakia-chip"><span lang-el>Ντομάτα</span><span lang-en>Tomato</span><span lang-de>Tomate</span><span lang-fr>Tomate</span><span lang-it>Pomodoro</span></span>
+            <span class="psomakia-chip"><span lang-el>Κρεμμύδι</span><span lang-en>Onion</span><span lang-de>Zwiebel</span><span lang-fr>Oignon</span><span lang-it>Cipolla</span></span>
+            <span class="psomakia-chip"><span lang-el>Τζατζίκι</span><span lang-en>Tzatziki</span><span lang-de>Tzatziki</span><span lang-fr>Tzatziki</span><span lang-it>Tzatziki</span></span>
+            <span class="psomakia-chip"><span lang-el>Τυροκαυτερή</span><span lang-en>Tyrokafteri</span><span lang-de>Tyrokafteri</span><span lang-fr>Tyrokafteri</span><span lang-it>Crema Piccante</span></span>
+            <span class="psomakia-chip"><span lang-el>Σως</span><span lang-en>Sauce</span><span lang-de>Sauce</span><span lang-fr>Sauce</span><span lang-it>Salsa</span></span>
+          </div>
         </div>
       </div>
 
-      <!-- FIG ME UP BURGER -->
+      <!-- 7. BURGERS -->
+      <div class="cat-label" id="cat-burgers" style="scroll-margin-top: 124px;">
+        <div class="cat-icon-wrap">
+          <i class="fa-solid fa-burger"></i>
+        </div>
+        <span>
+          <span lang-el>Burgers</span>
+          <span lang-en>Burgers</span>
+          <span lang-de>Burgers</span>
+          <span lang-fr>Burgers</span>
+          <span lang-it>Burgers</span>
+        </span>
+      </div>
+
       <div class="burger-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>FIG ME UP BURGER <span class="badge-tag badge-caramel">SPECIAL SAUCE</span></span>
-            <span lang-en>FIG ME UP BURGER <span class="badge-tag badge-caramel">SPECIAL SAUCE</span></span>
-            <span lang-de>FIG ME UP BURGER <span class="badge-tag badge-caramel">SPECIAL SAUCE</span></span>
-            <span lang-fr>FIG ME UP BURGER <span class="badge-tag badge-caramel">SPECIAL SAUCE</span></span>
-            <span lang-it>FIG ME UP BURGER <span class="badge-tag badge-caramel">SPECIAL SAUCE</span></span>
+            <span lang-el>Classic Burger <span class="badge-tag badge-accent">CLASSIC</span></span>
+            <span lang-en>Classic Burger <span class="badge-tag badge-accent">CLASSIC</span></span>
+            <span lang-de>Classic Burger <span class="badge-tag badge-accent">CLASSIC</span></span>
+            <span lang-fr>Classic Burger <span class="badge-tag badge-accent">CLASSIC</span></span>
+            <span lang-it>Classic Burger <span class="badge-tag badge-accent">CLASSIC</span></span>
+          </div>
+          <div class="item-price">9.00</div>
+        </div>
+        <div class="item-desc">
+          <span lang-el>Μπιφτέκι, διπλό τσένταρ, iceberg, ντομάτα, πίκλες, σως</span>
+          <span lang-en>Beef patty, double cheddar, iceberg lettuce, tomato, pickles, sauce</span>
+          <span lang-de>Rinderpatty, doppelter Cheddar, Iceberg-Salat, Tomate, Gewürzgurken, Sauce</span>
+          <span lang-fr>Steak haché, double cheddar, laitue iceberg, tomate, pickles, sauce</span>
+          <span lang-it>Hamburger di manzo, doppio cheddar, iceberg, pomodoro, cetriolini, salsa</span>
+        </div>
+      </div>
+
+      <div class="burger-item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Special Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-star"></i> SPECIAL</span></span>
+            <span lang-en>Special Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-star"></i> SPECIAL</span></span>
+            <span lang-de>Special Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-star"></i> SPECIAL</span></span>
+            <span lang-fr>Special Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-star"></i> SPECIAL</span></span>
+            <span lang-it>Special Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-star"></i> SPECIAL</span></span>
           </div>
           <div class="item-price">12.00</div>
         </div>
         <div class="item-desc">
-          <span lang-el>2 smashed μοσχαρίσια μπιφτέκια, διπλό τσένταρ, καραμελωμένα κρεμμύδια, μπέικον, σως από
-            μαρμελάδα σύκου</span>
-          <span lang-en>2 smashed beef patties, double cheddar, caramelized onions, bacon, fig jam sauce</span>
-          <span lang-de>2 Smashed-Rinderpatties, doppelter Cheddar, karamellisierte Zwiebeln, Speck,
-            Feigenmarmeladen-Sauce</span>
-          <span lang-fr>2 steaks hachés de bœuf smashés, double cheddar, oignons caramélisés, bacon, sauce confiture de
-            figues</span>
-          <span lang-it>2 smashed hamburger di manzo, doppio cheddar, cipolle caramellate, bacon, salsa alla marmellata
-            di fichi</span>
+          <span lang-el>Μπιφτέκι, διπλό τσένταρ, αυγό, μπέικον, καραμελωμένα κρεμμύδια, iceberg, ντομάτα και σως</span>
+          <span lang-en>Beef patty, double cheddar, egg, bacon, caramelized onions, iceberg lettuce, tomato &amp; sauce</span>
+          <span lang-de>Rinderpatty, doppelter Cheddar, Ei, Speck, karamellisierte Zwiebeln, Iceberg-Salat, Tomate &amp; Sauce</span>
+          <span lang-fr>Steak haché, double cheddar, œuf, bacon, oignons caramélisés, iceberg, tomate &amp; sauce</span>
+          <span lang-it>Hamburger di manzo, doppio cheddar, uovo, bacon, cipolle caramellate, iceberg, pomodoro e salsa</span>
         </div>
       </div>
 
-      <!-- The G.O.A.T. Burger -->
       <div class="burger-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>The G.O.A.T. Burger <span class="badge-tag badge-accent"><i class="fa-solid fa-trophy"></i>
-                G.O.A.T.</span></span>
-            <span lang-en>The G.O.A.T. Burger <span class="badge-tag badge-accent"><i class="fa-solid fa-trophy"></i>
-                G.O.A.T.</span></span>
-            <span lang-de>The G.O.A.T. Burger <span class="badge-tag badge-accent"><i class="fa-solid fa-trophy"></i>
-                G.O.A.T.</span></span>
-            <span lang-fr>The G.O.A.T. Burger <span class="badge-tag badge-accent"><i class="fa-solid fa-trophy"></i>
-                G.O.A.T.</span></span>
-            <span lang-it>The G.O.A.T. Burger <span class="badge-tag badge-accent"><i class="fa-solid fa-trophy"></i>
-                G.O.A.T.</span></span>
-          </div>
-          <div class="item-price">13.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>2 smashed μοσχαρίσια μπιφτέκια, truffle mayo, διπλό κατσικίσιο τυρί, ρόκα, μανιτάρια σωτέ</span>
-          <span lang-en>2 smashed beef patties, truffle mayo, double goat cheese, rocket, sautéed mushrooms</span>
-          <span lang-de>2 Smashed-Rinderpatties, Trüffel-Mayo, doppelter Ziegenkäse, Rauke, sautierte Pilze</span>
-          <span lang-fr>2 steaks hachés de bœuf smashés, mayonnaise à la truffe, double fromage de chèvre, roquette,
-            champignons sautés</span>
-          <span lang-it>2 smashed hamburger di manzo, maionese al tartufo, doppio formaggio di capra, rucola, funghi
-            saltati</span>
-        </div>
-      </div>
-
-      <!-- Old time Classic Chicken Burger -->
-      <div class="burger-item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Old time Classic Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
-            <span lang-en>Old time Classic Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
-            <span lang-de>Old time Classic Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
-            <span lang-fr>Old time Classic Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
-            <span lang-it>Old time Classic Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
+            <span lang-el>Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
+            <span lang-en>Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
+            <span lang-de>Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
+            <span lang-fr>Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
+            <span lang-it>Chicken Burger <span class="badge-tag badge-olive">CHICKEN</span></span>
           </div>
           <div class="item-price">9.50</div>
         </div>
         <div class="item-desc">
-          <span lang-el>Κοτόπουλο πανέ, iceberg, ντομάτα, παρμεζάνα flakes, chicken sauce</span>
-          <span lang-en>Crispy paneed chicken, iceberg lettuce, tomato, parmesan flakes, chicken sauce</span>
-          <span lang-de>Paniertes Hähnchen, Iceberg-Salat, Tomate, Parmesanflocken, Chicken Sauce</span>
-          <span lang-fr>Poulet pané, iceberg, tomate, copeaux de parmesan, sauce poulet</span>
-          <span lang-it>Pollo impanato, iceberg, pomodoro, scaglie di parmigiano, salsa al pollo</span>
+          <span lang-el>Παναρισμένο φιλέτο κοτόπουλο, iceberg, τσένταρ, μπέικον, μαγιονέζα, sweet chili sauce</span>
+          <span lang-en>Crispy breaded chicken fillet, iceberg lettuce, cheddar, bacon, mayonnaise, sweet chili sauce</span>
+          <span lang-de>Paniertes Hähnchenfilet, Iceberg-Salat, Cheddar, Speck, Mayonnaise, Sweet-Chili-Sauce</span>
+          <span lang-fr>Filet de poulet pané, iceberg, cheddar, bacon, mayonnaise, sauce sweet chili</span>
+          <span lang-it>Filetto di pollo impanato, iceberg, cheddar, bacon, maionese, salsa sweet chili</span>
         </div>
       </div>
 
-      <!-- King Burger -->
       <div class="burger-item">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>King Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-crown"></i>
-                KING</span></span>
-            <span lang-en>King Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-crown"></i>
-                KING</span></span>
-            <span lang-de>King Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-crown"></i>
-                KING</span></span>
-            <span lang-fr>King Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-crown"></i>
-                KING</span></span>
-            <span lang-it>King Burger <span class="badge-tag badge-gold"><i class="fa-solid fa-crown"></i>
-                KING</span></span>
+            <span lang-el>Truffle Burger <span class="badge-tag badge-caramel">TRUFFLE</span></span>
+            <span lang-en>Truffle Burger <span class="badge-tag badge-caramel">TRUFFLE</span></span>
+            <span lang-de>Truffle Burger <span class="badge-tag badge-caramel">TRUFFLE</span></span>
+            <span lang-fr>Truffle Burger <span class="badge-tag badge-caramel">TRUFFLE</span></span>
+            <span lang-it>Truffle Burger <span class="badge-tag badge-caramel">TRUFFLE</span></span>
           </div>
-          <div class="item-price">14.00</div>
+          <div class="item-price">10.00</div>
         </div>
         <div class="item-desc">
-          <span lang-el>2 smashed μοσχαρίσια μπιφτέκια, διπλό τσένταρ, μπέικον, καραμελωμένα κρεμμύδια, αυγό, iceberg,
-            ντομάτα και secret sauce</span>
-          <span lang-en>2 smashed beef patties, double cheddar, bacon, caramelized onions, egg, iceberg lettuce, tomato
-            &amp; secret sauce</span>
-          <span lang-de>2 Smashed-Rinderpatties, doppelter Cheddar, Speck, karamellisierte Zwiebeln, Ei, Iceberg-Salat,
-            Tomate &amp; Secret Sauce</span>
-          <span lang-fr>2 steaks hachés de bœuf smashés, double cheddar, bacon, oignons caramélisés, œuf, iceberg,
-            tomate &amp; secret sauce</span>
-          <span lang-it>2 smashed hamburger di manzo, doppio cheddar, bacon, cipolle caramellate, uovo, iceberg,
-            pomodoro &amp; secret sauce</span>
+          <span lang-el>Μπιφτέκι, καπνιστό τυρί, μπέικον, μαγιονέζα τρούφας, φιλαδέλφεια</span>
+          <span lang-en>Beef patty, smoked cheese, bacon, truffle mayonnaise, Philadelphia cream cheese</span>
+          <span lang-de>Rinderpatty, geräucherter Käse, Speck, Trüffel-Mayonnaise, Philadelphia-Frischkäse</span>
+          <span lang-fr>Steak haché, fromage fumé, bacon, mayonnaise à la truffe, fromage frais Philadelphia</span>
+          <span lang-it>Hamburger di manzo, formaggio affumicato, bacon, maionese al tartufo, Philadelphia</span>
         </div>
       </div>
 
-      <!-- HIDDEN MAIN COURSES SECTION -->
-      <template>
-        <!-- Κυρίως Πιάτα -->
-        <div class="cat-label">
-          <div class="cat-icon-wrap">
-            <i class="fa-solid fa-bowl-food"></i>
-          </div>
-          <span>
-            <span lang-el>Κυρίως Πιάτα</span>
-            <span lang-en>Main Courses</span>
-            <span lang-de>Hauptgerichte</span>
-            <span lang-fr>Plats Principaux</span>
-            <span lang-it>Piatti Principali</span>
-          </span>
-        </div>
-        <div class="main-course-item">
-          <div class="item-header">
-            <div class="item-title">
-              <span lang-el>Μπριζόλα Σταβλίσια</span>
-              <span lang-en>Stavlisia Pork Steak</span>
-              <span lang-de>Stavlisia Schweinekotelett</span>
-              <span lang-fr>Côte de porc Stavlisia</span>
-              <span lang-it>Braciola di maiale Stavlisia</span>
-            </div>
-            <div class="item-price">16.00</div>
-          </div>
-          <div class="item-desc">
-            <span lang-el>Ζουμερή χοιρινή μπριζόλα σταβλίσια, συνοδεύεται από πατάτες τηγανητές</span>
-            <span lang-en>Juicy stavlisia pork steak, served with French fries</span>
-            <span lang-de>Saftiges Stavlisia-Schweinekotelett, serviert mit Pommes frites</span>
-            <span lang-fr>Juteuse côte de porc Stavlisia, servie avec des frites</span>
-            <span lang-it>Succosa braciola di maiale Stavlisia, servita con patatine fritte</span>
-          </div>
-        </div>
-        <div class="main-course-item">
-          <div class="item-header">
-            <div class="item-title">
-              <span lang-el>Ποικιλία Κρεάτων για 2</span>
-              <span lang-en>Meat Platter for 2</span>
-              <span lang-de>Fleischplatte für 2</span>
-              <span lang-fr>Planche de Viandes pour 2</span>
-              <span lang-it>Grigliata Mista di Carne per 2</span>
-            </div>
-            <div class="item-price">21.00</div>
-          </div>
-          <div class="item-desc">
-            <span lang-el>Κοτόπουλο, πανσέτα, λουκάνικο, μπιφτέκι, πίτες, πατάτες τηγανητές</span>
-            <span lang-en>Chicken, pork belly (panseta), sausage, beef patty, pita bread, French fries</span>
-            <span lang-de>Hähnchen, Schweinebauch (Panseta), Wurst, Rinderfrikadelle, Fladenbrot, Pommes frites</span>
-            <span lang-fr>Poulet, poitrine de porc (panseta), saucisse, steak haché de bœuf, pains pita, frites</span>
-            <span lang-it>Pollo, pancetta (panseta), salsiccia, hamburger di manzo, pane pita, patatine fritte</span>
-          </div>
-        </div>
-        <div class="main-course-item">
-          <div class="item-header">
-            <div class="item-title">
-              <span lang-el>Μπιφτέκι Γεμιστό</span>
-              <span lang-en>Stuffed Beef Patty</span>
-              <span lang-de>Gefüllte Rinderfrikadelle</span>
-              <span lang-fr>Steak Haché de Bœuf Farci</span>
-              <span lang-it>Hamburger di Manzo Farcito</span>
-            </div>
-            <div class="item-price">13.50</div>
-          </div>
-          <div class="item-desc">
-            <span lang-el>Μπιφτέκι γεμιστό με τυρί, συνοδεύεται από πατάτες τηγανητές</span>
-            <span lang-en>Beef patty stuffed with cheese, served with French fries</span>
-            <span lang-de>Rinderfrikadelle gefüllt mit Käse, serviert mit Pommes frites</span>
-            <span lang-fr>Steak haché de bœuf farci de fromage, servi avec des frites</span>
-            <span lang-it>Hamburger di manzo farcito con formaggio, servito con patatine fritte</span>
-          </div>
-        </div>
-        <div class="main-course-item">
-          <div class="item-header">
-            <div class="item-title">
-              <span lang-el>Μπιφτέκια</span>
-              <span lang-en>Beef Patties</span>
-              <span lang-de>Rinderfrikadellen</span>
-              <span lang-fr>Steaks Hachés de Bœuf</span>
-              <span lang-it>Polpette di Manzo</span>
-            </div>
-            <div class="item-price">12.50</div>
-          </div>
-          <div class="item-desc">
-            <span lang-el>Ζουμερά μπιφτέκια, συνοδεύονται από πατάτες τηγανητές</span>
-            <span lang-en>Juicy beef patties, served with French fries</span>
-            <span lang-de>Saftige Rinderfrikadellen, serviert mit Pommes frites</span>
-            <span lang-fr>Jouteux steaks hachés de bœuf, servis avec des frites</span>
-            <span lang-it>Succosi hamburger di manzo, serviti con patatine fritte</span>
-          </div>
-        </div>
-      </template>
-
-      <!-- Γλυκά -->
-      <div class="cat-label">
+      <!-- 8. ΓΛΥΚΑ / DESSERTS -->
+      <div class="cat-label" id="cat-desserts" style="scroll-margin-top: 124px;">
         <div class="cat-icon-wrap">
           <i class="fa-solid fa-cake-candles"></i>
         </div>
         <span>
-          <span lang-el>Σπιτικά Γλυκά</span>
-          <span lang-en>Homemade Desserts</span>
-          <span lang-de>Hausgemachte Desserts</span>
-          <span lang-fr>Desserts Maison</span>
-          <span lang-it>Dolci Fatti in Casa</span>
+          <span lang-el>Γλυκά</span>
+          <span lang-en>Desserts</span>
+          <span lang-de>Desserts</span>
+          <span lang-fr>Desserts</span>
+          <span lang-it>Dolci</span>
         </span>
       </div>
+
       <div class="item">
         <div class="item-header">
           <div class="item-title">
@@ -2008,28 +1595,10 @@
             <span lang-fr>Banoffee <span class="vbadge">V</span></span>
             <span lang-it>Banoffee <span class="vbadge">V</span></span>
           </div>
-          <div class="item-price">6.50</div>
+          <div class="item-price">6.00</div>
         </div>
       </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Τσιζ Κέικ <span class="vbadge">V</span></span>
-            <span lang-en>Cheesecake <span class="vbadge">V</span></span>
-            <span lang-de>Cheesecake <span class="vbadge">V</span></span>
-            <span lang-fr>Cheesecake <span class="vbadge">V</span></span>
-            <span lang-it>Cheesecake <span class="vbadge">V</span></span>
-          </div>
-          <div class="item-price">6.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Με σπιτική μαρμελάδα</span>
-          <span lang-en>With homemade jam</span>
-          <span lang-de>Mit hausgemachter Marmelade</span>
-          <span lang-fr>Avec confiture maison</span>
-          <span lang-it>Con marmellata fatta in casa</span>
-        </div>
-      </div>
+
       <div class="item">
         <div class="item-header">
           <div class="item-title">
@@ -2039,253 +1608,43 @@
             <span lang-fr>Mille-feuille <span class="vbadge">V</span></span>
             <span lang-it>Millefoglie <span class="vbadge">V</span></span>
           </div>
+          <div class="item-price">6.00</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span lang-el>Τσιζκέικ <span class="vbadge">V</span></span>
+            <span lang-en>Cheesecake <span class="vbadge">V</span></span>
+            <span lang-de>Cheesecake <span class="vbadge">V</span></span>
+            <span lang-fr>Cheesecake <span class="vbadge">V</span></span>
+            <span lang-it>Cheesecake <span class="vbadge">V</span></span>
+          </div>
           <div class="item-price">6.50</div>
         </div>
       </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Σουφλέ Σοκολάτας <span class="vbadge">V</span></span>
-            <span lang-en>Chocolate Soufflé <span class="vbadge">V</span></span>
-            <span lang-de>Schokoladensoufflé <span class="vbadge">V</span></span>
-            <span lang-fr>Soufflé au Chocolat <span class="vbadge">V</span></span>
-            <span lang-it>Soufflé al Cioccolato <span class="vbadge">V</span></span>
-          </div>
-          <div class="item-price">7.00</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Ζεστό σουφλέ σοκολάτας, συνοδεύεται από παγωτό</span>
-          <span lang-en>Warm chocolate soufflé, served with ice cream</span>
-          <span lang-de>Warmes Schokoladensoufflé, serviert mit Eiscreme</span>
-          <span lang-fr>Chaud soufflé au chocolat, servi avec une boule de glace</span>
-          <span lang-it>Caldo soufflé al cioccolato, servito con gelato</span>
-        </div>
-      </div>
 
-      <div
-        style="background: rgba(212, 169, 106, 0.05); border: 1px solid rgba(212, 169, 106, 0.3); border-radius: 16px; padding: 18px 20px 14px; margin-bottom: 24px; margin-top: 16px; position: relative; overflow: visible;">
-        <div
-          style="position: absolute; top: -11px; right: 20px; background: #d67c5e; color: #fff; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 3px 12px; border-radius: 20px; box-shadow: 0 4px 10px rgba(214,124,94,0.3);">
-          Local Delight
-        </div>
-        <div class="item" style="margin-bottom: 0;">
-          <div class="item-header">
-            <div class="item-title" style="color: var(--accent); font-size: 20px;">
-              <span lang-el>Υποβρύχιο Βανίλιας (Τοπική Παράδοση) <span class="vbadge"
-                  style="vertical-align: middle;">V</span></span>
-              <span lang-en>Vanilla Submarine (Local Tradition) <span class="vbadge"
-                  style="vertical-align: middle;">V</span></span>
-              <span lang-de>Vanille-U-Boot (Lokale Tradition) <span class="vbadge"
-                  style="vertical-align: middle;">V</span></span>
-              <span lang-fr>Submarine à la Vanille (Tradition Locale) <span class="vbadge"
-                  style="vertical-align: middle;">V</span></span>
-              <span lang-it>Vanilla Submarine (Tradizione Locale) <span class="vbadge"
-                  style="vertical-align: middle;">V</span></span>
-            </div>
-            <div class="item-price">3.00</div>
-          </div>
-          <div class="item-desc" style="opacity: 0.9;">
-            <span lang-el>Ένα κλασικό ελληνικό γλυκό: μία κουταλιά γλυκό υποβρύχιο βανίλιας βυθισμένη σε ένα ποτήρι
-              παγωμένο νερό. Δροσερό, παραδοσιακό και γεμάτο παιδικές αναμνήσεις!</span>
-            <span lang-en>A classic Greek sweet: a spoonful of sweet vanilla fondant submerged in a glass of ice-cold
-              water. Refreshing, traditional, and loved by all!</span>
-            <span lang-de>Ein klassisches griechisches Dessert: Ein Löffel süßer Vanille-Fondant, serviert in einem Glas
-              eiskaltem Wasser. Erfrischend und traditionell!</span>
-            <span lang-fr>Un dessert grec classique : une cuillère de fondant à la vanille plongée dans un verre d'eau
-              glacée. Rafraîchissant, traditionnel et apprécié de tous !</span>
-            <span lang-it>Un classico dolce greco: un cucchiaio di dolce fondente alla vaniglia immerso in un bicchiere
-              di acqua ghiacciata. Rinfrescante, tradizionale e amato da tutti!</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Κρουασάν -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
-          <i class="fa-solid fa-cookie-bite"></i>
-        </div>
-        <span>
-          <span lang-el>Κρουασάν</span>
-          <span lang-en>Croissants</span>
-          <span lang-de>Croissants</span>
-          <span lang-fr>Croissants</span>
-          <span lang-it>Croissant</span>
-        </span>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Σοκολάτα</span>
-            <span lang-en>Chocolate</span>
-            <span lang-de>Schokolade</span>
-            <span lang-fr>Chocolat</span>
-            <span lang-it>Cioccolato</span>
-          </div>
-          <div class="item-price">4.50</div>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Κρέμα ζαχαροπλαστικής &amp; Φράουλες</span>
-            <span lang-en>Pastry cream &amp; Strawberries</span>
-            <span lang-de>Konditorcreme &amp; Erdbeeren</span>
-            <span lang-fr>Crème pâtissière &amp; Fraises</span>
-            <span lang-it>Crema pasticcera &amp; Fragole</span>
-          </div>
-          <div class="item-price">5.50</div>
-        </div>
-      </div>
-
-      <!-- Κρέπες -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
-          <i class="fa-solid fa-cookie"></i>
-        </div>
-        <span>
-          <span lang-el>Κρέπες</span>
-          <span lang-en>Crepes</span>
-          <span lang-de>Crepes</span>
-          <span lang-fr>Crêpes</span>
-          <span lang-it>Crepes</span>
-        </span>
-      </div>
-
-      <div
-        style="background: rgba(212, 169, 106, 0.03); border: 1px solid rgba(212, 169, 106, 0.2); border-radius: 18px; padding: 10px 20px; margin-bottom: 24px; box-shadow: inset 0 2px 4px rgba(212, 169, 106, 0.02);">
-
-        <!-- Portion Size Note -->
-        <div style="text-align: center; margin-top: 14px; margin-bottom: 6px;">
-          <span
-            style="display: inline-block; font-family: 'Jost', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); background: rgba(214, 124, 94, 0.06); border: 1px solid rgba(214, 124, 94, 0.15); border-radius: 20px; padding: 4px 16px; font-weight: 700; box-shadow: 0 2px 8px rgba(214, 124, 94, 0.04);">
-            <span lang-el>Όλες οι μερίδες περιλαμβάνουν 2 τεμάχια</span>
-            <span lang-en>All portions include 2 pieces</span>
-            <span lang-de>Alle Portionen beinhalten 2 Stück</span>
-            <span lang-fr>Toutes les portions comprennent 2 pièces</span>
-            <span lang-it>Tutte le porzioni includono 2 pezzi</span>
-          </span>
-        </div>
-
-        <!-- Chocolate Crepes -->
-        <div class="item">
-          <div class="item-header">
-            <div class="item-title">
-              <span lang-el>Κρέπα Σοκολάτα</span>
-              <span lang-en>Chocolate Crepe</span>
-              <span lang-de>Schokoladen-Crepe</span>
-              <span lang-fr>Crêpe au Chocolat</span>
-              <span lang-it>Crepe al Cioccolato</span>
-            </div>
-            <div class="item-price">4.50</div>
-          </div>
-          <div class="item-desc">
-            <span lang-el>Με πλούσια, λαχταριστή πραλίνα σοκολάτας</span>
-            <span lang-en>Filled with rich, delicious chocolate praline</span>
-            <span lang-de>Gefüllt mit reichhaltiger, köstlicher Schokoladenpraline</span>
-            <span lang-fr>Fourrée d'une délicieuse et riche praline au chocolat</span>
-            <span lang-it>Ripiene di una ricca e deliziosa pralina al cioccolato</span>
-          </div>
-          <span lang-it>Con pralina al cioccolato e granella di biscotto</span>
-        </div>
-      </div>
-
-      <!-- Chocolate, Biscuit, Banana -->
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">
-            <span lang-el>Κρέπα Σοκολάτα, Μπισκότο &amp; Μπανάνα <span class="chef-star"><i
-                  class="fa-solid fa-star"></i> Δημοφιλές</span></span>
-            <span lang-en>Chocolate, Biscuit &amp; Banana Crepe <span class="chef-star"><i class="fa-solid fa-star"></i>
-                Popular</span></span>
-            <span lang-de>Crepe mit Schokolade, Keks &amp; Banane <span class="chef-star"><i
-                  class="fa-solid fa-star"></i> Beliebt</span></span>
-            <span lang-fr>Crêpe Chocolat, Biscuit &amp; Banane <span class="chef-star"><i class="fa-solid fa-star"></i>
-                Populaire</span></span>
-            <span lang-it>Crepe Cioccolato, Biscotto &amp; Banana <span class="chef-star"><i
-                  class="fa-solid fa-star"></i> Popolare</span></span>
-          </div>
-          <div class="item-price">5.50</div>
-        </div>
-        <div class="item-desc">
-          <span lang-el>Ο απόλυτος συνδυασμός με σοκολάτα, τριμμένο μπισκότο και φρέσκια μπανάνα</span>
-          <span lang-en>The ultimate combination of chocolate, crushed biscuit, and fresh banana slices</span>
-          <span lang-de>Die ultimative Kombination aus Schokolade, Keksstreuseln und frischen Bananenscheiben</span>
-          <span lang-fr>L'association parfaite de chocolat, brisures de biscuits et tranches de banane fraîche</span>
-          <span lang-it>L'abbinamento perfetto di cioccolato, granella di biscotto e fettine di banana fresca</span>
-        </div>
-      </div>
       <div class="item" style="border-bottom: none;">
         <div class="item-header">
           <div class="item-title">
-            <span lang-el>Κρέπα με Μέλι, Μπανάνα &amp; Καρύδια <span class="vbadge">V</span></span>
-            <span lang-en>Honey, Banana &amp; Walnut Crepe <span class="vbadge">V</span></span>
-            <span lang-de>Crepe mit Honig, Banane &amp; Walnüssen <span class="vbadge">V</span></span>
-            <span lang-fr>Crêpe Miel, Banane &amp; Noix <span class="vbadge">V</span></span>
-            <span lang-it>Crepe Miele, Banana &amp; Noci <span class="vbadge">V</span></span>
+            <span lang-el>Γλυκό καλτσόνε <span class="vbadge">V</span></span>
+            <span lang-en>Sweet Calzone <span class="vbadge">V</span></span>
+            <span lang-de>Süße Calzone <span class="vbadge">V</span></span>
+            <span lang-fr>Calzone Sucrée <span class="vbadge">V</span></span>
+            <span lang-it>Calzone Dolce <span class="vbadge">V</span></span>
           </div>
-          <div class="item-price">5.50</div>
+          <div class="item-price">9.00</div>
         </div>
         <div class="item-desc">
-          <span lang-el>Μία παραδοσιακή γλυκιά επιλογή με αγνό μέλι, φρέσκια μπανάνα και καρύδια</span>
-          <span lang-en>A delightful sweet choice with pure honey, fresh banana slices, and walnuts</span>
-          <span lang-de>Eine köstliche süße Wahl mit reinem Honig, frischen Bananenscheiben und Walnüssen</span>
-          <span lang-fr>Un choix sucré exquis avec du miel pur, des tranches de banane fraîche et des noix</span>
-          <span lang-it>Una deliziosa scelta dolce con miele puro, fettine di banana fresca e noci</span>
+          <span lang-el>Με μπανάνα, μπισκότο, σοκολάτα</span>
+          <span lang-en>With banana, biscuit, chocolate</span>
+          <span lang-de>Mit Banane, Keks, Schokolade</span>
+          <span lang-fr>Avec banane, biscuit, chocolat</span>
+          <span lang-it>Con banana, biscotto, cioccolato</span>
         </div>
       </div>
 
-      <!-- Παγωτά -->
-      <div class="cat-label">
-        <div class="cat-icon-wrap">
-          <i class="fa-solid fa-ice-cream"></i>
-        </div>
-        <span>
-          <span lang-el>Παγωτά</span>
-          <span lang-en>Ice Cream</span>
-          <span lang-de>Eiscreme</span>
-          <span lang-fr>Glaces</span>
-          <span lang-it>Gelati</span>
-        </span>
-      </div>
-
-      <div class="ice-card"
-        style="background: linear-gradient(135deg, rgba(212, 169, 106, 0.08) 0%, rgba(214, 124, 94, 0.08) 100%); border: 1.5px solid rgba(212, 169, 106, 0.4); border-radius: 20px; box-shadow: 0 8px 32px rgba(212, 169, 106, 0.06); padding: 26px 22px; margin: 16px 0;">
-        <div>
-          <div class="ice-title">
-            <span lang-el>Παγωτό</span>
-            <span lang-en>Ice Cream</span>
-            <span lang-de>Eiscreme</span>
-            <span lang-fr>Glace</span>
-            <span lang-it>Gelato</span>
-          </div>
-          <div style="margin-top: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <span
-              style="display: inline-block; font-size: 11px; background: rgba(212, 169, 106, 0.15); border: 1px solid rgba(212, 169, 106, 0.35); border-radius: 12px; padding: 3px 10px; font-family: 'Jost', sans-serif; color: var(--br); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; line-height: 1;">
-              <span lang-el>Ανά Μπάλα</span>
-              <span lang-en>Per Scoop</span>
-              <span lang-de>Pro Kugel</span>
-              <span lang-fr>Par Boule</span>
-              <span lang-it>Per Pallina</span>
-            </span>
-            <span
-              style="font-family: 'Jost', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); font-weight: 600;">
-              <span lang-el>Με σιρόπι (Φράουλα ή Σοκολάτα)</span>
-              <span lang-en>With syrup (Strawberry or Chocolate)</span>
-              <span lang-de>Mit Sirup (Erdbeere oder Schokolade)</span>
-              <span lang-fr>Avec coulis (Fraise ou Chocolat)</span>
-              <span lang-it>Con sciroppo (Fragola o Cioccolato)</span>
-            </span>
-          </div>
-          <div class="ice-flavors" style="margin-top: 10px; font-size: 16.5px;">
-            <span lang-el>Βανίλια · Σοκολάτα · Μπανάνα · Φράουλα · Φιστίκι</span>
-            <span lang-en>Vanilla · Chocolate · Banana · Strawberry · Pistachio</span>
-            <span lang-de>Vanille · Schokolade · Banane · Erdbeere · Pistazie</span>
-            <span lang-fr>Vanille · Chocolat · Banane · Fraise · Pistache</span>
-            <span lang-it>Vaniglia · Cioccolato · Banana · Fragola · Pistacchio</span>
-          </div>
-        </div>
-        <div class="ice-p" style="font-size: 26px; color: var(--accent); font-family: 'Literata', serif;">2.00</div>
-      </div>
     </div> <!-- END s_temp -->
   </div> <!-- END FOOD SECTIONS -->
 
@@ -2293,7 +1652,7 @@
 
 
     <!-- D1: COCKTAILS (Combined) -->
-    <div class="sec" id="d1">
+    <div class="sec" id="d1" data-hidden="true" style="display: none;">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-right: 15px;">
         <div style="flex: 1;">
           <div class="sec-title">Cocktails</div>
@@ -7337,82 +6696,7 @@
     }
   </script>
 
-  <!-- Chef Modal -->
-  <template>
-    <div id="chefModal"
-      style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(20, 15, 12, 0.7); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:9999; justify-content:center; align-items:flex-end; opacity:0; transition:opacity 0.4s ease;">
-      <!-- Close area to click out -->
-      <div style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:1;" onclick="closeChefModal()">
-      </div>
-
-      <div class="chef-modal-content"
-        style="position:relative; z-index:2; background:var(--sand); width:100%; max-height:85vh; overflow-y:auto; border-radius:32px 32px 0 0; box-shadow:0 -10px 40px rgba(0,0,0,0.25); padding:30px 30px 50px; text-align:center; transform:translateY(100%) translateZ(0); transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform;">
-
-        <!-- Close Handle -->
-        <div
-          style="width:40px; height:5px; background:var(--muted); opacity:0.25; border-radius:5px; margin:0 auto 30px; cursor:pointer;"
-          onclick="closeChefModal()"></div>
-
-        <!-- Chef Image / Avatar -->
-        <div
-          style="width:130px; height:130px; border-radius:50%; margin:0 auto 25px; padding:4px; background:linear-gradient(135deg, var(--accent), var(--br)); box-shadow:0 12px 30px rgba(139,94,60,0.35); position: relative;">
-          <img loading="lazy" src="ChefImage.jpg" alt="Chef Aggelos Vasilakeris"
-            style="width:100%; height:100%; object-fit:cover; border-radius:50%; border:3px solid var(--sand); display: block;">
-        </div>
-
-        <!-- Title -->
-        <div
-          style="font-family:'Cormorant Garamond', serif; font-size:18px; color:var(--muted); letter-spacing:3px; text-transform:uppercase; margin-bottom:5px;">
-          <span lang-el>Η Φιλοσοφια Μας</span><span lang-en>Our Philosophy</span><span lang-de>Unsere
-            Philosophie</span><span lang-fr>Notre Philosophie</span><span lang-it>La Nostra Filosofia</span>
-        </div>
-        <div
-          style="font-family:'Great Vibes', cursive; font-size:48px; color:var(--accent); line-height:1.1; margin-bottom:20px; padding:0 10px;">
-          Aggelos Vasilakeris
-        </div>
-
-        <div style="width:40px; height:2px; background:var(--accent); margin:0 auto 24px; opacity:0.6;"></div>
-
-        <div
-          style="font-size:17px; color:var(--muted); line-height:1.7; font-weight:400; font-style:italic; padding:0 10px;">
-          <span lang-el>«Ένα ταξίδι γεύσεων όπου η Μεσογειακή παράδοση συναντά τη μοντέρνα γαστρονομία. Κάθε πιάτο είναι
-            δημιουργημένο με πάθος, εκλεκτές πρώτες ύλες και έμπνευση από τη θάλασσα.»</span>
-          <span lang-en>«A journey of flavors where Mediterranean tradition meets modern gastronomy. Every dish is
-            created
-            with passion, premium ingredients, and inspiration from the sea.»</span>
-          <span lang-de>«Eine Reise der Aromen, bei der mediterrane Tradition auf moderne Gastronomie trifft. Jedes
-            Gericht wird mit Leidenschaft, erstklassigen Zutaten und Inspiration aus dem Meer kreiert.»</span>
-          <span lang-fr>« Un voyage de saveurs où la tradition méditerranéenne rencontre la gastronomie moderne. Chaque
-            plat est créé avec passion, des ingrédients premium et s'inspire de la mer. »</span>
-          <span lang-it>« Un viaggio di sapori dove la tradizione mediterranea incontra la gastronomia moderna. Ogni
-            piatto è creato con passione, ingredienti di qualità e si ispira al mare. »</span>
-        </div>
-
-        <!-- Signature & Socials -->
-        <div style="margin-top:35px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-          <div
-            style="font-family:'Cormorant Garamond', serif; font-size:20px; color:var(--br); font-weight:600; text-transform:uppercase; letter-spacing:2px;">
-            Executive Chef</div>
-
-          <div style="display: flex; gap: 20px; justify-content: center; margin-top: 4px;">
-            <a href="https://www.tiktok.com/@chef.aggelos.vasilakeris" target="_blank"
-              style="color: var(--muted); font-size: 22px; transition: all 0.3s ease; text-decoration: none;"
-              onmouseover="this.style.color='var(--accent)'; this.style.transform='scale(1.1)';"
-              onmouseout="this.style.color='var(--muted)'; this.style.transform='scale(1)';">
-              <i class="fa-brands fa-tiktok"></i>
-            </a>
-            <a href="https://www.instagram.com/chef_aggelos_vasilakeris/" target="_blank"
-              style="color: var(--muted); font-size: 22px; transition: all 0.3s ease; text-decoration: none;"
-              onmouseover="this.style.color='var(--accent)'; this.style.transform='scale(1.1)';"
-              onmouseout="this.style.color='var(--muted)'; this.style.transform='scale(1)';">
-              <i class="fa-brands fa-instagram"></i>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </template>
+  <!-- Chef Modal template removed -->
 
   <!-- QR Share Modal -->
   <div id="qrModal"
@@ -7454,9 +6738,25 @@
   <script>
     function updateSunsetTimers() {
       const now = new Date();
-      // Average sunset time in Kos during summer is around 20:20
+      // Seasonal winter/year-round sunset times in Kos (e.g. ~17:10 in Nov-Jan)
+      const month = now.getMonth(); // 0 = Jan ... 11 = Dec
+      const winterSunsetByMonth = {
+        0: [17, 25], // Jan
+        1: [17, 55], // Feb
+        2: [18, 25], // Mar
+        3: [19, 45], // Apr (DST)
+        4: [20, 10], // May
+        5: [20, 25], // Jun
+        6: [20, 25], // Jul
+        7: [19, 55], // Aug
+        8: [19, 15], // Sep
+        9: [18, 30], // Oct
+        10: [17, 10], // Nov
+        11: [17, 10]  // Dec
+      };
+      const [sunsetHour, sunsetMin] = winterSunsetByMonth[month] || [17, 10];
       const target = new Date();
-      target.setHours(20, 20, 0, 0);
+      target.setHours(sunsetHour, sunsetMin, 0, 0);
 
       // If past sunset, countdown to tomorrow's sunset
       if (now > target) {
@@ -7485,6 +6785,39 @@
   </button>
   <audio id="ambient-waves" src="waves.mp3" loop preload="none"></audio>
   <audio id="ambient-music" src="music.mp3" loop preload="none"></audio>
+
+  <!-- WINTER DRINK FINDER MODAL -->
+  <div id="winter-quiz-modal" class="quiz-modal">
+    <div class="quiz-overlay" onclick="closeWinterQuiz()"></div>
+    <div class="quiz-content">
+      <button class="quiz-close" onclick="closeWinterQuiz()">×</button>
+      <div class="quiz-header">
+        <i class="fa-solid fa-wine-glass"></i>
+        <div class="quiz-title">
+          <span lang-el>Χειμερινός Οδηγός Ποτών</span>
+          <span lang-en>Find Your Winter Sip</span>
+          <span lang-de>Ihr perfektes Wintergetränk</span>
+          <span lang-fr>Trouvez votre Boisson d'Hiver</span>
+          <span lang-it>Trova il tuo Drink Invernale</span>
+        </div>
+      </div>
+
+      <div class="quiz-progress" id="winter-quiz-progress"
+        style="display: flex; justify-content: center; gap: 8px; margin-bottom: 20px;">
+        <div class="quiz-dot" id="winter-dot-0"
+          style="width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.3s;">
+        </div>
+        <div class="quiz-dot" id="winter-dot-1"
+          style="width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.3s;">
+        </div>
+        <div class="quiz-dot" id="winter-dot-2"
+          style="width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.3s;">
+        </div>
+      </div>
+
+      <div class="quiz-body" id="winter-quiz-step-container"></div>
+    </div>
+  </div>
 
   <!-- QUIZ MODAL -->
   <div id="quiz-modal" class="quiz-modal">
@@ -7562,9 +6895,9 @@
       </div>
       <div class="welcome-options">
         <button class="welcome-btn" onclick="startTourFlow('drinks')">
-          <i class="fa-solid fa-martini-glass-citrus"></i>
-          <span lang-el>Ποτά & Cocktails</span><span lang-en>Drinks & Cocktails</span><span lang-de>Getränke &
-            Cocktails</span><span lang-fr>Boissons & Cocktails</span><span lang-it>Bevande & Cocktail</span>
+          <i class="fa-solid fa-wine-glass"></i>
+          <span lang-el>Ποτά &amp; Κρασιά</span><span lang-en>Drinks &amp; Wine</span><span lang-de>Getränke &amp;
+            Weine</span><span lang-fr>Boissons &amp; Vins</span><span lang-it>Bevande &amp; Vini</span>
         </button>
         <button class="welcome-btn" onclick="startTourFlow('food')">
           <i class="fa-solid fa-utensils"></i>
