@@ -22,8 +22,16 @@ for(const name of files.filter(name=>/\.(html|js)$/.test(name))) {
       throw Error('Missing local asset '+url+' referenced by '+name);
   }
 }
+// Netlify can prepopulate dist with files such as netlify.toml. Keep that
+// directory outside the release and publish only files selected by this build.
+if (fs.existsSync(output)) {
+  if (!fs.lstatSync(output).isDirectory()) throw Error('Use a regular dist directory');
+  if (process.env.NETLIFY==='true' && process.env.CI==='true' && fs.readdirSync(output).length) {
+    const previous=fs.mkdtempSync(path.resolve('.netlify-previous-'));
+    fs.renameSync(path.resolve(output),path.join(previous,'dist'));
+  }
+}
 fs.mkdirSync(output,{recursive:true});
-if(fs.lstatSync(output).isSymbolicLink())throw Error('Use a regular dist directory');
 for(const existing of fs.readdirSync(output)) {
   if(!files.includes(existing))throw Error('Unexpected file in dist directory '+existing);
 }

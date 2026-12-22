@@ -11,6 +11,7 @@ Thumbs.db
 .env
 .env.*
 .netlify/
+.netlify-previous-*/
 
 node_modules/
 dist/
