@@ -1,0 +1,15 @@
+{
+  "name": "saloon-menu",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/cms.test.cjs tests/database.test.cjs",
+    "demo": "node tests/preview.cjs",
+    "phone": "node tests/phone.cjs",
+    "build": "node tests/build.cjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "jsdom": "26.1.0"
+  }
+}

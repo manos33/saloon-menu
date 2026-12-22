@@ -9,4 +9,9 @@ Thumbs.db
 
 # Local Environment
 .env
-.env.local
+.env.*
+.netlify/
+
+node_modules/
+dist/
+.saloon-backups/

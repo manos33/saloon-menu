@@ -3,42 +3,49 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="color-scheme" content="only light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fff9f0">
 
   <title>Saloon Beachbar &amp; Restaurant | Menu</title>
   <meta name="description"
-    content="Discover the official menu of Saloon Beachbar &amp; Restaurant. Enjoy our refreshing cocktails, delicious food, and beachside atmosphere.">
+    content="Discover the menu of Saloon Beachbar &amp; Restaurant in Mastichari, Kos. Enjoy signature grills, pizzas, pasta, burgers, fine Greek wines, and Italian Vescovi espresso.">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:title" content="Saloon Beachbar &amp; Restaurant | Menu">
   <meta property="og:description"
-    content="Explore our delicious food, premium drinks, and signature cocktails by the sea.">
+    content="Explore our menu in Mastichari, Kos with signature grills, pizzas, pasta, fine Greek wines &amp; Vescovi espresso.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="favicon.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Saloon Beachbar &amp; Restaurant | Menu">
   <meta name="twitter:description"
-    content="Explore our delicious food, premium drinks, and signature cocktails by the sea.">
+    content="Explore our menu in Mastichari, Kos — signature grills, pizzas, pasta, fine Greek wines &amp; Vescovi espresso.">
   <meta name="twitter:image" content="favicon.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=block&subset=greek,greek-ext,latin-ext"
+    href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans:wght@400;500;600;700&family=Great+Vibes&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=block&subset=greek,greek-ext,latin-ext"
     rel="stylesheet">
 
   <!-- Favicons -->
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="saloon-32.png">
   <link rel="apple-touch-icon" href="favicon.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body data-lang="el">
+<body data-lang="el" class="menu-loading">
+  <div id="menuLoading" role="status">
+    <strong>SALOON</strong>
+    <p>Loading menu…</p>
+    <button hidden type="button" onclick="location.reload()">Try again · Δοκιμάστε ξανά</button>
+    <noscript>Please enable JavaScript to see the current menu.</noscript>
+  </div>
 
   <!-- SPLASH SCREEN -->
   <div id="splash-screen" class="splash-screen">
@@ -47,7 +54,7 @@
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
     <div class="splash-content">
-      <div class="splash-welcome">Welcome to</div>
+      <div data-copy="header/splash_welcome" class="splash-welcome">Welcome to</div>
       <div class="splash-logo">
         S A L
         <svg viewBox="0 0 100 85" width="1em" height="0.85em" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
@@ -60,7 +67,7 @@
         </svg>
         O N
       </div>
-      <div class="splash-winter-sub">Winter Edition</div>
+      <div data-copy="header/edition_badge" class="splash-winter-sub">Winter Edition</div>
     </div>
     <div class="splash-winter-horizon">
       <div class="splash-glow-orb"></div>
@@ -80,32 +87,9 @@
 
   <!-- HEADER -->
   <div class="mh">
-    <!-- Snow Toggle (tiny floating pill) -->
-    <button id="snow-toggle" class="snow-toggle-btn active" onclick="toggleSnow()" aria-label="Toggle Snowfall" title="Toggle Snow">
-      <i class="fa-regular fa-snowflake"></i>
-    </button>
-
-    <!-- Theme Toggle -->
-    <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
-      <i class="fa-solid fa-moon"></i>
-    </button>
-
-    <!-- Floating Feedback Button (Hidden) -->
-    <!--
-    <a href="feedback.html" class="floating-feedback-btn"
-      style="display: none !important; position: fixed; bottom: 145px; right: 20px; background: var(--accent); color: white; border-radius: 25px; padding: 12px 18px; font-family: 'Jost', sans-serif; font-size: 13.5px; font-weight: 700; text-decoration: none; align-items: center; gap: 6px; box-shadow: 0 6px 20px rgba(214, 124, 94, 0.4); z-index: 999; transition: transform 0.2s ease;">
-      <i class="fa-solid fa-heart" style="color: #fff; font-size: 14px;"></i>
-      <span lang-el>Αξιολόγηση</span>
-      <span lang-en>Feedback</span>
-      <span lang-de>Bewertung</span>
-      <span lang-fr>Avis</span>
-      <span lang-it>Recensione</span>
-    </a>
-    -->
-
     <div class="mh-logo" style="margin-bottom: 5px; white-space: nowrap;">
       S A L <svg viewBox="0 0 100 85" width="1em" height="0.85em" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-        style="color: #d67c5e; vertical-align: middle; margin: 0 0.05em; transform: translateY(-0.08em);">
+        style="color: var(--accent); vertical-align: middle; margin: 0 0.05em; transform: translateY(-0.08em);">
         <path d="M 15,40 A 35,35 0 0,1 85,40 Z" />
         <rect x="0" y="45" width="100" height="6" />
         <rect x="15" y="55" width="70" height="6" />
@@ -113,51 +97,41 @@
         <rect x="40" y="75" width="20" height="6" />
       </svg> O N
     </div>
-    <div class="mh-sub">Beachbar &nbsp;·&nbsp; Restaurant</div>
+    <div data-copy="header/header_sub" class="mh-sub">Beachbar &nbsp;·&nbsp; Restaurant</div>
     <div class="winter-edition-badge">
       <span class="winter-line"></span>
       <i class="fa-regular fa-snowflake"></i>
-      <span class="winter-edition-text">Winter Edition</span>
+      <span data-copy="header/edition_badge" class="winter-edition-text">Winter Edition</span>
       <i class="fa-regular fa-snowflake"></i>
       <span class="winter-line"></span>
     </div>
 
-    <div style="margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px;">
-      <div
-        style="font-family: 'Literata', serif; font-size: 16px; color: var(--muted); letter-spacing: 1.5px; font-weight: 500; text-transform: uppercase;">
-        <span lang-el>Μενού Φαγητού</span><span lang-en>Food Menu</span><span lang-de>Speisekarte</span><span
-          lang-fr>Menu Cuisine</span><span lang-it>Menu Cucina</span>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px;">
-        <div style="font-family: 'Literata', serif; font-style: italic; font-size: 15px; color: var(--muted);">
-          <span lang-el>από </span><span lang-en>by</span><span lang-de>von</span><span lang-fr>par</span><span
-            lang-it>da</span>
-        </div>
-        <div
-          style="font-family: 'Great Vibes', cursive; font-size: 32px; color: #d67c5e; line-height: 1; position:relative; display:inline-block;">
-          <span lang-el>The Saloon Family</span><span lang-en>The Saloon Family</span><span lang-de>The Saloon
-            Family</span><span lang-fr>The Saloon Family</span><span lang-it>The Saloon Family</span>
-        </div>
-      </div>
+    <div class="menu-signature" lang="en">
+      <div>Food Menu</div>
+      <em>by</em> <span>The Saloon Family</span>
     </div>
 
     <!-- Food/Drinks Mode Switcher -->
     <div class="mode-toggle-wrap">
       <div class="mode-toggle">
-        <div class="mode-btn active" onclick="switchMode('food', this)">
+        <button type="button" class="mode-btn active" data-mode="discover">
+          <i class="fa-solid fa-compass" aria-hidden="true"></i><span id="discoverModeLabel">Discover</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="food">
           <i class="fa-solid fa-utensils" style="font-size: 13px;"></i>
-          <span lang-el>Φαγητό</span><span lang-en>Food</span><span lang-de>Speisen</span><span
+          <span lang-el data-copy="header/mode_food">Φαγητό</span><span lang-en>Food</span><span lang-de>Speisen</span><span
             lang-fr>Cuisine</span><span lang-it>Cucina</span>
-        </div>
-        <div class="mode-btn" onclick="switchMode('drinks', this)">
+        </button>
+        <button type="button" class="mode-btn" data-mode="drinks">
           <i class="fa-solid fa-martini-glass-citrus" style="font-size: 13px;"></i>
-          <span lang-el>Ποτά</span><span lang-en>Drinks</span><span lang-de>Getränke</span><span
+          <span lang-el data-copy="header/mode_drinks">Ποτά</span><span lang-en>Drinks</span><span lang-de>Getränke</span><span
             lang-fr>Boissons</span><span lang-it>Bevande</span>
-        </div>
+        </button>
       </div>
     </div>
 
-    <div class="mh-tag" style="display: flex; justify-content: center;">
+    <details id="languagePicker">
+      <summary aria-label="Language"><i class="fa-solid fa-globe" aria-hidden="true"></i><span id="languageCode"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="lang-segmented-control" style="margin-top: 8px;">
         <div class="lang-slider"></div>
         <button class="lang-segment-btn" onclick="changeLanguage('el')">🇬🇷 EL</button>
@@ -166,15 +140,31 @@
         <button class="lang-segment-btn" onclick="changeLanguage('fr')">🇫🇷 FR</button>
         <button class="lang-segment-btn" onclick="changeLanguage('it')">🇮🇹 IT</button>
       </div>
-    </div>
+    </details>
 
     <!-- SEARCH BAR -->
     <div class="search-wrap-container">
       <div class="search-box">
-        <i class="fa-solid fa-search search-icon"></i>
-        <input type="text" id="searchInput" placeholder="Αναζήτηση μενού..." oninput="handleSearch()">
-        <i class="fa-solid fa-times search-clear" id="searchClear" onclick="clearSearch()" style="display: none;"></i>
+        <i class="fa-solid fa-search search-icon" aria-hidden="true"></i>
+        <input type="text" id="searchInput" placeholder="Αναζήτηση μενού..." aria-label="Αναζήτηση μενού" oninput="handleSearch()">
+        <i class="fa-solid fa-times search-clear" id="searchClear" onclick="clearSearch()" role="button" aria-label="Clear search" style="display: none;"></i>
       </div>
+      <button id="densityToggle" type="button" aria-pressed="false" onclick="toggleDensity()">
+        <i class="fa-solid fa-list" aria-hidden="true"></i><span>Compact</span>
+      </button>
+      <div id="dietFilters"></div>
+    </div>
+    <div class="menu-preferences">
+      <button id="openSaved" type="button" hidden><i class="fa-solid fa-heart" aria-hidden="true"></i> <span></span></button>
+      <button id="snow-toggle" class="snow-toggle-btn active" onclick="toggleSnow()" aria-label="Toggle Snowfall" title="Toggle Snow">
+        <i class="fa-regular fa-snowflake"></i>
+      </button>
+      <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button id="ambient-toggle" class="ambient-toggle" onclick="toggleAmbientSound()" aria-label="Toggle ambient sound">
+        <i class="fa-solid fa-music" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 
@@ -183,7 +173,7 @@
     <div class="announce-slides">
       <div class="announce-slide active">
         <i class="fa-solid fa-fire-burner"></i>
-        <span lang-el>Ζεσταθείτε με το νέο μας χειμερινό μενού — Σχάρα, Πίτσες &amp; Ζυμαρικά!</span>
+        <span lang-el data-copy="banner/announce_slide_1">Ζεσταθείτε με το νέο μας χειμερινό μενού — Σχάρα, Πίτσες &amp; Ζυμαρικά!</span>
         <span lang-en>Warm up with our new Winter Menu — Grill, Pizzas &amp; Pasta!</span>
         <span lang-de>Wärmen Sie sich mit unserem neuen Wintermenü — Grill, Pizza &amp; Pasta!</span>
         <span lang-fr>Réchauffez-vous avec notre nouveau Menu d'Hiver — Grill, Pizzas &amp; Pâtes !</span>
@@ -191,7 +181,7 @@
       </div>
       <div class="announce-slide">
         <i class="fa-solid fa-wine-glass"></i>
-        <span lang-el>Εκλεκτά ελληνικά κρασιά &amp; ιταλικός Vescovi espresso δίπλα στη θάλασσα</span>
+        <span lang-el data-copy="banner/announce_slide_2">Εκλεκτά ελληνικά κρασιά &amp; ιταλικός Vescovi espresso δίπλα στη θάλασσα</span>
         <span lang-en>Fine Greek wines &amp; Italian Vescovi espresso for cozy winter evenings</span>
         <span lang-de>Erlesene griechische Weine &amp; italienischer Vescovi Espresso am Meer</span>
         <span lang-fr>Vins grecs raffinés &amp; espresso italien Vescovi pour vos soirées d'hiver</span>
@@ -199,14 +189,14 @@
       </div>
       <div class="announce-slide">
         <i class="fa-solid fa-camera-retro"></i>
-        <span lang-el>Απαθανατίστε τις χειμωνιάτικες Saloon στιγμές σας!</span>
+        <span lang-el data-copy="banner/announce_slide_3">Απαθανατίστε τις χειμωνιάτικες Saloon στιγμές σας!</span>
         <span lang-en>Capture your cozy Saloon Winter Moments!</span>
         <span lang-de>Halten Sie Ihre gemütlichen Saloon-Wintermomente fest!</span>
         <span lang-fr>Capturez vos doux moments d'hiver au Saloon !</span>
         <span lang-it>Cattura i tuoi momenti invernali al Saloon!</span>
       </div>
     </div>
-    <button class="announce-dismiss" onclick="this.parentElement.style.display='none'" aria-label="Close">×</button>
+    <button type="button" class="announce-dismiss" onclick="event.stopPropagation(); this.parentElement.style.display='none'" aria-label="Close announcement">×</button>
   </div>
 
   <!-- FOOD NAV -->
@@ -254,7 +244,7 @@
       <button class="nav-btn nav-btn-drinks" onclick="showCategory('d6',this, 'drinks')">
         <i class="fa-solid fa-glass-water" style="margin-right:5px;opacity:0.8;"></i><span
           lang-el>Ροφήματα/Χυμοί</span><span lang-en>Beverages</span><span lang-de>Erfrischungsgetränke</span><span
-          lang-fr>Boissons & Jus</span><span lang-it>Bevande e Succhi</span>
+          lang-fr>Boissons &amp; Jus</span><span lang-it>Bevande e Succhi</span>
       </button>
     </div>
   </div>
@@ -263,14 +253,14 @@
     <!-- S0: OFFERS -->
     <div class="sec active" id="s0">
       <div class="sec-title">
-        <span lang-el>Ανακαλύψτε</span>
+        <span lang-el data-copy="discover/discover_title">Ανακαλύψτε</span>
         <span lang-en>Discover</span>
         <span lang-de>Entdecken</span>
         <span lang-fr>Découvrir</span>
         <span lang-it>Scopri</span>
       </div>
       <div class="sec-en">
-        <span lang-el>Εμπειρίες <span style="font-family: 'Jost', sans-serif;">&amp;</span> Νέα</span>
+        <span lang-el data-copy="discover/discover_subtitle">Εμπειρίες <span style="font-family: 'Jost', sans-serif;">&amp;</span> Νέα</span>
         <span lang-en>Experiences <span style="font-family: 'Jost', sans-serif;">&amp;</span> News</span>
         <span lang-de>Erlebnisse <span style="font-family: 'Jost', sans-serif;">&amp;</span> News</span>
         <span lang-fr>Expériences <span style="font-family: 'Jost', sans-serif;">&amp;</span> Nouveautés</span>
@@ -278,38 +268,36 @@
       </div>
       <div class="sec-divider"></div>
 
-      <!-- EXPERIENCES & SERVICES — moved first -->
-      <div class="cat-label">
-        <span lang-el>Εμπειρίες <span style="font-family: 'Jost', sans-serif;">&amp;</span> Υπηρεσίες</span>
-        <span lang-en>Experiences <span style="font-family: 'Jost', sans-serif;">&amp;</span> Services</span>
-        <span lang-de>Erlebnisse <span style="font-family: 'Jost', sans-serif;">&amp;</span> Angebote</span>
-        <span lang-fr>Expériences <span style="font-family: 'Jost', sans-serif;">&amp;</span> Services</span>
-        <span lang-it>Esperienze <span style="font-family: 'Jost', sans-serif;">&amp;</span> Servizi</span>
+      <!-- Optional guest experiences -->
+      <div data-block="experiences" class="cat-label"><i class="fa-regular fa-compass" aria-hidden="true"></i>
+        <span lang-el data-copy="discover/experiences_heading">Εμπειρίες στο Saloon</span>
+        <span lang-en>Saloon Experiences</span><span lang-de>Saloon Erlebnisse</span>
+        <span lang-fr>Expériences Saloon</span><span lang-it>Esperienze Saloon</span>
       </div>
 
       <!-- OPTION A: Winter Sommelier & Warm Drinks Finder (Hidden) -->
-      <div class="winter-finder-card" onclick="openWinterQuiz()" style="display: none;">
+      <div data-block="pairing" class="winter-finder-card" onclick="openWinterQuiz()" style="display: none;">
         <div class="winter-finder-icon">
           <i class="fa-solid fa-wine-glass fa-beat-fade" style="--fa-animation-duration: 3.5s;"></i>
         </div>
         <div class="quiz-trigger-content">
           <div class="winter-finder-pill">
             <i class="fa-regular fa-snowflake"></i>
-            <span lang-el>Χειμερινός Οδηγός</span>
+            <span lang-el data-copy="discover/finder_badge">Χειμερινός Οδηγός</span>
             <span lang-en>Winter Pairing</span>
             <span lang-de>Winter-Empfehlung</span>
             <span lang-fr>Sélection d'Hiver</span>
             <span lang-it>Guida Invernale</span>
           </div>
           <div class="winter-finder-title">
-            <span lang-el>Βρείτε το Ιδανικό σας Ποτό</span>
+            <span lang-el data-copy="discover/finder_title">Βρείτε το Ιδανικό σας Ποτό</span>
             <span lang-en>Find Your Winter Sip</span>
             <span lang-de>Finden Sie Ihr Wintergetränk</span>
             <span lang-fr>Trouvez votre Boisson d'Hiver</span>
             <span lang-it>Trova il tuo Drink Invernale</span>
           </div>
           <div class="winter-finder-desc">
-            <span lang-el>3 γρήγορες ερωτήσεις για το τέλειο ελληνικό κρασί ή ζεστό καφέ.</span>
+            <span lang-el data-copy="discover/finder_description">3 γρήγορες ερωτήσεις για το τέλειο ελληνικό κρασί ή ζεστό καφέ.</span>
             <span lang-en>3 quick questions to match you with our Greek wines or cozy coffees.</span>
             <span lang-de>3 schnelle Fragen für den perfekten griechischen Wein oder warmen Kaffee.</span>
             <span lang-fr>3 questions rapides pour trouver votre vin grec ou café idéal.</span>
@@ -321,407 +309,229 @@
         </div>
       </div>
 
-      <!-- OPTION B: Winter Chef's Highlights Showcase -->
-      <div class="winter-highlights-card">
-        <div class="winter-highlights-glow"></div>
-        <div class="wh-top-row">
-          <span class="wh-kicker">
-            <i class="fa-solid fa-fire-burner"></i>
-            <span lang-el>Επιλογές Σεφ</span>
+      <article data-block="highlights" class="experience-card winter-highlights-card">
+        <header class="experience-copy">
+          <div class="experience-kicker wh-kicker">
+            <i class="fa-solid fa-fire-burner" aria-hidden="true"></i> <span lang-el data-copy="discover/highlights_badge">Επιλογές Σεφ</span>
             <span lang-en>Winter Table</span>
             <span lang-de>Winter-Highlights</span>
             <span lang-fr>Table d'Hiver</span>
             <span lang-it>Speciale Inverno</span>
-          </span>
-        </div>
-        <div class="wh-heading">
-          <span lang-el>Τα Αγαπημένα του Χειμώνα</span>
-          <span lang-en>Chef's Cozy Favorites</span>
-          <span lang-de>Unsere Winter-Favoriten</span>
-          <span lang-fr>Nos Incontournables d'Hiver</span>
-          <span lang-it>I Preferiti dell'Inverno</span>
-        </div>
-        <div class="wh-sub">
-          <span lang-el>Ζεστά πιάτα σχάρας, burgers &amp; γλυκά — πατήστε για να τα δείτε στο μενού.</span>
-          <span lang-en>Signature grills, juicy burgers &amp; warm desserts — tap to jump to the dish.</span>
-          <span lang-de>Grillspezialitäten, saftige Burger &amp; Desserts — tippen für mehr Details.</span>
-          <span lang-fr>Grillades signature, burgers &amp; desserts chauds — appuyez pour découvrir.</span>
-          <span lang-it>Grigliate, burger succosi &amp; dolci caldi — tocca per scoprire il piatto.</span>
-        </div>
-
+          </div>
+          <h3 class="wh-heading"><span lang-el data-copy="discover/highlights_title">Τα Αγαπημένα του Χειμώνα</span>
+            <span lang-en>Chef's Cozy Favorites</span>
+            <span lang-de>Unsere Winter-Favoriten</span>
+            <span lang-fr>Nos Incontournables d'Hiver</span>
+            <span lang-it>I Preferiti dell'Inverno</span></h3>
+          <p><span lang-el data-copy="discover/highlights_description">Ζεστά πιάτα σχάρας, burgers &amp; γλυκά — πατήστε για να τα δείτε στο μενού.</span>
+            <span lang-en>Signature grills, juicy burgers &amp; warm desserts — tap to jump to the dish.</span>
+            <span lang-de>Grillspezialitäten, saftige Burger &amp; Desserts — tippen für mehr Details.</span>
+            <span lang-fr>Grillades signature, burgers &amp; desserts chauds — appuyez pour découvrir.</span>
+            <span lang-it>Grigliate, burger succosi &amp; dolci caldi — tocca per scoprire il piatto.</span></p>
+        </header>
         <div class="wh-grid">
-          <div class="wh-tile" onclick="jumpToFoodCategory('cat-mains')">
-            <div class="wh-tile-top">
-              <div class="wh-tile-icon"><i class="fa-solid fa-fire"></i></div>
-              <div class="wh-tile-price">18.00€</div>
-            </div>
-            <div>
-              <div class="wh-tile-name">Tomahawk</div>
-              <div class="wh-tile-note">
-                <span lang-el>Με πατάτες, ρύζι &amp; πίτες</span>
-                <span lang-en>With fries, rice &amp; pitas</span>
-                <span lang-de>Mit Pommes, Reis &amp; Pita</span>
-                <span lang-fr>Frites, riz &amp; pains pita</span>
-                <span lang-it>Patatine, riso &amp; pita</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="wh-tile" onclick="jumpToFoodCategory('cat-mains')">
-            <div class="wh-tile-top">
-              <div class="wh-tile-icon"><i class="fa-solid fa-users"></i></div>
-              <div class="wh-tile-price">28.00€</div>
-            </div>
-            <div>
-              <div class="wh-tile-name">
-                <span lang-el>Mix Grill για 2</span>
-                <span lang-en>Mix Grill for 2</span>
-                <span lang-de>Mix Grill für 2</span>
-                <span lang-fr>Mix Grill pour 2</span>
-                <span lang-it>Grigliata per 2</span>
-              </div>
-              <div class="wh-tile-note">
-                <span lang-el>Ιδανικό για μοίρασμα</span>
-                <span lang-en>Made for sharing</span>
-                <span lang-de>Perfekt zum Teilen</span>
-                <span lang-fr>Idéal à partager</span>
-                <span lang-it>Ideale da condividere</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="wh-tile" onclick="jumpToFoodCategory('cat-burgers')">
-            <div class="wh-tile-top">
-              <div class="wh-tile-icon"><i class="fa-solid fa-burger"></i></div>
-              <div class="wh-tile-price">10.00€</div>
-            </div>
-            <div>
-              <div class="wh-tile-name">Truffle Burger</div>
-              <div class="wh-tile-note">
-                <span lang-el>Καπνιστό τυρί &amp; τρούφα</span>
-                <span lang-en>Smoked cheese &amp; truffle</span>
-                <span lang-de>Räucherkäse &amp; Trüffel</span>
-                <span lang-fr>Fromage fumé &amp; truffe</span>
-                <span lang-it>Affumicato &amp; tartufo</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="wh-tile" onclick="jumpToFoodCategory('cat-desserts')">
-            <div class="wh-tile-top">
-              <div class="wh-tile-icon"><i class="fa-solid fa-cake-candles"></i></div>
-              <div class="wh-tile-price">9.00€</div>
-            </div>
-            <div>
-              <div class="wh-tile-name">
-                <span lang-el>Γλυκό Καλτσόνε</span>
-                <span lang-en>Sweet Calzone</span>
-                <span lang-de>Süße Calzone</span>
-                <span lang-fr>Calzone Sucrée</span>
-                <span lang-it>Calzone Dolce</span>
-              </div>
-              <div class="wh-tile-note">
-                <span lang-el>Μπανάνα, μπισκότο &amp; σοκολάτα</span>
-                <span lang-en>Banana, biscuit &amp; chocolate</span>
-                <span lang-de>Banane, Keks &amp; Schokolade</span>
-                <span lang-fr>Banane, biscuit &amp; chocolat</span>
-                <span lang-it>Banana, biscotto &amp; cioccolato</span>
-              </div>
-            </div>
-          </div>
+          <button type="button" class="wh-tile" onclick="jumpToFoodCategory('cat-mains')">
+            <span class="wh-index" aria-hidden="true"></span>
+            <span class="wh-tile-copy">
+              <span class="wh-tile-name"><span data-copy="discover/tile1_name">Tomahawk</span></span>
+              <span class="wh-tile-note"><span lang-el data-copy="discover/tile1_note">Με πατάτες, ρύζι &amp; πίτες</span>
+            <span lang-en>With fries, rice &amp; pitas</span>
+            <span lang-de>Mit Pommes, Reis &amp; Pita</span>
+            <span lang-fr>Frites, riz &amp; pains pita</span>
+            <span lang-it>Patatine, riso &amp; pita</span></span>
+            </span>
+            <span class="wh-tile-price"><span data-copy="discover/tile1_price">18.00€</span></span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="wh-tile" onclick="jumpToFoodCategory('cat-mains')">
+            <span class="wh-index" aria-hidden="true"></span>
+            <span class="wh-tile-copy">
+              <span class="wh-tile-name"><span lang-el data-copy="discover/tile2_name">Mix Grill για 2</span>
+            <span lang-en>Mix Grill for 2</span>
+            <span lang-de>Mix Grill für 2</span>
+            <span lang-fr>Mix Grill pour 2</span>
+            <span lang-it>Grigliata per 2</span></span>
+              <span class="wh-tile-note"><span lang-el data-copy="discover/tile2_note">Ιδανικό για μοίρασμα</span>
+            <span lang-en>Made for sharing</span>
+            <span lang-de>Perfekt zum Teilen</span>
+            <span lang-fr>Idéal à partager</span>
+            <span lang-it>Ideale da condividere</span></span>
+            </span>
+            <span class="wh-tile-price"><span data-copy="discover/tile2_price">28.00€</span></span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="wh-tile" onclick="jumpToFoodCategory('cat-burgers')">
+            <span class="wh-index" aria-hidden="true"></span>
+            <span class="wh-tile-copy">
+              <span class="wh-tile-name"><span data-copy="discover/tile3_name">Truffle Burger</span></span>
+              <span class="wh-tile-note"><span lang-el data-copy="discover/tile3_note">Καπνιστό τυρί &amp; τρούφα</span>
+            <span lang-en>Smoked cheese &amp; truffle</span>
+            <span lang-de>Räucherkäse &amp; Trüffel</span>
+            <span lang-fr>Fromage fumé &amp; truffe</span>
+            <span lang-it>Affumicato &amp; tartufo</span></span>
+            </span>
+            <span class="wh-tile-price"><span data-copy="discover/tile3_price">10.00€</span></span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="wh-tile" onclick="jumpToFoodCategory('cat-desserts')">
+            <span class="wh-index" aria-hidden="true"></span>
+            <span class="wh-tile-copy">
+              <span class="wh-tile-name"><span lang-el data-copy="discover/tile4_name">Γλυκό Καλτσόνε</span>
+            <span lang-en>Sweet Calzone</span>
+            <span lang-de>Süße Calzone</span>
+            <span lang-fr>Calzone Sucrée</span>
+            <span lang-it>Calzone Dolce</span></span>
+              <span class="wh-tile-note"><span lang-el data-copy="discover/tile4_note">Μπανάνα, μπισκότο &amp; σοκολάτα</span>
+            <span lang-en>Banana, biscuit &amp; chocolate</span>
+            <span lang-de>Banane, Keks &amp; Schokolade</span>
+            <span lang-fr>Banane, biscuit &amp; chocolat</span>
+            <span lang-it>Banana, biscotto &amp; cioccolato</span></span>
+            </span>
+            <span class="wh-tile-price"><span data-copy="discover/tile4_price">9.00€</span></span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
         </div>
-
-        <button class="wh-cta" onclick="jumpToFoodCategory('cat-appetizers')">
-          <span lang-el>Δείτε Όλο το Χειμερινό Μενού</span>
-          <span lang-en>Explore Full Winter Menu</span>
-          <span lang-de>Gesamtes Wintermenü ansehen</span>
-          <span lang-fr>Découvrir Tout le Menu d'Hiver</span>
-          <span lang-it>Scopri Tutto il Menu Invernale</span>
-          <i class="fa-solid fa-arrow-right"></i>
+        <button type="button" class="wh-cta" onclick="jumpToFoodCategory('cat-appetizers')">
+          <span><span lang-el data-copy="discover/highlights_action">Δείτε Όλο το Χειμερινό Μενού</span>
+            <span lang-en>Explore Full Winter Menu</span>
+            <span lang-de>Gesamtes Wintermenü ansehen</span>
+            <span lang-fr>Découvrir Tout le Menu d'Hiver</span>
+            <span lang-it>Scopri Tutto il Menu Invernale</span></span>
+          <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
         </button>
-      </div>
+      </article>
 
-      <!-- Build Your Cocktail Quiz Trigger (Hidden for Winter) -->
-      <div class="quiz-trigger-card" onclick="openQuizModal()" style="display: none;">
-        <div class="quiz-trigger-icon">
-          <i class="fa-solid fa-wand-magic-sparkles fa-bounce" style="--fa-animation-duration: 3s;"></i>
-        </div>
-        <div class="quiz-trigger-content">
-          <div class="quiz-trigger-title">
-            <span lang-el>Βρείτε το Cocktail σας</span>
-            <span lang-en>Find Your Perfect Match</span>
+      <button type="button" data-block="cocktails" class="experience-card quiz-trigger-card"
+        onclick="openQuizModal()" aria-haspopup="dialog" aria-controls="quiz-modal" style="display:none">
+        <span class="cocktail-art" aria-hidden="true">
+          <svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 32h54L39 61 12 32Zm27 29v19m-14 0h28M21 41h36"/>
+            <path d="m22 42 17 18 17-18Z" fill="currentColor" opacity=".22" stroke="none"/>
+            <path d="m31 41 21-27m-8 10a11 11 0 1 1 18 8M18 10v12m-6-6h12m37 39v9m-4.5-4.5h9"/>
+            <circle cx="33" cy="38" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="experience-copy">
+          <span class="quiz-trigger-title"><span lang-el data-copy="discover/quiz_title">Βρείτε το Cocktail σας</span>
+            <span lang-en>Find Your Cocktail</span>
             <span lang-de>Finden Sie Ihren Cocktail</span>
             <span lang-fr>Trouvez votre Cocktail</span>
-            <span lang-it>Trova il tuo Cocktail</span>
-          </div>
-          <div class="quiz-trigger-desc">
-            <span lang-el>3 γρήγορες ερωτήσεις για το ιδανικό signature cocktail.</span>
+            <span lang-it>Trova il tuo Cocktail</span></span>
+          <span class="quiz-trigger-desc"><span lang-el data-copy="discover/quiz_subtitle">3 γρήγορες ερωτήσεις για το ιδανικό signature cocktail.</span>
             <span lang-en>3 quick questions to discover your signature cocktail.</span>
             <span lang-de>3 schnelle Fragen, um Ihren idealen Signature-Cocktail zu finden.</span>
             <span lang-fr>3 questions rapides pour trouver votre cocktail signature idéal.</span>
-            <span lang-it>3 rapide domande per trovare il tuo cocktail signature ideale.</span>
-          </div>
+            <span lang-it>3 rapide domande per trovare il tuo cocktail signature ideale.</span></span>
+          <span class="story-link"><span lang-el data-copy="discover/quiz_action">Ξεκινήστε το κουίζ</span><span lang-en>Start the quiz</span><span lang-de>Quiz starten</span><span lang-fr>Commencer le quiz</span><span lang-it>Inizia il quiz</span>
+            <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+          </span>
+        </span>
+      </button>
+
+      <!-- Independent blocks so Discover can reorder or hide each experience. -->
+      <button type="button" class="experience-card espresso-story" data-block="coffee" aria-haspopup="dialog"
+        onclick="document.getElementById('vescovi-modal').classList.add('active'); document.body.style.overflow='hidden';">
+        <span class="espresso-seal"><img loading="lazy" src="VescoviLogo.png" alt="Vescovi"></span>
+        <span class="experience-copy">
+          <span class="experience-kicker"><span lang-el="" data-copy="discover/coffee_badge">Σερβίρεται με</span><span lang-en="">Proudly Served with</span><span lang-de="">Stolz serviert mit</span><span lang-fr="">Fièrement servi avec</span><span lang-it="">Fieramente servito con</span></span>
+          <span class="espresso-word" data-coffee-word="VescoviWord.png" aria-hidden="true"></span>
+          <span class="espresso-label"><span lang-el="" data-copy="discover/coffee_label">Ιταλικός Εσπρέσσο</span><span lang-en="">Italian Espresso</span><span lang-de="">Italienischer Espresso</span><span lang-fr="">Espresso Italien</span><span lang-it="">Espresso Italiano</span></span>
+        </span>
+        <span class="espresso-action"><span><span lang-el="" data-copy="discover/coffee_action">Πατήστε για περισσότερα</span><span lang-en="">Tap to learn more</span><span lang-de="">Tippen für mehr Infos</span><span lang-fr="">Appuyez pour en savoir plus</span><span lang-it="">Tocca per saperne di più</span></span>
+          <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+        </span>
+      </button>
+
+      <article class="experience-card hookah-story" data-block="hookah">
+        <span class="hookah-mark"><img loading="lazy" src="hookah_logo.png" alt="Hookah Logo"></span>
+        <div class="experience-copy">
+          <h3><span data-copy="discover/hookah_name">Hookah Hermanos</span></h3>
+          <p><span lang-el="" data-copy="discover/hookah_description">Απολαύστε ναργιλέ εξαιρετικής ποιότητας δίπλα στο κύμα. (Ρωτήστε μας για τις γεύσεις)</span><span lang-en="">Enjoy premium shisha sessions by the waves. (Ask for available flavors)</span><span lang-de="">Genießen Sie Premium-Shisha direkt am Meer. (Fragen Sie uns nach den Aromen)</span><span lang-fr="">Profitez d'une chicha de qualité supérieure au bord de l'eau. (Demandez nos saveurs)</span><span lang-it="">Goditi una shisha di qualità superiore in riva al mare. (Chiedi per i gusti disponibili)</span></p>
         </div>
-        <div class="quiz-trigger-arrow">
-          <i class="fa-solid fa-chevron-right"></i>
+        <a href="https://www.instagram.com/hookah_hermanos_est.21/" target="_blank" rel="noopener noreferrer"
+          aria-label="Hookah Hermanos Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      </article>
+
+      <article class="experience-card photo-story" data-block="photos">
+        <span class="instant-print" aria-hidden="true">
+          <img loading="lazy" src="coast.svg" alt="" onerror="this.onerror=null;this.src='coast.svg'">
+        </span>
+        <div class="experience-copy">
+          <h3><span lang-el="" data-copy="discover/photo_title">Κρατήστε τη στιγμή!</span><span lang-en="">Capture your moments!</span><span lang-de="">Haltet eure Momente fest!</span><span lang-fr="">Capturez vos moments !</span><span lang-it="">Cattura i tuoi momenti!</span></h3>
+          <p><span lang-el="" data-copy="discover/photo_description">Φωτογραφηθείτε με την παρέα σας σε κλασική polaroid!</span><span lang-en="">Get a polaroid with your friends!</span><span lang-de="">Ein Polaroid-Foto mit euren Freunden!</span><span lang-fr="">Prenez une photo polaroid avec vos amis !</span><span lang-it="">Scatta una polaroid con i tuoi amici!</span></p>
         </div>
+        <div class="print-prices">
+          <div><span><span lang-el="" data-copy="discover/photo_option1">1 φωτογραφία</span><span lang-en="">1 Photo</span><span lang-de="">1 Foto</span><span lang-fr="">1 Photo</span><span lang-it="">1 Foto</span></span>
+            <strong><span data-copy="discover/photo_price1">5€</span></strong></div>
+          <div><span><span lang-el="" data-copy="discover/photo_option2">2 φωτογραφίες</span><span lang-en="">2 Photos</span><span lang-de="">2 Fotos</span><span lang-fr="">2 Photos</span><span lang-it="">2 Foto</span></span>
+            <strong><span data-copy="discover/photo_price2">8€</span></strong>
+            <small><span lang-el="" data-copy="discover/photo_badge">Συμφέρει</span><span lang-en="">Best</span><span lang-de="">Best</span><span lang-fr="">Top</span><span lang-it="">Migliore</span></small></div>
+        </div>
+      </article>
+
+      <div data-block="info" class="cat-label"><i class="fa-solid fa-water" aria-hidden="true"></i>
+        <span lang-el data-copy="discover/info_title">Η ατμόσφαιρα του Saloon</span>
+        <span lang-en>The Saloon Vibe</span><span lang-de>Saloon Atmosphäre</span>
+        <span lang-fr>Ambiance Saloon</span><span lang-it>Atmosfera Saloon</span>
       </div>
 
-      <!-- Vescovi Coffee Brand Ribbon -->
-      <div
-        onclick="document.getElementById('vescovi-modal').classList.add('active'); document.body.style.overflow='hidden';"
-        style="display:flex; align-items:center; gap:20px; background:linear-gradient(135deg, #2C1A0E, #3d2612); border-radius:16px; padding:22px 20px; margin-bottom:20px; box-shadow:0 6px 20px rgba(44,26,14,0.2); cursor:pointer; -webkit-tap-highlight-color:transparent; position:relative; overflow:hidden; min-height:134px;">
-        <div
-          style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.04) 50%,transparent 60%);pointer-events:none;">
-        </div>
-        <!-- Logo circle -->
-        <div
-          style="width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,0.07); border:1px solid rgba(212,169,106,0.25); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.2);">
-          <img loading="lazy" src="VescoviLogo.png" alt="Vescovi"
-            style="width:80px; height:80px; object-fit:contain; transform: scale(1.1);">
-        </div>
-        <!-- Text -->
-        <div style="flex:1; min-width:0; position:relative; z-index:2;">
-          <div
-            style="font-family: 'Literata', serif; font-size:10.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(212,169,106,0.65);">
-            <span lang-el>Σερβίρεται με</span><span lang-en>Proudly Served with</span><span lang-de>Stolz serviert
-              mit</span><span lang-fr>Fièrement servi avec</span><span lang-it>Fieramente servito con</span>
-          </div>
-
-          <div style="width: 140px; height: 50px; position:relative; margin:-2px 0 2px -4px;">
-            <div
-              style="position:absolute; inset:0; background-color:#d4a96a; -webkit-mask-image:url('VescoviWord.png'); mask-image:url('VescoviWord.png'); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:left center; mask-position:left center; transform:scale(1.4); transform-origin:left center;">
-            </div>
-          </div>
-
-          <div
-            style="font-size:12.5px; color:rgba(212,169,106,0.8); letter-spacing:0.5px; display:flex; align-items:center; gap:5px; margin-top:-2px;">
-            <i class="fa-solid fa-circle-info" style="font-size:11px;"></i>
-            <span lang-el>Πατήστε για περισσότερα</span>
-            <span lang-en>Tap to learn more</span>
-            <span lang-de>Tippen für mehr Infos</span>
-            <span lang-fr>Appuyez pour en savoir plus</span>
-            <span lang-it>Tocca per saperne di più</span>
-          </div>
-        </div>
-        <!-- Right badge -->
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;">
-          <div
-            style="font-size:10px; font-weight:700; color:rgba(212,169,106,0.8); text-transform:uppercase; letter-spacing:1px; text-align:right; line-height:1.6;">
-            <span lang-el>Ιταλικός<br>Εσπρέσσο</span>
-            <span lang-en>Italian<br>Espresso</span>
-            <span lang-de>Italienischer<br>Espresso</span>
-            <span lang-fr>Espresso<br>Italien</span>
-            <span lang-it>Espresso<br>Italiano</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hookah Premium (Large Light Style) -->
-      <div
-        style="background: linear-gradient(135deg, rgba(139,94,60,0.05), rgba(214,124,94,0.05)); border-radius: 16px; padding: 22px 20px; display: flex; align-items: center; gap: 20px; margin-bottom: 16px; border: 1px solid var(--dark-sand); box-shadow: 0 4px 15px rgba(139,94,60,0.05); min-height:134px;">
-        <!-- Icon circle -->
-        <div
-          style="width: 90px; height: 90px; border-radius: 50%; background: var(--sand); border: 1px solid var(--dark-sand); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-          <img loading="lazy" src="hookah_logo.png" alt="Hookah Logo"
-            style="width: 70px; height: 70px; object-fit: contain; filter: brightness(0) saturate(100%) invert(38%) sepia(13%) saturate(1485%) hue-rotate(345deg) brightness(93%) contrast(87%);">
-        </div>
-        <!-- Text -->
-        <div style="flex: 1;">
-          <div
-            style="font-family: 'Literata', serif; font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between;">
-            Hookah Hermanos
-            <a href="https://www.instagram.com/hookah_hermanos_est.21/" target="_blank"
-              style="color: var(--accent); font-size: 20px; transition: color 0.3s; margin-right: 5px;">
-              <i class="fa-brands fa-instagram"></i>
-            </a>
-          </div>
-          <div style="font-size: 16px; color: var(--muted); line-height: 1.5; font-family: 'Literata', serif;">
-            <span lang-el>Απολαύστε ναργιλέ εξαιρετικής ποιότητας δίπλα στο κύμα. (Ρωτήστε μας για τις γεύσεις)</span>
-            <span lang-en>Enjoy premium shisha sessions by the waves. (Ask for available flavors)</span>
-            <span lang-de>Genießen Sie Premium-Shisha direkt am Meer. (Fragen Sie uns nach den Aromen)</span>
-            <span lang-fr>Profitez d'une chicha de qualité supérieure au bord de l'eau. (Demandez nos saveurs)</span>
-            <span lang-it>Goditi una shisha di qualità superiore in riva al mare. (Chiedi per i gusti
-              disponibili)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Polaroid (Large Light Style) -->
-      <div
-        style="background: linear-gradient(135deg, rgba(139,94,60,0.05), rgba(214,124,94,0.05)); border-radius: 16px; padding: 22px 20px; display: flex; align-items: center; gap: 20px; margin-bottom: 16px; border: 1px solid var(--dark-sand); box-shadow: 0 4px 15px rgba(139,94,60,0.05); min-height:134px;">
-        <!-- Icon circle -->
-        <div
-          style="width: 90px; height: 90px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(214,124,94,0.2);">
-          <i class="fa-solid fa-camera-retro" style="font-size: 40px; color: #fff;"></i>
-        </div>
-        <!-- Text -->
-        <div style="flex: 1;">
-          <div
-            style="font-family: 'Literata', serif; font-size: 22px; font-weight: 700; color: var(--br); margin-bottom: 4px;">
-            <span lang-el>Capture your moments!</span>
-            <span lang-en>Capture your moments!</span>
-            <span lang-de>Haltet eure Momente fest!</span>
-            <span lang-fr>Capturez vos moments !</span>
-            <span lang-it>Cattura i tuoi momenti!</span>
-          </div>
-          <div style="font-size: 15px; color: var(--muted); line-height: 1.4; font-family: 'Literata', serif;">
-            <span lang-el>Φωτογραφηθείτε με την παρέα σας σε κλασική polaroid!</span>
-            <span lang-en>Get a polaroid with your friends!</span>
-            <span lang-de>Ein Polaroid-Foto mit euren Freunden!</span>
-            <span lang-fr>Prenez une photo polaroid avec vos amis !</span>
-            <span lang-it>Scatta una polaroid con i tuoi amici!</span>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
-            <!-- Option 1 -->
-            <div
-              style="background: rgba(255,255,255,0.7); border: 1px solid rgba(214,124,94,0.3); border-radius: 10px; padding: 6px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
-              <div
-                style="font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-family: 'Jost', sans-serif;">
-                <span lang-el>1 Φωτογραφια</span><span lang-en>1 Photo</span><span lang-de>1 Foto</span><span lang-fr>1
-                  Photo</span><span lang-it>1 Foto</span>
-              </div>
-              <div
-                style="font-size: 16px; font-weight: 700; color: var(--accent); font-family: 'Literata', serif; margin-top: 2px;">
-                5€</div>
-            </div>
-            <!-- Option 2 -->
-            <div
-              style="background: linear-gradient(135deg, var(--accent), #e58766); border-radius: 10px; padding: 6px; text-align: center; color: #fff; box-shadow: 0 4px 10px rgba(214,124,94,0.3); position: relative; overflow: hidden;">
-              <div style="position: absolute; right: -8px; bottom: -8px; opacity: 0.15; transform: rotate(-15deg);"><i
-                  class="fa-solid fa-camera" style="font-size: 30px;"></i></div>
-              <div style="position: relative; z-index: 1;">
-                <div
-                  style="font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-family: 'Jost', sans-serif; opacity: 0.95;">
-                  <span lang-el>2 Φωτογραφιες</span><span lang-en>2 Photos</span><span lang-de>2 Fotos</span><span
-                    lang-fr>2 Photos</span><span lang-it>2 Foto</span>
-                </div>
-                <div
-                  style="font-size: 16px; font-weight: 700; font-family: 'Literata', serif; display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px;">
-                  8€
-                  <span
-                    style="font-size: 8.5px; background: rgba(255,255,255,0.25); padding: 2px 5px; border-radius: 4px; font-family: 'Jost', sans-serif; line-height: 1;">
-                    <span lang-el>Best</span><span lang-en>Best</span><span lang-de>Best</span><span
-                      lang-fr>Top</span><span lang-it>Migliore</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Happy Hour & Combos template removed for Winter -->
-
-      <div class="cat-label">
-        <span lang-el>Πληροφορίες</span>
-        <span lang-en>Info</span>
-        <span lang-de>Info</span>
-        <span lang-fr>Informations</span>
-        <span lang-it>Informazioni</span>
-      </div>
-
-      <!-- Info cards -->
-      <!-- 
-      <div class="info-card">
-        <div class="info-card-icon"><i class="fa-solid fa-music"></i></div>
-        <div class="info-card-content">
-          <div class="info-card-title">
-            <span lang-el>Live DJ Σάββατο</span>
-            <span lang-en>Saturday Live DJ</span>
-          </div>
-          <div class="info-card-desc">
-            <span lang-el>Κάθε Σάββατο βράδυ, chill beats <span style="font-family: 'Jost', sans-serif;">&amp;</span>
-              tropical vibes δίπλα στη θάλασσα.</span>
-            <span lang-en>Every Saturday night, chill beats <span style="font-family: 'Jost', sans-serif;">&amp;</span>
-              tropical vibes by the sea.</span>
-          </div>
-        </div>
-      </div>
-      -->
-
-      <!-- Premium Sunset Card -->
-      <div class="info-card sunset-card"
-        style="background: linear-gradient(135deg, rgba(212, 169, 106, 0.05) 0%, rgba(192, 108, 84, 0.1) 100%); border: 1px solid rgba(212, 169, 106, 0.3); justify-content: center; text-align: center; padding: 25px 15px; position: relative; overflow: hidden;">
-        <!-- Subtle Animated Sun glow behind -->
-        <div
-          style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(212, 169, 106, 0.15) 0%, transparent 70%); border-radius: 50%;">
-        </div>
-        <div style="display: flex; flex-direction: column; align-items: center; width: 100%; z-index: 2;">
-          <div style="font-size: 24px; color: var(--accent); margin-bottom: 8px;">
-            <i class="fa-solid fa-sun fa-spin-pulse" style="--fa-animation-duration: 4s;"></i>
-          </div>
-          <div class="info-card-title"
-            style="margin-bottom: 10px; font-family: 'Literata', serif; font-size: 16px; letter-spacing: 2px;">
-            <span lang-el>Ηλιοβασίλεμα</span>
+      <article data-block="sunset" class="experience-card info-card sunset-card">
+        <div class="experience-copy">
+          <h3><span lang-el data-copy="discover/sunset_title">Ηλιοβασίλεμα</span>
             <span lang-en>Sunset Sessions</span>
             <span lang-de>Sonnenuntergang</span>
             <span lang-fr>Coucher de Soleil</span>
-            <span lang-it>Tramonto</span>
-          </div>
-          <div class="info-card-desc" style="margin-top: 0;">
-            <span class="sunset-timer"
-              style="font-size: 2.2em; font-weight: 400; color: var(--accent); font-family: 'Jost', sans-serif; letter-spacing: 4px; text-shadow: 0 2px 10px rgba(139,94,60,0.2);">--:--:--</span>
-          </div>
-          <div
-            style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-top: 8px; opacity: 0.8; font-family: 'Jost', sans-serif;">
-            <span lang-el>Κρασί &amp; ζεστός καφές δίπλα στη θάλασσα</span>
+            <span lang-it>Tramonto</span></h3>
+          <p><span lang-el data-copy="discover/sunset_description">Κρασί &amp; ζεστός καφές δίπλα στη θάλασσα</span>
             <span lang-en>Wine &amp; warm vibes by the sea</span>
             <span lang-de>Wein &amp; gemütliche Stimmung am Meer</span>
             <span lang-fr>Vin &amp; douceur d'hiver au bord de la mer</span>
-            <span lang-it>Vino &amp; calde atmosfere in riva al mare</span>
-          </div>
+            <span lang-it>Vino &amp; calde atmosfere in riva al mare</span></p>
         </div>
-      </div>
+        <svg class="sunset-art" viewBox="0 0 116 84" fill="none" aria-hidden="true">
+          <path d="M24 50a34 34 0 0 1 68 0Z" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M6 50h104M14 57h35m8 0h44M28 64h57M41 71h34M51 78h14"/>
+            <path d="M58 2v6m-24 0 3 6m42 0 3-6M15 24l6 4m74 0 6-4"/>
+          </g>
+        </svg>
+        <div class="sunset-details">
+          <span class="sunset-at">
+            <span class="sunset-day"><span lang-el data-copy="discover/sunset_today">Σήμερα</span><span lang-en>Today</span><span lang-de>Heute</span><span lang-fr>Aujourd’hui</span><span lang-it>Oggi</span></span>
+            <span class="sunset-day" hidden><span lang-el data-copy="discover/sunset_tomorrow">Αύριο</span><span lang-en>Tomorrow</span><span lang-de>Morgen</span><span lang-fr>Demain</span><span lang-it>Domani</span></span>
+            <time class="sunset-time"></time>
+          </span>
+          <span class="sunset-remaining"><i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+            <span class="sunset-timer" role="timer" aria-live="off"></span>
+          </span>
+        </div>
+      </article>
 
-      <!-- Spotify -->
-      <div class="info-card" style="align-items: center;">
-        <div class="info-card-icon" style="background: #1DB954; color: white;"><i class="fa-brands fa-spotify"></i>
-        </div>
-        <div class="info-card-content">
-          <div class="info-card-title">
-            <span lang-el>Playlist του Saloon</span>
+      <article data-block="spotify" class="experience-card info-card playlist-card">
+        <div class="playlist-record" aria-hidden="true"><i class="fa-brands fa-spotify"></i></div>
+        <div class="experience-copy">
+          <h3><span lang-el data-copy="discover/playlist_title">Playlist του Saloon</span>
             <span lang-en>Saloon Playlist</span>
             <span lang-de>Saloon Playlist</span>
             <span lang-fr>Playlist Saloon</span>
-            <span lang-it>Playlist Saloon</span>
-          </div>
-          <div class="info-card-desc" style="margin-bottom: 8px;">
-            <span lang-el>Πάρτε το vibe μαζί σας! Ακούστε τη μουσική μας στο Spotify.</span>
+            <span lang-it>Playlist Saloon</span></h3>
+          <p><span lang-el data-copy="discover/playlist_description">Πάρτε το vibe μαζί σας! Ακούστε τη μουσική μας στο Spotify.</span>
             <span lang-en>Take the vibe with you! Listen to our curated playlist.</span>
             <span lang-de>Nehmt die Stimmung mit! Hört unsere Playlist auf Spotify.</span>
             <span lang-fr>Emportez l'ambiance avec vous ! Écoutez notre playlist sur Spotify.</span>
-            <span lang-it>Porta l'atmosfera con te! Ascolta la nostra playlist su Spotify.</span>
-          </div>
-          <a href="https://open.spotify.com/playlist/6X5OCMhptjAp2IYawQrcgl?si=idTeBFVKST6gsSxLcw0HDQ&pi=FHF2Tf-QTCq2B"
-            target="_blank"
-            style="display: inline-block; font-size: 11px; font-weight: 700; color: var(--br); text-transform: uppercase; letter-spacing: 1px; text-decoration: none; padding: 4px 12px; border: 1.5px solid var(--br); border-radius: 20px; transition: all 0.3s;"
-            onmouseover="this.style.background='var(--br)'; this.style.color='var(--sand)';"
-            onmouseout="this.style.background='transparent'; this.style.color='var(--br)';">
-            <span lang-el>ΑΚΟΥΣΤΕ ΤΩΡΑ &nbsp;<i class="fa-solid fa-play"></i></span>
-            <span lang-en>LISTEN NOW &nbsp;<i class="fa-solid fa-play"></i></span>
-            <span lang-de>JETZT HÖREN &nbsp;<i class="fa-solid fa-play"></i></span>
-            <span lang-fr>ÉCOUTER MAINTENANT &nbsp;<i class="fa-solid fa-play"></i></span>
-            <span lang-it>ASCOLTA ORA &nbsp;<i class="fa-solid fa-play"></i></span>
+            <span lang-it>Porta l'atmosfera con te! Ascolta la nostra playlist su Spotify.</span></p>
+          <a href="https://open.spotify.com/playlist/6X5OCMhptjAp2IYawQrcgl?si=idTeBFVKST6gsSxLcw0HDQ&amp;pi=FHF2Tf-QTCq2B"
+            target="_blank" rel="noopener noreferrer" class="spotify-listen-btn story-link">
+            <i class="fa-solid fa-play" aria-hidden="true"></i>
+            <span lang-el data-copy="discover/playlist_action">Ακούστε τώρα</span>
+            <span lang-en>Listen now</span>
+            <span lang-de>Jetzt hören</span>
+            <span lang-fr>Écouter maintenant</span>
+            <span lang-it>Ascolta ora</span>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
           </a>
         </div>
-      </div>
-
-      <!-- 
-      <div class="info-card">
-        <div class="info-card-icon"><i class="fa-solid fa-child-reaching"></i></div>
-        <div class="info-card-content">
-          <div class="info-card-title">
-            <span lang-el>Παιδικό Μενού</span>
-            <span lang-en>Kids Menu</span>
-          </div>
-          <div class="info-card-desc">
-            <span lang-el>Ρωτήστε το προσωπικό μας για τις ειδικές παιδικές μερίδες!</span>
-            <span lang-en>Ask our staff about special kids portions!</span>
-          </div>
-        </div>
-      </div>
-      -->
+      </article>
 
     </div>
 
@@ -2576,7 +2386,7 @@
         </div>
         <div style="position:relative; z-index:2;">
           <div
-            style="font-family:'Playfair Display',serif; font-size:22px; color:var(--br); font-weight:700; margin-bottom:10px;">
+            style="font-family:'Literata',serif; font-size:22px; color:var(--br); font-weight:700; margin-bottom:10px;">
             <span lang-el>Ελληνική Κληρονομιά</span>
             <span lang-en>Greek Heritage</span>
             <span lang-de>Griechisches Erbe</span>
@@ -2630,7 +2440,7 @@
         #d2 .item-title {
           font-size: 26px !important;
           color: var(--br) !important;
-          font-family: 'Playfair Display', serif !important;
+          font-family: 'Literata', serif !important;
           font-weight: 700 !important;
         }
 
@@ -2676,7 +2486,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Κυρ Γιάννη</span>
           <span lang-en>Kyr Yianni Estate</span>
           <span lang-de>Weingut Kyr Yianni</span>
@@ -2713,7 +2523,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Μπαραφάκα</span>
           <span lang-en>Mparafakas Estate</span>
           <span lang-de>Weingut Mparafakas</span>
@@ -2750,7 +2560,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Οινοποιείο Σκευοφύλακα</span>
           <span lang-en>Skevofilakas Winery</span>
           <span lang-de>Weingut Skevofilakas</span>
@@ -2787,7 +2597,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Κυρ Γιάννη</span>
           <span lang-en>Kyr Yianni Estate</span>
           <span lang-de>Weingut Kyr Yianni</span>
@@ -2818,7 +2628,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Βιβλία Χώρα</span>
           <span lang-en>Biblia Chora Estate</span>
           <span lang-de>Weingut Biblia Chora</span>
@@ -2848,7 +2658,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Οινοποιείο Χατζηεμμανουήλ</span>
           <span lang-en>Hatziemmanouil Winery</span>
           <span lang-de>Weingut Hatziemmanouil</span>
@@ -2884,7 +2694,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Γεροβασιλείου</span>
           <span lang-en>Gerovassiliou Estate</span>
           <span lang-de>Weingut Gerovassiliou</span>
@@ -2920,7 +2730,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Οινοποιείο Καραμολέγκου</span>
           <span lang-en>Karamolegos Winery</span>
           <span lang-de>Weingut Karamolegos</span>
@@ -2961,7 +2771,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Κυρ Γιάννη</span>
           <span lang-en>Kyr Yianni Estate</span>
           <span lang-de>Weingut Kyr Yianni</span>
@@ -2989,7 +2799,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Μπαραφάκα</span>
           <span lang-en>Mparafakas Estate</span>
           <span lang-de>Weingut Mparafakas</span>
@@ -3017,7 +2827,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Πέτρα Μαρίνου</span>
           <span lang-en>Petra Marinou Estate</span>
           <span lang-de>Weingut Petra Marinou</span>
@@ -3042,7 +2852,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>La Tour Melas</span><span lang-en>La Tour Melas</span><span lang-de>La Tour Melas</span><span
             lang-fr>La Tour Melas</span><span lang-it>La Tour Melas</span>
         </div>
@@ -3068,7 +2878,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Κυρ Γιάννη</span>
           <span lang-en>Kyr Yianni Estate</span>
           <span lang-de>Weingut Kyr Yianni</span>
@@ -3096,7 +2906,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Μπαραφάκα</span>
           <span lang-en>Mparafakas Estate</span>
           <span lang-de>Weingut Mparafakas</span>
@@ -3124,7 +2934,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Αβαντίς</span>
           <span lang-en>Avantis Estate</span>
           <span lang-de>Weingut Avantis</span>
@@ -3148,7 +2958,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Οινοποιείο Χατζηεμμανουήλ</span>
           <span lang-en>Hatziemmanouil Winery</span>
           <span lang-de>Weingut Hatziemmanouil</span>
@@ -3172,7 +2982,7 @@
       </div>
       <div class="item">
         <div
-          style="font-size:15px; color:var(--muted); font-family:'Playfair Display',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
+          style="font-size:15px; color:var(--muted); font-family:'Literata',serif; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px;">
           <span lang-el>Κτήμα Γεροβασιλείου</span>
           <span lang-en>Gerovassiliou Estate</span>
           <span lang-de>Weingut Gerovassiliou</span>
@@ -5079,7 +4889,7 @@
           </div>
 
           <div style="width: 140px; height: 50px; position:relative; margin:-2px 0 2px -4px;">
-            <div
+            <div data-coffee-word="VescoviWord.png"
               style="position:absolute; inset:0; background-color:#d4a96a; -webkit-mask-image:url('VescoviWord.png'); mask-image:url('VescoviWord.png'); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:left center; mask-position:left center; transform:scale(1.4); transform-origin:left center;">
             </div>
           </div>
@@ -6074,12 +5884,12 @@
             style="width:70px; height:70px; object-fit:contain; transform: scale(1.15);">
         </div>
         <div style="width:200px; height:56px; position:relative; margin-top: 4px;">
-          <div
+          <div data-coffee-word="VescoviWord.png"
             style="position:absolute; inset:0; background-color:#d4a96a; -webkit-mask-image:url('VescoviWord.png'); mask-image:url('VescoviWord.png'); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; transform:scale(1.7); transform-origin:center;">
           </div>
         </div>
         <div class="vescovi-modal-origin" style="margin-top:12px;">
-          <span lang-el>Πάντοβα, Ιταλία · Από το 1927</span>
+          <span lang-el data-copy="coffee/coffee_origin">Πάντοβα, Ιταλία · Από το 1927</span>
           <span lang-en>Padua, Italy · Est. 1927</span>
           <span lang-de>Padua, Italien · Gegr. 1927</span>
           <span lang-fr>Padoue, Italie · Depuis 1927</span>
@@ -6098,7 +5908,7 @@
 
         <!-- Quote -->
         <div class="vescovi-quote">
-          <span lang-el>«Κάθε φλιτζάνι λέει την ιστορία που ξεκίνησε το 1927. Η τέχνη του τέλειου espresso.»</span>
+          <span lang-el data-copy="coffee/coffee_quote">«Κάθε φλιτζάνι λέει την ιστορία που ξεκίνησε το 1927. Η τέχνη του τέλειου espresso.»</span>
           <span lang-en>«Every cup tells the story that began in 1927. The art of the perfect blend.»</span>
           <span lang-de>«Jede Tasse erzählt die Geschichte, die 1927 begann. Die Kunst der perfekten Mischung.»</span>
           <span lang-fr>« Chaque tasse raconte l'histoire commencée en 1927. L'art du mélange parfait. »</span>
@@ -6108,11 +5918,11 @@
         <!-- Story -->
         <div class="vescovi-section-title">
           <i class="fa-solid fa-book-open"></i>
-          <span lang-el>Η Ιστορία</span><span lang-en>The Story</span><span lang-de>Die Geschichte</span><span
+          <span lang-el data-copy="coffee/story_title">Η Ιστορία</span><span lang-en>The Story</span><span lang-de>Die Geschichte</span><span
             lang-fr>L'Histoire</span><span lang-it>La Storia</span>
         </div>
         <p class="vescovi-text">
-          <span lang-el>Το <strong>1927</strong>, ο Commendatore Gino Vescovi αποφάσισε να δημιουργήσει το τέλειο blend
+          <span lang-el data-copy="coffee/story_text">Το <strong>1927</strong>, ο Commendatore Gino Vescovi αποφάσισε να δημιουργήσει το τέλειο blend
             στην Πάντοβα της Ιταλίας. Η εξαιρετική του συνταγή βραβεύτηκε με χρυσό μετάλλιο στην Έκθεση του Λονδίνου το
             1933. Το ασύγκριτο αρωματικό προφίλ του οράματός του οδηγεί και εμπνέει κάθε κόκκο του καφέ μας μέχρι και
             σήμερα.</span>
@@ -6135,11 +5945,11 @@
         <!-- Craft -->
         <div class="vescovi-section-title">
           <i class="fa-solid fa-fire-flame-curved"></i>
-          <span lang-el>Η Τέχνη</span><span lang-en>The Art Form</span><span lang-de>Die Handwerkskunst</span><span
+          <span lang-el data-copy="coffee/art_title">Η Τέχνη</span><span lang-en>The Art Form</span><span lang-de>Die Handwerkskunst</span><span
             lang-fr>L'Artisanat</span><span lang-it>L'Artigianato</span>
         </div>
         <p class="vescovi-text">
-          <span lang-el>Μετά από κάθε συγκομιδή, οι Master Tasters εκπαιδεύονται σε ένα περιβάλλον 800 διαφορετικών
+          <span lang-el data-copy="coffee/art_text">Μετά από κάθε συγκομιδή, οι Master Tasters εκπαιδεύονται σε ένα περιβάλλον 800 διαφορετικών
             αρωμάτων για να κρατήσουν το προφίλ αμετάβλητο. Η Vescovi χρησιμοποιεί το πιο αξιόπιστο αισθητηριακό όργανο:
             τον άνθρωπο. Το καβούρδισμα γίνεται με τον τέλειο συγχρονισμό ("The Perfect Time") αναδεικνύοντας τις
             αληθινές νότες του καφέ.</span>
@@ -6163,26 +5973,26 @@
         <!-- Highlights -->
         <div class="vescovi-section-title">
           <i class="fa-solid fa-star"></i>
-          <span lang-el>Γιατί Vescovi</span><span lang-en>Why Vescovi</span><span lang-de>Warum Vescovi</span><span
+          <span lang-el data-copy="coffee/why_title">Γιατί Vescovi</span><span lang-en>Why Vescovi</span><span lang-de>Warum Vescovi</span><span
             lang-fr>Pourquoi Vescovi</span><span lang-it>Perché Vescovi</span>
         </div>
         <div class="vescovi-pills">
-          <div class="vescovi-pill"><i class="fa-solid fa-seedling"></i><span lang-el>100% Arabica</span><span
+          <div class="vescovi-pill"><i class="fa-solid fa-seedling"></i><span lang-el data-copy="coffee/coffee_feature1">100% Arabica</span><span
               lang-en>100% Arabica</span><span lang-de>100% Arabica</span><span lang-fr>100% Arabica</span><span
               lang-it>100% Arabica</span></div>
-          <div class="vescovi-pill"><i class="fa-solid fa-fire-flame-curved"></i><span lang-el>Master
+          <div class="vescovi-pill"><i class="fa-solid fa-fire-flame-curved"></i><span lang-el data-copy="coffee/coffee_feature2">Master
               Tasters</span><span lang-en>Human Master Tasters</span><span lang-de>Meister-Verkoster</span><span
               lang-fr>Maîtres Torréfacteurs</span><span lang-it>Mastri Assaggiatori</span></div>
-          <div class="vescovi-pill"><i class="fa-solid fa-leaf"></i><span lang-el>Βιώσιμη Παραγωγή</span><span
+          <div class="vescovi-pill"><i class="fa-solid fa-leaf"></i><span lang-el data-copy="coffee/coffee_feature3">Βιώσιμη Παραγωγή</span><span
               lang-en>Sustainable Choice</span><span lang-de>Nachhaltige Auswahl</span><span lang-fr>Choix
               Durable</span><span lang-it>Scelta Sostenibile</span></div>
-          <div class="vescovi-pill"><i class="fa-solid fa-medal"></i><span lang-el>Χρυσό 1933</span><span lang-en>London
+          <div class="vescovi-pill"><i class="fa-solid fa-medal"></i><span lang-el data-copy="coffee/coffee_feature4">Χρυσό 1933</span><span lang-en>London
               Gold 1933</span><span lang-de>Goldmedaille London 1933</span><span lang-fr>Médaille d'Or 1933</span><span
               lang-it>Oro Londra 1933</span></div>
-          <div class="vescovi-pill"><i class="fa-solid fa-globe-europe"></i><span lang-el>Πάντοβα, Ιταλία</span><span
+          <div class="vescovi-pill"><i class="fa-solid fa-globe-europe"></i><span lang-el data-copy="coffee/coffee_feature5">Πάντοβα, Ιταλία</span><span
               lang-en>Padua, Italy</span><span lang-de>Padua, Italien</span><span lang-fr>Padoue, Italie</span><span
               lang-it>Padova, Italia</span></div>
-          <div class="vescovi-pill"><i class="fa-solid fa-mug-hot"></i><span lang-el>Τέλειο Προφίλ</span><span
+          <div class="vescovi-pill"><i class="fa-solid fa-mug-hot"></i><span lang-el data-copy="coffee/coffee_feature6">Τέλειο Προφίλ</span><span
               lang-en>Iconic Profile</span><span lang-de>Klassisches Profil</span><span lang-fr>Profil
               Iconique</span><span lang-it>Profilo Iconico</span></div>
         </div>
@@ -6190,18 +6000,18 @@
         <!-- Blend used -->
         <div class="vescovi-section-title">
           <i class="fa-solid fa-mug-saucer"></i>
-          <span lang-el>Το Blend μας</span><span lang-en>Our Blend</span><span lang-de>Unsere Mischung</span><span
+          <span lang-el data-copy="coffee/blend_title">Το Blend μας</span><span lang-en>Our Blend</span><span lang-de>Unsere Mischung</span><span
             lang-fr>Notre Mélange</span><span lang-it>La Nostra Miscela</span>
         </div>
         <div class="vescovi-blend-card">
-          <div class="vescovi-blend-name">Grani d'Oro 100% Arabica</div>
+          <div data-copy="coffee/blend_name" class="vescovi-blend-name">Grani d'Oro 100% Arabica</div>
           <div class="vescovi-blend-bar"><span>Arabica</span>
             <div class="vescovi-bar-track">
               <div style="width:100%"></div>
             </div><span>100%</span>
           </div>
           <p class="vescovi-blend-desc">
-            <span lang-el>Οι καλύτεροι κόκκοι Arabica για μια ανώτερη εμπειρία. Χαμηλή καφεΐνη, αυξημένη φυσική γλύκα
+            <span lang-el data-copy="coffee/blend_text">Οι καλύτεροι κόκκοι Arabica για μια ανώτερη εμπειρία. Χαμηλή καφεΐνη, αυξημένη φυσική γλύκα
               και σύνθετο άρωμα. Είναι το χρυσό πρότυπο, όπως οραματίστηκε ο Gino Vescovi το 1927.</span>
             <span lang-en>The finest 100% Arabica beans for a superior experience. Lower caffeine, complex aroma, and
               natural sweetness. This is the gold standard, just as Gino Vescovi envisioned.</span>
@@ -6436,29 +6246,20 @@
   </style>
 
   <!-- Contextual Food Legend Strip -->
-  <div id="food-legend" style="display:flex; justify-content:center; gap:10px; padding:16px 20px 20px; flex-wrap:wrap;">
-    <div
-      style="display:inline-flex; align-items:center; gap:5px; background:#eaf3de; border-radius:20px; padding:3px 10px; border:1px solid rgba(91,109,91,0.15);">
-      <span
-        style="font-size:10.5px; color:var(--olive); font-family:'Jost',sans-serif; letter-spacing:.5px; font-weight:600;">
-        <span lang-el>V = Χορτοφαγικό</span>
-        <span lang-en>V = Vegetarian</span>
-        <span lang-de>V = Vegetarisch</span>
-        <span lang-fr>V = Végétarien</span>
-        <span lang-it>V = Vegetariano</span>
-      </span>
+  <div id="food-legend">
+    <div><span class="vbadge" aria-hidden="true">V</span>
+      <span><span lang-el data-copy="footer/vegetarian_legend">Χορτοφαγικό</span>
+        <span lang-en>Vegetarian</span>
+        <span lang-de>Vegetarisch</span>
+        <span lang-fr>Végétarien</span>
+        <span lang-it>Vegetariano</span></span>
     </div>
-    <div
-      style="display:inline-flex; align-items:center; gap:5px; background:rgba(214,124,94,0.08); border-radius:20px; padding:3px 10px; border:1px solid rgba(214,124,94,0.15);">
-      <span
-        style="font-size:10.5px; color:var(--accent); font-family:'Jost',sans-serif; letter-spacing:.5px; font-weight:600; display:flex; align-items:center; gap:3px;">
-        <i class="fa-solid fa-star" style="font-size:9px;"></i>
-        <span lang-el>Επιλογή Σεφ</span>
+    <div data-block="chefChoice"><span class="chef-star" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+      <span><span lang-el data-copy="footer/chef_legend">Επιλογή Σεφ</span>
         <span lang-en>Chef's Choice</span>
         <span lang-de>Empfehlung des Chefs</span>
         <span lang-fr>Choix du Chef</span>
-        <span lang-it>Scelta dello Chef</span>
-      </span>
+        <span lang-it>Scelta dello Chef</span></span>
     </div>
   </div>
 
@@ -6476,23 +6277,20 @@
         <rect x="40" y="75" width="20" height="6" />
       </svg> O N
     </div>
-    <div
-      style="font-size: 11px; letter-spacing: 3px; color: var(--sub); text-transform: uppercase; margin-bottom: 24px;">
-      Mastichari, Kos</div>
+    <div id="business-details" class="mfooter-note"></div>
 
     <!-- 2. Social Media -->
     <div class="mfooter-social"
       style="display: flex; justify-content: center; gap: 30px; margin-bottom: 16px; align-items: center;">
-      <a href="https://instagram.com/saloonbeachbar" target="_blank" style="color: var(--br); transition: color 0.3s;"
-        onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--br)'"><i
-          class="fa-brands fa-instagram" style="font-size: 26px;"></i></a>
+      <a href="https://instagram.com/saloonbeachbar" target="_blank" rel="noopener noreferrer"
+        aria-label="Saloon Beachbar on Instagram"><i class="fa-brands fa-instagram" style="font-size: 26px;" aria-hidden="true"></i></a>
       <a href="https://www.facebook.com/p/Saloon-Beach-Bar-Restaurant-61559984037563/" target="_blank"
-        style="color: var(--br); transition: color 0.3s;" onmouseover="this.style.color='var(--accent)'"
-        onmouseout="this.style.color='var(--br)'"><i class="fa-brands fa-facebook-f" style="font-size: 24px;"></i></a>
-      <a href="https://saloonbeachbar.com" target="_blank" style="color: var(--br); transition: color 0.3s;"
-        onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--br)'">
+        rel="noopener noreferrer" aria-label="Saloon Beachbar on Facebook"><i class="fa-brands fa-facebook-f"
+          style="font-size: 24px;" aria-hidden="true"></i></a>
+      <a href="https://saloonbeachbar.com" target="_blank" rel="noopener noreferrer"
+        aria-label="Saloon Beachbar Official Website">
         <svg viewBox="0 0 100 85" width="28px" height="24px" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-          style="vertical-align: middle;">
+          style="vertical-align: middle;" aria-hidden="true">
           <path d="M 15,40 A 35,35 0 0,1 85,40 Z" />
           <rect x="0" y="45" width="100" height="6" />
           <rect x="15" y="55" width="70" height="6" />
@@ -6504,285 +6302,107 @@
 
     <!-- Catch the Vibe quote -->
     <div style="margin-bottom: 32px; padding: 0 10px;">
-      <div
+      <div data-copy="footer/footer_quote"
         style="font-family: 'Great Vibes', cursive; font-size: 48px; color: var(--accent); margin-bottom: 16px; text-shadow: 0 4px 20px rgba(214,124,94,0.4); line-height: 1.1; letter-spacing: 1px;">
         Catch
         the Vibe</div>
-      <!--
-      <div
-        style="font-family: 'Literata', serif; font-size: 15px; color: var(--muted); font-style: italic; letter-spacing: 0.5px;">
-        <span lang-el>Κάθε στιγμή στο Saloon είναι μια ανάμνηση...</span>
-        <span lang-en>Every moment at Saloon is a memory in the making...</span>
-      </div>
-      -->
     </div>
 
-    <!-- 3. Share Menu QR -->
-    <div
-      style="border-top: 1px solid var(--dark-sand); padding-top: 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left;">
-      <div>
-        <div
-          style="font-family: 'Literata', serif; font-size: 20px; font-weight: 600; color: var(--br); margin-bottom: 4px;">
-          <span lang-el>Μοιραστείτε το</span>
+    <button type="button" class="share-menu-card" data-block="share" onclick="openQrModal()" aria-haspopup="dialog">
+      <span class="share-menu-copy">
+        <strong><span lang-el data-copy="footer/share_title">Μοιραστείτε το</span>
           <span lang-en>Share Menu</span>
           <span lang-de>Menü teilen</span>
           <span lang-fr>Partager le menu</span>
-          <span lang-it>Condividi il menu</span>
-        </div>
-        <div style="font-size: 12.5px; color: var(--muted); font-style: italic; line-height: 1.4;">
-          <span lang-el>Σκανάρετε το QR για να το στείλετε σε φίλους</span>
+          <span lang-it>Condividi il menu</span></strong>
+        <span><span lang-el data-copy="footer/share_text">Σκανάρετε το QR για να το στείλετε σε φίλους</span>
           <span lang-en>Scan to share with your friends at the table</span>
           <span lang-de>Scannen Sie den QR-Code, um das Menü mit Freunden am Tisch zu teilen</span>
           <span lang-fr>Scannez pour partager avec vos amis à table</span>
-          <span lang-it>Scansiona per condividere con i tuoi amici al tavolo</span>
-        </div>
-      </div>
-      <div
-        style="position: relative; width: 90px; height: 90px; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(214,124,94,0.2); cursor:pointer; background: #fff; flex-shrink: 0;"
-        onclick="openQrModal()">
-        <img loading="lazy" src="QrMenu.png" style="width: 100%; height: 100%; display: block; filter: contrast(110%);">
-        <div
-          style="position: absolute; inset: 0; background: var(--accent); mix-blend-mode: screen; pointer-events: none;">
-        </div>
-      </div>
-    </div>
-
-    <!-- Review Us — Premium CTA Button -->
-    <div style="display:flex; justify-content:center; margin-bottom:32px;">
-      <a href="https://www.google.com/search?q=Saloon+Beach+Bar+Restaurant+%CE%91%CE%BE%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%AE%CF%83%CE%B5%CE%B9%CF%82&oq=sa&gs_lcrp=EgZjaHJvbWUqBggBEEUYOzIGCAAQRRg5MgYIARBFGDsyBggCEEUYOzIMCAMQLhgnGK8BGMcBMhAIBBAuGMcBGLEDGNEDGIAEMhAIBRAAGIMBGLEDGIAEGIoFMgoIBhAAGLEDGIAEMgcIBxAAGIAEMgoICBAAGLEDGIAE0gEJMTk5NmowajE1qAIIsAIB8QXY1D1yNfHOP_EF2NQ9cjXxzj8&sourceid=chrome&ie=UTF-8"
-        target="_blank" class="review-btn-premium" style="text-decoration:none;">
-        <div class="review-stars">
-          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-        </div>
-        <div class="review-text">
-          <span lang-el>Αφήστε μια Κριτική</span>
+          <span lang-it>Scansiona per condividere con i tuoi amici al tavolo</span></span>
+      </span>
+      <span class="share-menu-code">
+        <img loading="lazy" src="QrMenu.png" alt="Menu QR Code" width="92" height="92">
+        <i class="fa-solid fa-expand" aria-hidden="true"></i>
+      </span>
+    </button>
+    <div data-block="reviews">
+      <a href="https://search.google.com/local/writereview?placeid=ChIJy5S_vIv7vRQRO72JRXL5PGk"
+        target="_blank" rel="noopener noreferrer" class="review-btn-premium">
+        <i class="fa-brands fa-google" aria-hidden="true"></i>
+        <span class="review-text"><span lang-el data-copy="footer/review_action">Αφήστε μια Κριτική</span>
           <span lang-en>Leave a Review</span>
           <span lang-de>Bewerten Sie uns</span>
           <span lang-fr>Laissez un avis</span>
-          <span lang-it>Lascia una recensione</span>
-        </div>
-        <i class="fa-brands fa-google review-icon"></i>
+          <span lang-it>Lascia una recensione</span></span>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </a>
     </div>
 
-    <!-- 5. Allergy & VAT notes -->
-    <div style="border-top: 1px solid var(--dark-sand); padding-top: 16px; margin-bottom: 16px;">
-      <div class="mfooter-note"
-        style="font-family: 'Literata', serif; font-size: 13px; color: var(--muted); opacity: 0.9; line-height: 1.6; font-style: italic; letter-spacing: 0.3px; text-align: center;">
-        <div style="margin-bottom: 4px;">
-          <span lang-el><i class="fa-solid fa-circle-exclamation"
-              style="font-size:10px; margin-right:4px; color: var(--accent);"></i>Αλλεργίες; Ενημερώστε το προσωπικό
+    <div class="service-notes">
+      <div class="allergy-notice">
+        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        <div>
+          <span lang-el data-copy="footer/allergy_notice">Αλλεργίες; Ενημερώστε το προσωπικό
             μας.</span>
-          <span lang-en><i class="fa-solid fa-circle-exclamation"
-              style="font-size:10px; margin-right:4px; color: var(--accent);"></i>Allergies? Please inform our
+          <span lang-en>Allergies? Please inform our
             staff.</span>
-          <span lang-de><i class="fa-solid fa-circle-exclamation"
-              style="font-size:10px; margin-right:4px; color: var(--accent);"></i>Allergien? Bitte informieren Sie unser
+          <span lang-de>Allergien? Bitte informieren Sie unser
             Personal.</span>
-          <span lang-fr><i class="fa-solid fa-circle-exclamation"
-              style="font-size:10px; margin-right:4px; color: var(--accent);"></i>Des allergies ? Veuillez informer
+          <span lang-fr>Des allergies ? Veuillez informer
             notre personnel.</span>
-          <span lang-it><i class="fa-solid fa-circle-exclamation"
-              style="font-size:10px; margin-right:4px; color: var(--accent);"></i>Allergie? Si prega di informare il
+          <span lang-it>Allergie? Si prega di informare il
             nostro personale.</span>
         </div>
-        <div>
-          <span lang-el>Οι τιμές είναι σε € και συμπεριλαμβάνεται ο ΦΠΑ.</span>
+      </div>
+      <div class="vat-notice">
+          <span lang-el data-copy="footer/prices_notice">Οι τιμές είναι σε € και συμπεριλαμβάνεται ο ΦΠΑ.</span>
           <span lang-en>Prices are in € and include VAT.</span>
           <span lang-de>Die Preise sind in € und enthalten die gesetzliche MwSt.</span>
           <span lang-fr>Les prix sont en € et incluent la TVA.</span>
           <span lang-it>I prezzi sono in € e includono l'IVA.</span>
         </div>
-      </div>
     </div>
 
-    <!-- 7. Credit -->
-    <div class="mfooter-note"
-      style="font-family: 'Jost', sans-serif; font-size: 12px; color: var(--muted); opacity: 0.8; padding-bottom: 25px; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-      <span style="width: 20px; height: 1px; background: var(--dark-sand); opacity: 0.5;"></span>
+    <div class="design-credit">
       <span lang-en>Crafted with passion by</span>
-      <span lang-el>Crafted with passion by</span>
+      <span lang-el data-copy="footer/credit_label">Crafted with passion by</span>
       <span lang-de>Mit Leidenschaft kreiert von</span>
       <span lang-fr>Créé avec passion par</span>
       <span lang-it>Creato con passione da</span>
-      <a href="https://www.instagram.com/manos33__/" target="_blank"
-        style="color: var(--accent); text-decoration: none; font-weight: 600; letter-spacing: 0.8px; transition: all 0.3s ease; position: relative; display: inline-flex; align-items: center; gap: 4px;"
-        onmouseover="this.style.color='var(--br)'; this.style.transform='translateY(-1px)'"
-        onmouseout="this.style.color='var(--accent)'; this.style.transform='translateY(0)'">
-        <i class="fa-brands fa-instagram" style="font-size: 13px;"></i>
+      <a href="https://www.instagram.com/manos33__/" target="_blank" rel="noopener noreferrer" class="credit-link">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
         @manos33__
       </a>
-      <span style="width: 20px; height: 1px; background: var(--dark-sand); opacity: 0.5;"></span>
     </div>
 
   </div>
 
   <div id="greekMapModal"
-    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,249,240,0.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:9999; justify-content:center; align-items:center; opacity:0; transition:opacity 0.3s ease;">
-    <div
-      style="position:absolute; top:20px; right:20px; width:44px; height:44px; background:var(--dark); border-radius:50%; display:flex; justify-content:center; align-items:center; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.2);"
+    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:color-mix(in srgb,var(--cream) 92%,transparent); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:9999; justify-content:center; align-items:center; opacity:0; transition:opacity 0.3s ease;">
+    <button type="button" aria-label="Close wine map"
+      style="position:absolute; top:20px; right:20px; width:44px; height:44px; background:var(--dark); border:none; border-radius:50%; display:flex; justify-content:center; align-items:center; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.2);"
       onclick="closeGreekMapModal()">
-      <i class="fa-solid fa-xmark" style="color:var(--sand); font-size:22px;"></i>
-    </div>
+      <i class="fa-solid fa-xmark" style="color:var(--sand); font-size:22px;" aria-hidden="true"></i>
+    </button>
     <img loading="lazy" src="WineLocations.png" alt="Greek Wine Map"
       style="max-width:90%; max-height:85%; object-fit:contain; filter:drop-shadow(0 10px 20px rgba(139,94,60,0.2)); border-radius:12px;">
   </div>
 
-  <script>
-    function resetLangAnimations(container) {
-      if (!container) return;
-      var els = container.querySelectorAll('[lang-el], [lang-en]');
-      els.forEach(function (el) {
-        el.style.animation = 'none';
-        void el.offsetWidth;
-        el.style.animation = '';
-      });
-    }
-
-    function openGreekMapModal() {
-      var modal = document.getElementById('greekMapModal');
-      modal.style.display = 'flex';
-      void modal.offsetWidth; // trigger reflow
-      modal.style.opacity = '1';
-      document.body.style.overflow = 'hidden';
-      resetLangAnimations(modal);
-    }
-    function closeGreekMapModal() {
-      var modal = document.getElementById('greekMapModal');
-      modal.style.opacity = '0';
-      setTimeout(() => {
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
-      }, 300);
-    }
-
-    function openChefModal() {
-      var modal = document.getElementById('chefModal');
-      var content = modal.querySelector('.chef-modal-content');
-      modal.style.display = 'flex';
-      void modal.offsetWidth; // trigger reflow
-      modal.style.opacity = '1';
-      content.style.transform = 'translateY(0) translateZ(0)';
-      document.body.style.overflow = 'hidden';
-      resetLangAnimations(modal);
-    }
-    function closeChefModal() {
-      var modal = document.getElementById('chefModal');
-      var content = modal.querySelector('.chef-modal-content');
-      modal.style.opacity = '0';
-      content.style.transform = 'translateY(100%) translateZ(0)';
-      setTimeout(() => {
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
-      }, 400);
-    }
-
-    function openQrModal() {
-      var modal = document.getElementById('qrModal');
-      modal.style.display = 'flex';
-      void modal.offsetWidth; // trigger reflow
-      modal.style.opacity = '1';
-      document.body.style.overflow = 'hidden';
-      resetLangAnimations(modal);
-    }
-    function closeQrModal() {
-      var modal = document.getElementById('qrModal');
-      modal.style.opacity = '0';
-      setTimeout(() => {
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
-      }, 300);
-    }
-  </script>
-
-  <!-- Chef Modal template removed -->
-
   <!-- QR Share Modal -->
-  <div id="qrModal"
-    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(20, 15, 12, 0.85); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:10000; justify-content:center; align-items:center; opacity:0; transition:opacity 0.3s ease;">
-    <!-- Close area to click out -->
-    <div style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:1;" onclick="closeQrModal()"></div>
-
-    <div
-      style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; text-align:center;">
-      <!-- Title inside modal -->
-      <div style="font-family:'Playfair Display', serif; font-size:26px; color:var(--sand); margin-bottom:8px;">
-        <span lang-el>Μοιραστείτε το</span><span lang-en>Share Menu</span><span lang-de>Menü teilen</span><span
-          lang-fr>Partager le menu</span><span lang-it>Condividi il menu</span>
-      </div>
-      <div style="font-size:15px; color:rgba(245,235,221,0.8); font-style:italic; margin-bottom:30px;">
-        <span lang-el>Σκανάρετε το παρακάτω QR Code</span><span lang-en>Scan the QR Code below</span><span
+  <div id="qrModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" style="display:none"
+    onclick="if(event.target===this) closeQrModal()">
+    <div class="qr-sheet">
+      <button type="button" aria-label="Close" onclick="closeQrModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="shareTitle"><span lang-el data-copy="footer/qr_title">Μοιραστείτε το</span><span lang-en>Share Menu</span><span lang-de>Menü teilen</span><span
+          lang-fr>Partager le menu</span><span lang-it>Condividi il menu</span></h2>
+      <img src="QrMenu.png" loading="lazy" width="260" height="260" alt="Saloon Menu QR Code">
+      <p><span lang-el data-copy="footer/qr_text">Σκανάρετε το παρακάτω QR Code</span><span lang-en>Scan the QR Code below</span><span
           lang-de>Scannen Sie den folgenden QR-Code</span><span lang-fr>Scannez le code QR ci-dessous</span><span
-          lang-it>Scansiona il codice QR qui sotto</span>
-      </div>
-
-      <!-- Big QR Code -->
-      <div
-        style="position: relative; width: 260px; height: 260px; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.4); background: #fff;">
-        <img loading="lazy" src="QrMenu.png" style="width: 100%; height: 100%; display: block; filter: contrast(110%);">
-        <div
-          style="position: absolute; inset: 0; background: var(--accent); mix-blend-mode: screen; pointer-events: none;">
-        </div>
-      </div>
-
-      <!-- Close X Button -->
-      <div
-        style="margin-top:40px; width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); display:flex; justify-content:center; align-items:center; cursor:pointer;"
-        onclick="closeQrModal()">
-        <i class="fa-solid fa-xmark" style="color:#fff; font-size:24px;"></i>
-      </div>
+          lang-it>Scansiona il codice QR qui sotto</span></p>
     </div>
   </div>
 
-  <script>
-    function updateSunsetTimers() {
-      const now = new Date();
-      // Seasonal winter/year-round sunset times in Kos (e.g. ~17:10 in Nov-Jan)
-      const month = now.getMonth(); // 0 = Jan ... 11 = Dec
-      const winterSunsetByMonth = {
-        0: [17, 25], // Jan
-        1: [17, 55], // Feb
-        2: [18, 25], // Mar
-        3: [19, 45], // Apr (DST)
-        4: [20, 10], // May
-        5: [20, 25], // Jun
-        6: [20, 25], // Jul
-        7: [19, 55], // Aug
-        8: [19, 15], // Sep
-        9: [18, 30], // Oct
-        10: [17, 10], // Nov
-        11: [17, 10]  // Dec
-      };
-      const [sunsetHour, sunsetMin] = winterSunsetByMonth[month] || [17, 10];
-      const target = new Date();
-      target.setHours(sunsetHour, sunsetMin, 0, 0);
-
-      // If past sunset, countdown to tomorrow's sunset
-      if (now > target) {
-        target.setDate(target.getDate() + 1);
-      }
-
-      const diffMs = target - now;
-      const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-      const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-      const diffSecs = Math.floor((diffMs % (1000 * 60)) / 1000);
-
-      const pad = (num) => num.toString().padStart(2, '0');
-      let text = `${pad(diffHours)}:${pad(diffMins)}:${pad(diffSecs)}`;
-
-      document.querySelectorAll('.sunset-timer').forEach(el => {
-        el.innerText = text;
-      });
-    }
-    setInterval(updateSunsetTimers, 1000);
-    updateSunsetTimers();
-  </script>
-
-  <!-- AMBIENT SOUND TOGGLE -->
-  <button id="ambient-toggle" class="ambient-toggle" onclick="toggleAmbientSound()">
-    <i class="fa-solid fa-music"></i>
-  </button>
   <audio id="ambient-waves" src="waves.mp3" loop preload="none"></audio>
   <audio id="ambient-music" src="music.mp3" loop preload="none"></audio>
 
@@ -6794,7 +6414,7 @@
       <div class="quiz-header">
         <i class="fa-solid fa-wine-glass"></i>
         <div class="quiz-title">
-          <span lang-el>Χειμερινός Οδηγός Ποτών</span>
+          <span lang-el data-copy="welcome/pairing_modal">Χειμερινός Οδηγός Ποτών</span>
           <span lang-en>Find Your Winter Sip</span>
           <span lang-de>Ihr perfektes Wintergetränk</span>
           <span lang-fr>Trouvez votre Boisson d'Hiver</span>
@@ -6820,33 +6440,22 @@
   </div>
 
   <!-- QUIZ MODAL -->
-  <div id="quiz-modal" class="quiz-modal">
+  <div id="quiz-modal" class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="cocktail-title">
     <div class="quiz-overlay" onclick="closeQuizModal()"></div>
     <div class="quiz-content">
-      <button class="quiz-close" onclick="closeQuizModal()">×</button>
+      <button type="button" aria-label="Close" class="quiz-close" onclick="closeQuizModal()">×</button>
       <div class="quiz-header">
         <i class="fa-solid fa-martini-glass-citrus"></i>
-        <div class="quiz-title">
-          <span lang-el>Βρείτε το ιδανικό σας Cocktail</span>
-          <span lang-en>Find Your Perfect Match</span>
+        <div class="quiz-title" id="cocktail-title">
+          <span lang-el data-copy="welcome/cocktail_modal">Βρείτε το ιδανικό σας Cocktail</span>
+          <span lang-en>Find Your Cocktail</span>
+          <span lang-de>Finden Sie Ihren Cocktail</span>
           <span lang-fr>Trouvez votre cocktail idéal</span>
           <span lang-it>Trova il tuo cocktail ideale</span>
         </div>
       </div>
 
-      <div class="quiz-progress" id="quiz-progress"
-        style="display: flex; justify-content: center; gap: 8px; margin-bottom: 20px;">
-        <div class="quiz-dot" id="quiz-dot-0"
-          style="width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.3s;">
-        </div>
-        <div class="quiz-dot" id="quiz-dot-1"
-          style="width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.3s;">
-        </div>
-        <div class="quiz-dot" id="quiz-dot-2"
-          style="width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.3s;">
-        </div>
-      </div>
-
+      <div id="quiz-progress" class="quiz-progress" aria-hidden="true"></div>
       <div class="quiz-body" id="quiz-step-container">
         <!-- Steps will be injected here via JS -->
       </div>
@@ -6854,8 +6463,8 @@
   </div>
 
   <!-- BACK TO TOP -->
-  <button id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); vibrate();">
-    <i class="fa-solid fa-chevron-up"></i>
+  <button id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); vibrate();" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
   </button>
 
   <!-- WELCOME MODAL -->
@@ -6885,31 +6494,32 @@
         </svg> O N
       </div>
       <div class="welcome-title">
-        <span lang-el>Καλώς ήρθατε!</span><span lang-en>Welcome!</span><span lang-de>Willkommen!</span><span
+        <span lang-el data-copy="welcome/welcome_title">Καλώς ήρθατε!</span><span lang-en>Welcome!</span><span lang-de>Willkommen!</span><span
           lang-fr>Bienvenue !</span><span lang-it>Benvenuti!</span>
       </div>
       <div class="welcome-subtitle">
-        <span lang-el>Τι θα θέλατε να δείτε πρώτα;</span><span lang-en>What would you like to explore first?</span><span
+        <span lang-el data-copy="welcome/welcome_subtitle">Τι θα θέλατε να δείτε πρώτα;</span><span lang-en>What would you like to explore first?</span><span
           lang-de>Was möchten Sie zuerst entdecken?</span><span lang-fr>Que souhaitez-vous explorer en premier
           ?</span><span lang-it>Cosa desideri esplorare per primo?</span>
       </div>
       <div class="welcome-options">
         <button class="welcome-btn" onclick="startTourFlow('drinks')">
           <i class="fa-solid fa-wine-glass"></i>
-          <span lang-el>Ποτά &amp; Κρασιά</span><span lang-en>Drinks &amp; Wine</span><span lang-de>Getränke &amp;
+          <span lang-el data-copy="welcome/welcome_drinks">Ποτά &amp; Κρασιά</span><span lang-en>Drinks &amp; Wine</span><span lang-de>Getränke &amp;
             Weine</span><span lang-fr>Boissons &amp; Vins</span><span lang-it>Bevande &amp; Vini</span>
         </button>
         <button class="welcome-btn" onclick="startTourFlow('food')">
           <i class="fa-solid fa-utensils"></i>
-          <span lang-el>Φαγητό</span><span lang-en>Food</span><span lang-de>Speisen</span><span
+          <span lang-el data-copy="welcome/welcome_food">Φαγητό</span><span lang-en>Food</span><span lang-de>Speisen</span><span
             lang-fr>Cuisine</span><span lang-it>Cucina</span>
         </button>
         <button class="welcome-btn" onclick="startTourFlow('offers')">
           <i class="fa-solid fa-star"></i>
-          <span lang-el>Προσφορές & Νέα</span><span lang-en>Offers & News</span><span lang-de>Angebote &
-            News</span><span lang-fr>Offres & Actualités</span><span lang-it>Offerte & Novità</span>
+          <span lang-el data-copy="welcome/welcome_offers">Προσφορές &amp; Νέα</span><span lang-en>Offers &amp; News</span><span lang-de>Angebote &amp;
+            News</span><span lang-fr>Offres &amp; Actualités</span><span lang-it>Offerte &amp; Novità</span>
         </button>
       </div>
+      <button class="guide-choice" type="button" onclick="startTourFlow('offers',true)">Show me around</button>
     </div>
   </div>
 
@@ -6923,486 +6533,26 @@
     <div class="tour-tooltip-text" id="tour-tooltip-text"></div>
     <div style="display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap;">
       <button class="tour-tooltip-btn" onclick="nextTourStep()">
-        <span lang-el>Συνέχεια</span><span lang-en>Continue</span><span lang-de>Weiter</span><span
+        <span lang-el data-copy="welcome/tour_continue">Συνέχεια</span><span lang-en>Continue</span><span lang-de>Weiter</span><span
           lang-fr>Continuer</span><span lang-it>Continua</span>
         <i class="fa-solid fa-arrow-right"></i>
       </button>
       <button class="tour-tooltip-skip-btn" onclick="endTour()">
-        <span lang-el>Παράλειψη</span><span lang-en>Skip</span><span lang-de>Überspringen</span><span
+        <span lang-el data-copy="welcome/tour_skip">Παράλειψη</span><span lang-en>Skip</span><span lang-de>Überspringen</span><span
           lang-fr>Passer</span><span lang-it>Salta</span>
       </button>
     </div>
   </div>
 
-  <style>
-    /* TOUR CSS */
-    .tour-welcome-modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(20, 15, 12, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 10000;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
 
-    .tour-welcome-modal.active {
-      display: flex;
-      opacity: 1;
-    }
-
-    .welcome-modal-content {
-      background: linear-gradient(145deg, #ffffff, var(--sand));
-      width: 90%;
-      max-width: 400px;
-      border-radius: 28px;
-      padding: 30px 24px 40px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(139, 94, 60, 0.15);
-      transform: translateY(20px) scale(0.95);
-      opacity: 0;
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      transition-delay: 0.05s;
-    }
-
-    .tour-welcome-modal.active .welcome-modal-content {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
-
-    .lang-label {
-      background: rgba(139, 94, 60, 0.1);
-      color: var(--br);
-      padding: 4px 16px;
-      border-radius: 20px;
-      font-weight: bold;
-      border: 1px solid rgba(139, 94, 60, 0.2);
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .lang-label.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 4px 10px rgba(214, 124, 94, 0.3);
-    }
-
-    .welcome-logo-svg {
-      font-family: 'Literata', serif;
-      font-size: 38px;
-      font-weight: 600;
-      color: var(--br);
-      letter-spacing: 2px;
-      line-height: 1;
-      margin-bottom: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
-      white-space: nowrap;
-    }
-
-    .welcome-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 42px;
-      color: var(--accent);
-      margin-bottom: 10px;
-      line-height: 1;
-    }
-
-    .welcome-subtitle {
-      font-size: 16px;
-      color: var(--muted);
-      margin-bottom: 30px;
-      font-style: italic;
-    }
-
-    .welcome-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      padding: 18px;
-      background: #fff;
-      border: 1px solid rgba(139, 94, 60, 0.15);
-      border-radius: 16px;
-      margin-bottom: 12px;
-      font-family: 'Jost', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--br);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-      transition: all 0.3s ease;
-    }
-
-    .welcome-btn:active {
-      transform: scale(0.97);
-      background: var(--dark-sand);
-    }
-
-    .welcome-btn i {
-      font-size: 20px;
-      color: var(--accent);
-    }
-
-    /* SPOTLIGHT STYLES */
-    .tour-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(20, 15, 12, 0.65);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 9000;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      cursor: pointer;
-    }
-
-    .tour-overlay.active {
-      display: block;
-      opacity: 1;
-    }
-
-    .tour-highlight {
-      position: relative;
-      z-index: 9001 !important;
-      background: var(--sand) !important;
-      border-radius: 14px;
-      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.4) !important;
-      transition: all 0.3s ease !important;
-    }
-
-    .tour-tooltip {
-      position: fixed;
-      z-index: 9002;
-      background: var(--sand);
-      padding: 22px 20px 20px;
-      border-radius: 20px;
-      width: 90%;
-      max-width: 360px;
-      left: 50%;
-      transform: translateX(-50%) translateY(15px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 94, 60, 0.2);
-      text-align: center;
-      opacity: 0;
-      max-height: calc(100vh - 60px);
-      overflow-y: auto;
-      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), top 0.2s ease, bottom 0.2s ease;
-    }
-
-    .tour-step-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: rgba(214, 124, 94, 0.12);
-      border: 1px solid rgba(214, 124, 94, 0.25);
-      padding: 2px 10px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      font-family: 'Jost', sans-serif;
-      letter-spacing: 1px;
-    }
-
-    .tour-tooltip.active {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .tour-tooltip-close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 18px;
-      cursor: pointer;
-      padding: 6px;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tour-tooltip-text {
-      font-size: 15.5px;
-      color: var(--br);
-      line-height: 1.5;
-      margin-bottom: 18px;
-      font-weight: 500;
-    }
-
-    .tour-tooltip-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 24px;
-      padding: 10px 20px;
-      font-family: 'Jost', sans-serif;
-      font-size: 14.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 15px rgba(214, 124, 94, 0.3);
-      cursor: pointer;
-    }
-
-    .tour-tooltip-btn:active {
-      transform: scale(0.95);
-    }
-
-    .tour-tooltip-skip-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid rgba(139, 94, 60, 0.25);
-      border-radius: 24px;
-      padding: 9px 16px;
-      font-family: 'Jost', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tour-tooltip-skip-btn:active {
-      transform: scale(0.95);
-      background: rgba(0, 0, 0, 0.05);
-    }
-  </style>
-
-  <script>
-    let tourStep = 0;
-    let tourAutoDismissTimer = null;
-
-    function checkAndRunTour() {
-      if (!sessionStorage.getItem('saloon_tour_seen_session')) {
-        var modal = document.getElementById('welcome-modal');
-        if (modal) {
-          modal.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        }
-      }
-    }
-
-    function endTour() {
-      if (tourAutoDismissTimer) {
-        clearTimeout(tourAutoDismissTimer);
-        tourAutoDismissTimer = null;
-      }
-      tourStep = 0;
-      var modeToggle = document.querySelector('.mode-toggle-wrap');
-      var navFood = document.getElementById('nav-food');
-      var navDrinks = document.getElementById('nav-drinks');
-
-      if (modeToggle) modeToggle.classList.remove('tour-highlight');
-      if (navFood) navFood.classList.remove('tour-highlight');
-      if (navDrinks) navDrinks.classList.remove('tour-highlight');
-
-      var overlay = document.getElementById('tour-overlay');
-      var tooltip = document.getElementById('tour-tooltip');
-
-      if (overlay) overlay.classList.remove('active');
-      if (tooltip) tooltip.classList.remove('active');
-
-      setTimeout(() => {
-        if (overlay) overlay.style.display = 'none';
-        if (tooltip) tooltip.style.display = 'none';
-        document.body.style.overflow = '';
-      }, 300);
-
-      sessionStorage.setItem('saloon_tour_seen_session', 'true');
-      localStorage.setItem('saloon_tour_seen', 'true');
-    }
-
-    function startTourFlow(selection) {
-      if (selection === 'drinks') {
-        var drinksBtn = document.querySelector('.mode-btn:nth-child(2)');
-        if (drinksBtn) switchMode('drinks', drinksBtn);
-      } else if (selection === 'food') {
-        var foodBtn = document.querySelector('.mode-btn:nth-child(1)');
-        if (foodBtn) switchMode('food', foodBtn);
-        var sTempBtn = document.querySelector('.nav-btn-food[onclick*="s_temp"]');
-        if (sTempBtn) showCategory('s_temp', sTempBtn, 'food');
-      } else if (selection === 'offers') {
-        var currentMode = localStorage.getItem('saloon_mode') || 'food';
-        var modeBtn = currentMode === 'food' ? document.querySelector('.mode-btn:nth-child(1)') : document.querySelector('.mode-btn:nth-child(2)');
-        if (modeBtn) switchMode(currentMode, modeBtn);
-        var s0Btn = currentMode === 'food' ? document.querySelector('.nav-btn-food[onclick*="s0"]') : document.querySelector('.nav-btn-drinks[onclick*="s0"]');
-        if (s0Btn) showCategory('s0', s0Btn, currentMode);
-      }
-
-      var modal = document.getElementById('welcome-modal');
-      if (modal) modal.classList.remove('active');
-
-      // CRITICAL FIX: Unlock body scrolling & set session/local storage immediately so user is never stuck
-      document.body.style.overflow = '';
-      sessionStorage.setItem('saloon_tour_seen_session', 'true');
-      localStorage.setItem('saloon_tour_seen', 'true');
-
-      // Smooth scroll to top
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      setTimeout(() => {
-        tourStep = 1;
-        var overlay = document.getElementById('tour-overlay');
-        var tooltip = document.getElementById('tour-tooltip');
-        if (!overlay || !tooltip) return;
-
-        overlay.style.display = 'block';
-        setTimeout(() => overlay.classList.add('active'), 20);
-
-        var modeToggle = document.querySelector('.mode-toggle-wrap');
-        if (modeToggle) {
-          modeToggle.classList.add('tour-highlight');
-        }
-
-        var badgeEl = document.getElementById('tour-step-badge');
-        if (badgeEl) badgeEl.innerText = '1 / 2';
-
-        var textEl = document.getElementById('tour-tooltip-text');
-        var currentLang = document.body.getAttribute('data-lang') || 'el';
-
-        if (textEl) {
-          textEl.innerHTML = currentLang === 'en'
-            ? 'Switch between our <b>Food</b> and <b>Drinks</b> menus anytime using this toggle!'
-            : currentLang === 'de'
-              ? 'Wechseln Sie jederzeit mit diesem Schalter zwischen unserem <b>Speisen</b>- und <b>Getränke</b>-Menü!'
-              : currentLang === 'fr'
-                ? 'Basculez entre nos menus <b>Cuisine</b> et <b>Boissons</b> à tout moment avec ce bouton !'
-                : currentLang === 'it'
-                  ? 'Passa in qualsiasi momento dal menu <b>Cucina</b> a quello <b>Bevande</b> usando questo selettore!'
-                  : 'Αλλάξτε μεταξύ του μενού <b>Φαγητού</b> και <b>Ποτών</b> οποιαδήποτε στιγμή από εδώ!';
-        }
-
-        tooltip.style.display = 'block';
-        positionTooltipForStep(1);
-        setTimeout(() => tooltip.classList.add('active'), 30);
-
-        if (tourAutoDismissTimer) clearTimeout(tourAutoDismissTimer);
-        tourAutoDismissTimer = setTimeout(() => {
-          if (tourStep > 0) endTour();
-        }, 12000);
-      }, 300);
-    }
-
-    function positionTooltipForStep(step) {
-      var tooltip = document.getElementById('tour-tooltip');
-      if (!tooltip) return;
-
-      var viewHeight = window.innerHeight;
-      var tooltipHeight = tooltip.offsetHeight || 220;
-
-      if (step === 1) {
-        var modeToggle = document.querySelector('.mode-toggle-wrap');
-        if (modeToggle) {
-          var rect = modeToggle.getBoundingClientRect();
-          var desiredTop = rect.bottom + 15;
-          // Check if top placement fits safely inside viewport without clipping bottom buttons
-          if (desiredTop + tooltipHeight + 20 <= viewHeight) {
-            tooltip.style.top = Math.max(80, desiredTop) + 'px';
-            tooltip.style.bottom = 'auto';
-          } else {
-            tooltip.style.top = 'auto';
-            tooltip.style.bottom = '24px';
-          }
-        } else {
-          tooltip.style.top = 'auto';
-          tooltip.style.bottom = '24px';
-        }
-      } else if (step === 2) {
-        var currentMode = localStorage.getItem('saloon_mode') || 'food';
-        var navWrap = currentMode === 'food' ? document.getElementById('nav-food') : document.getElementById('nav-drinks');
-        if (navWrap) {
-          var rect = navWrap.getBoundingClientRect();
-          var desiredTop = rect.bottom + 15;
-          if (desiredTop + tooltipHeight + 20 <= viewHeight) {
-            tooltip.style.top = Math.max(80, desiredTop) + 'px';
-            tooltip.style.bottom = 'auto';
-          } else if (rect.top - tooltipHeight - 15 >= 10) {
-            tooltip.style.top = (rect.top - tooltipHeight - 15) + 'px';
-            tooltip.style.bottom = 'auto';
-          } else {
-            tooltip.style.top = 'auto';
-            tooltip.style.bottom = '24px';
-          }
-        } else {
-          tooltip.style.top = 'auto';
-          tooltip.style.bottom = '24px';
-        }
-      }
-    }
-
-    function nextTourStep() {
-      if (tourStep === 1) {
-        tourStep = 2;
-        var modeToggle = document.querySelector('.mode-toggle-wrap');
-        if (modeToggle) modeToggle.classList.remove('tour-highlight');
-
-        var currentMode = localStorage.getItem('saloon_mode') || 'food';
-        var navWrap = currentMode === 'food' ? document.getElementById('nav-food') : document.getElementById('nav-drinks');
-
-        if (navWrap) {
-          navWrap.classList.add('tour-highlight');
-        }
-
-        var badgeEl = document.getElementById('tour-step-badge');
-        if (badgeEl) badgeEl.innerText = '2 / 2';
-
-        var tooltip = document.getElementById('tour-tooltip');
-        var textEl = document.getElementById('tour-tooltip-text');
-        var currentLang = document.body.getAttribute('data-lang') || 'el';
-
-        if (textEl) {
-          textEl.innerHTML = currentLang === 'en'
-            ? 'Swipe left and right on this bar to explore all our different categories!'
-            : currentLang === 'de'
-              ? 'Wischen Sie auf dieser Leiste nach links und rechts, um alle unsere Kategorien zu erkunden!'
-              : currentLang === 'fr'
-                ? 'Faites glisser cette barre vers la gauche ou la droite pour explorer toutes nos catégories !'
-                : currentLang === 'it'
-                  ? 'Scorri a sinistra o a destra su questa barra per esplorare tutte le nostre categorie!'
-                  : 'Σύρετε αριστερά και δεξιά σε αυτήν την μπάρα για να δείτε όλες τις κατηγορίες μας!';
-        }
-
-        positionTooltipForStep(2);
-
-        if (tourAutoDismissTimer) clearTimeout(tourAutoDismissTimer);
-        tourAutoDismissTimer = setTimeout(() => {
-          if (tourStep > 0) endTour();
-        }, 12000);
-      } else if (tourStep === 2) {
-        endTour();
-      }
-    }
-
-    // Dynamic repositioning on window resize or scroll
-    window.addEventListener('resize', function () {
-      if (tourStep > 0) positionTooltipForStep(tourStep);
-    });
-    window.addEventListener('scroll', function () {
-      if (tourStep > 0) positionTooltipForStep(tourStep);
-    });
-  </script>
-
+  <dialog id="pairingSheet" aria-labelledby="pairingName"></dialog>
+  <script src="quiz-data.js"></script>
+  <script src="menu-content.js"></script>
+  <script src="service.js"></script>
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="presentation.js"></script>
+  <script src="guest.js"></script>
+  <script src="cms-loader.js"></script>
 </body>
-
-<script src="script.js"></script>
-
 </html>

@@ -1,12 +1,7 @@
-# Saloon Menu 
+# Saloon Beachbar & Restaurant
 
-A premium digital menu for Saloon Beach Bar.
+A multilingual guest menu and Supabase-backed staff workspace.
 
-## Deployment
-This site is designed to be hosted on **Netlify**.
+See [Menu Studio setup and operations](MENU-ADMIN.md) for the V3 upgrade, V5 drink catalog, V6 wine profiles, V7 menu analytics, Discover controls, first owner assignment, colleague permissions and seasonal publishing.
 
-## Folder Structure
-- `index.html`: The main menu structure.
-- `style.css`: Premium aesthetics and layout.
-- `script.js`: Interactive logic, navigation, and swipe gestures.
-- `*.png/jpg`: Menu assets and icons.
+Run `npm ci` and `npm test` to verify locally. Run `npm run demo` for an isolated sample menu. Run `npm run build` to prepare `dist` for static hosting. Deploy only the contents of `dist`.
