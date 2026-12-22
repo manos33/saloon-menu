@@ -95,7 +95,9 @@ test('admin edits publish into both languages, highlights and variant prices',as
   a.one('[data-text-key="welcome_title"][data-lang="es"]').value='¡Hola!';
   await a.w.saveSiteText('welcome_title');
   const form=a.one('#presentationForm');
+  await a.w.editDiscoverCopy('highlights');
   a.one('[data-setting="tile1Product"]').value='Latte';
+  await a.one('#discoverText').onsubmit({preventDefault(){}});
   a.one('[data-setting="accent"]').value='#abcd00';
   await form.onsubmit({target:form,preventDefault(){}});
   a.w.selectCategory('cafe');
@@ -272,12 +274,13 @@ test('create a tab, section and product, then publish banner and quiz links',asy
   const item=db.draft.items.at(-1);
   assert.equal(item.category_id,db.draft.categories.at(-1).id);
   assert.equal(item.subcategory_id,db.draft.subcategories.at(-1).id);
-  a.w.addBanner({en:'Fresh daily',es:'Fresco'});
+  await a.w.editDiscoverCopy('pairing');
   const result=a.one('[data-setting="pairing_result_1"]');
   a.w.populateRecommendations(result);
   result.value=item.id;
-  assert.ok(result.closest('#tab-discover [data-discover-panel=quizzes]'));
-  await submit('#quizEditor');
+  assert.ok(result.closest('#discoverText'));
+  await submit('#discoverText');
+  a.w.addBanner({en:'Fresh daily',es:'Fresco'});
   await submit('#presentationForm');
   a.w.reviewPublication();
   await a.one('#publishForm').onsubmit({preventDefault(){}});
@@ -352,11 +355,15 @@ test('defaults come from the deployed template and preview preserves exact CSS d
   const control=k=>one('[data-setting="'+k+'"]');
   assert.equal(control('accent').value,'#a63d1d');
   assert.equal(control('night_accent').value,'#ffab78');
+  await w.editDiscoverCopy('sunset');
   assert.equal(control('sunset0').value,'17:25');
+  w.closeModal();
   assert.equal(control('seconds').value,'4');
   assert.equal(control('music').value,'https://example.test/music.mp3');
   assert.match(control('website').value,/saloonbeachbar/);
-  assert.match(one('#set_spotify').value,/spotify/);
+  await w.editDiscoverCopy('spotify');
+  assert.match(one('#discoverPlaylist').value,/spotify/);
+  w.closeModal();
   assert.match(one('#set_ig').value,/instagram/);
   assert.equal(w.collectPresentation().accent,'');
   assert.equal(w.collectPresentation().music,'');
@@ -764,7 +771,7 @@ test('Discover touch ordering and in-place editing share draft controls and surv
   w.showDiscoverSection('spotify');
   one('#discoverPlaylist').value='https://example.test/playlist';
   await save();
-  assert.equal(one('#set_spotify').value,'https://example.test/playlist');
+  assert.equal(db.draft.settings.spotify_url,'https://example.test/playlist');
   w.showDiscoverSection('highlights');
   one('#discoverText [data-setting=tile1Product]').value='Latte';
   await save();
@@ -779,7 +786,7 @@ test('Discover touch ordering and in-place editing share draft controls and surv
   select.value='Tea';
   const recommendation=select.dataset.setting;
   await save();
-  assert.equal(one('#quizEditor select[data-setting="'+recommendation+'"]').value,'Tea');
+  assert.equal(db.draft.texts.find(t=>t.key==='menu_presentation_v1').translations[recommendation],'Tea');
   w.reviewPublication();
   await one('#publishForm').onsubmit({preventDefault(){}});
   const g=await page(t,db);
@@ -789,29 +796,36 @@ test('Discover touch ordering and in-place editing share draft controls and surv
   assert.equal(g.one('#happyHour').nextElementSibling.id,'discoverEvents');
 });
 
-test('Discover owns the complete workflow and reuses site-wide forms without losing pending edits',async t=>{
+test('Discover has one section list and keeps site-wide edits in Settings',async t=>{
   const db=fixture();
   const {w,d,one}=await page(t,db,'admin.html');
-  await w.loadAllData();
+  await w.startStudio();
   const main=k=>one('[data-tab="'+k+'"]').click();
-  const tool=k=>{
-    one('#discoverTools [data-tool="'+k+'"]').click();
-    assert.equal(one('#discoverTools [aria-pressed=true]').dataset.tool,k);
-    assert.equal(d.querySelectorAll('#tab-discover [data-discover-panel]:not([hidden])').length,1);
-  };
   main('discover');
-  assert.equal(one('.tabs-bar [data-tab=combos],.tabs-bar [data-tab=offers]'),null);
+  assert.equal(one('#discoverTools,#discoverShared,.discover-links,#quizEditor'),null);
+  assert.equal(d.querySelectorAll('#discoverEditor [data-section]').length,Object.keys(w.service.sections).length);
   for(const [key,selector] of Object.entries({
-    layout:'#discoverEditor .grip',offers:'#discoverPricing input',events:'#eventEditor',
-    combos:'#pairingForm',quizzes:'#quizEditor',languages:'#languagesList',
-    settings:'#set_spotify',appearance:'#presentationForm',texts:'#textSection'
+    happy:'[data-schedule=happy]',specials:'[data-schedule=special]',events:'#eventEditor',combos:'#discoverCombos'
   })) {
-    tool(key);
+    const row=one('[data-section="'+key+'"] .section-edit');
+    row.click();
+    assert.equal(d.querySelectorAll('#tab-discover [data-discover-panel]:not([hidden])').length,1);
     assert.ok(one('#tab-discover [data-discover-panel]:not([hidden]) '+selector));
+    one('#discoverBack').click();
+    assert.equal(d.activeElement,row);
   }
-  assert.equal(d.querySelectorAll('[data-schedule]').length,2);
-  assert.match(one('#discoverCombos').textContent,/Tea time/);
-  assert.equal(one('#textSection').value,'@discover');
+  assert.equal(one('#tab-settings #feature_happy,#set_spotify,#set_show_quiz,#feature_specials'),null);
+  assert.equal(one('#presentationForm [data-setting=coffeeLogo],#presentationForm [data-setting=coffee]'),null);
+  await w.changeDiscover('coffee',0,false);
+  await w.editDiscoverCopy('coffee');
+  one('#discoverText [data-setting=coffeeLogo]').value='https://example.test/discover.png';
+  await one('#discoverText').onsubmit({preventDefault(){}});
+  await w.editDiscoverCopy('spotify');
+  one('#discoverPlaylist').value='https://example.test/music';
+  await one('#discoverText').onsubmit({preventDefault(){}});
+  main('texts');
+  one('#textSection').value='@discover';
+  w.renderTexts();
   assert.ok(one('[data-text-key=pairing_why]'));
   assert.ok(one('[data-text-key=cocktail_question_1]'));
   const field='[data-text-key=discover_title][data-lang=en]';
@@ -821,34 +835,28 @@ test('Discover owns the complete workflow and reuses site-wide forms without los
     el.dispatchEvent(new w.Event('input',{bubbles:true}));
   };
   edit(field,'Draft heading');
-  tool('appearance');
-  const media=one('#discoverSharedBody [data-setting=coffeeLogo]');
-  edit('[data-setting=coffeeLogo]','https://example.test/discover.png');
-  tool('settings');
-  edit('#set_spotify','https://example.test/music');
   main('appearance');
-  assert.equal(one('#tab-appearance [data-setting=coffeeLogo]'),media);
-  assert.equal(one('#tab-settings #set_spotify').value,'https://example.test/music');
-  main('texts');
-  assert.equal(one('#textSection').value,'');
-  assert.equal(one(field).value,'Draft heading');
+  assert.ok(one('[data-area=settings][aria-current=page]'));
+  edit('[data-setting=accent]','#ad542d');
+  main('settings');
+  edit('#set_phone','1234');
   main('discover');
-  tool('texts');
+  main('texts');
   assert.equal(one('#textSection').value,'@discover');
   assert.equal(one(field).value,'Draft heading');
-  await w.saveSiteText('discover_title');
-  tool('settings');
-  await w.saveSettings();
-  tool('appearance');
-  const form=one('#discoverSharedBody #presentationForm');
-  await form.onsubmit({target:form,preventDefault(){}});
+  assert.ok(await w.testEditor.save());
   assert.equal(db.draft.settings.spotify_url,'https://example.test/music');
-  assert.equal(db.draft.texts.find(t=>t.key==='menu_presentation_v1').translations.coffeeLogo,'https://example.test/discover.png');
+  assert.equal(db.draft.settings.phone,'1234');
+  const saved=db.draft.texts.find(t=>t.key==='menu_presentation_v1').translations;
+  assert.equal(saved.coffeeLogo,'https://example.test/discover.png');
+  assert.equal(saved.coffee,false);
+  assert.equal(saved.accent,'#ad542d');
   assert.equal(db.live.texts.length,0);
   assert.equal(d.querySelectorAll('#presentationForm').length,1);
   const dialog=one('#previewModal');
   dialog.showModal=()=>{};
-  w.previewMenu(true);
+  main('discover');
+  w.previewMenu();
   const frame=dialog.querySelector('iframe');
   let config;
   frame.contentWindow.postMessage=m=>{config=m.data.texts.find(t=>t.key==='menu_presentation_v1').translations;};
@@ -859,11 +867,11 @@ test('Discover owns the complete workflow and reuses site-wide forms without los
   assert.equal(db.draft.texts.find(t=>t.key==='menu_presentation_v1').translations.welcome,true);
 });
 
-test('six owner areas, search shortcuts and three product panels keep edits in the draft',async t=>{
+test('five menu studio areas, search shortcuts and three product panels keep edits in the draft',async t=>{
   const db=fixture();
   const {w,d,one}=await page(t,db,'admin.html');
   await w.loadAllData();
-  assert.equal(d.querySelectorAll('.tabs-bar [data-area]').length,6);
+  assert.deepEqual([...d.querySelectorAll('.tabs-bar [data-area]')].map(b=>b.dataset.area),['dashboard','menu','discover','settings','seasons']);
   assert.match(one('#tab-dashboard.active').textContent,/Winter/);
   const search=query=>{
     const input=one('#studioFind');
@@ -878,6 +886,12 @@ test('six owner areas, search shortcuts and three product panels keep edits in t
   assert.equal(one('[data-tab=languages]').hidden,true);
   one('#manageCategories').click();
   assert.equal(one('#manageCategories').getAttribute('aria-expanded'),'true');
+  search('Pairings');
+  assert.ok(one('#tab-pairings.active #pairingForm'));
+  assert.ok(one('[data-area=menu][aria-current=page]'));
+  search('Coffee logo');
+  assert.ok(one('#discoverText [data-setting=coffeeLogo]'));
+  w.closeModal();
   search('Upcoming');
   assert.ok(one('#tab-discover.active [data-discover-panel=events]:not([hidden])'));
   search('Wi-Fi Name');
@@ -1211,10 +1225,12 @@ test('owners can reorder language and combo cards, then restore a hidden Discove
   assert.equal(db.live.languages[0].code,'en');
   one('[data-area=discover]').click();
   await w.changeDiscover('events',0,false);
-  w.openSectionLibrary();
-  one('[data-add-section=events]').click();
+  one('[data-section=events] input').click();
   await tick();
   assert.equal(db.draft.settings.events,true);
+  one('[data-section=events] .section-edit').click();
+  assert.ok(one('#tab-discover [data-discover-panel=events]:not([hidden]) [onclick="openEvent()"]'));
+  w.openEvent();
   assert.ok(one('#modalBackdrop.open #eventForm'));
   assert.ok(!db.live.settings.events);
 });
@@ -1235,6 +1251,21 @@ test('failed autosave keeps input for retry and never publishes',async t=>{
   assert.equal(db.live.settings.wifi_name,undefined);
 });
 
+
+test('subcategory layout starts from legacy grid preferences and saves directly in Menu',async t=>{
+  const db=fixture();
+  db.site_texts.push({key:'menu_presentation_v1',section:'appearance',translations:{grid_tea:true}});
+  const {w,one}=await page(t,db,'admin.html');
+  await w.loadAllData();
+  w.openSubcategoryModal('tea');
+  assert.equal(one('#subLayout').value,'grid');
+  assert.equal(one('#presentationForm [data-setting=grid_tea]'),null);
+  one('#subLayout').value='list';
+  await one('#subcatForm').onsubmit({preventDefault(){}});
+  w.openSubcategoryModal('tea');
+  assert.equal(one('#subLayout').value,'list');
+  assert.equal(db.live.subcategories.find(s=>s.id==='tea').layout,undefined);
+});
 
 test('owners can reposition Greek spirits, switch layouts and search for a dropdown icon',async t=>{
   const db=fixture();
@@ -1317,4 +1348,61 @@ test('legacy wine labels, edited translations, optional chef stars and QR contro
   w.dispatchEvent(new w.Event('online')); await tick();
   assert.equal(one('.wine-card .chef-star'),null);
   assert.ok(one('#food-legend .cms-hidden'));
+});
+
+test('Switching collections ignores late form events and releases controls on failure',async t=>{
+  const db=fixture();
+  const {w,one}=await page(t,db,'admin.html');
+  await w.startStudio();
+  const remote=w.remote;
+  let finish;
+  w.remote=async (name,args)=>{
+    const data=await remote(name,args);
+    if(name!=='studio'||args.action!=='read') return data;
+    await new Promise(resolve=>{finish=resolve;});
+    data.selected=data.collections[0].id='summer';
+    data.draft.settings.wifi_name='Summer network';
+    return data;
+  };
+  const switching=w.studioAction('read','summer');
+  await tick();
+  assert.equal(one('.workspace-shell').inert,true);
+  assert.equal(one('#studioBar').inert,true);
+  const input=one('#settingsFormWrap input[type=text]')||one('#settingsFormWrap input');
+  input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  assert.equal(w.testEditor.pending(),false);
+  finish();
+  await switching;
+  assert.equal(one('.workspace-shell').inert,false);
+  assert.equal(one('#studioBar select').value,'summer');
+  assert.equal(w.testEditor.pending(),false);
+  db.failure=true;
+  await assert.rejects(w.studioAction('read','season'),/test error/);
+  assert.equal(one('.workspace-shell').inert,false);
+  assert.equal(one('#studioBar select').value,'summer');
+});
+
+test('Stock filters, promo destinations, translation gaps and product price review',async t=>{
+  const db=fixture();
+  const {w,one}=await page(t,db,'admin.html');
+  await w.startStudio();
+  db.live.subcategories[0].is_visible=false;
+  await w.renderStock();
+  assert.ok(!one('[data-stock=Tea]'));
+  assert.ok(one('[data-stock=Latte]'));
+  db.live.settings.show_drinks_section=false;
+  await w.renderStock();
+  assert.ok(!one('[data-stock=Latte]'));
+  assert.equal(w.brokenCombos(db.live).length,1);
+  w.renderTranslationReview();
+  one('#checkQuery').value='Tea';
+  one('#checkQuery').oninput();
+  assert.match(one('#translationResults').textContent,/Tea.*EL, ES/);
+  const draft=structuredClone(db.draft);
+  draft.items[1].price=5;
+  assert.match(w.publicationDetails(db.draft,draft),/Tea.*€2\.00 → €5\.00/);
+  const result=await w.draftRow('menu_subcategories','delete','tea');
+  assert.ok(!result.error);
+  assert.equal(db.draft.combos[0].is_visible,false);
+  assert.equal(db.draft.combos[0].target_category_slug,null);
 });

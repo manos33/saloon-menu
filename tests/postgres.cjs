@@ -30,6 +30,7 @@ module.exports=async function prepare(db,seed=false) {
   await db.exec(read('supabase_service_v6.sql'));
   await db.exec(read('supabase_analytics_v7.sql'));
   await db.exec(read('supabase_analytics_v7.sql'));
+  await db.exec(read('supabase_admin_v9.sql'));
   await db.exec(`insert into saloon.staff values ('${ids[0]}','owner'),('${ids[1]}','colleague')`);
   const login=n=>db.exec(n===null?"set role anon;set app.uid=''":`set role authenticated;set app.uid='${ids[n]}'`);
   const q=async(sql,params=[])=>(await db.query('select public.saloon_'+sql+' as value',params)).rows[0].value;

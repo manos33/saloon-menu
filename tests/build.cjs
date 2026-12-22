@@ -2,7 +2,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const files=[
-  'index.html','feedback.html','admin.html','admin-events.js','admin-discover.js','admin-workspace.js','service.js','admin-service.js','admin-content.js','admin-layout.js',
+  'index.html','feedback.html','admin.html','admin-events.js','admin-discover.js','admin-workspace.js','admin-review.js','service.js','admin-service.js','admin-content.js','admin-layout.js',
   'admin-live.css','admin-live.js','admin-layout.css','studio.js','studio.css','products.js','coast.svg',
   'menu-content.js','quiz-data.js','cms-loader.js','guest.js','presentation.js',
   'style.css','script.js',

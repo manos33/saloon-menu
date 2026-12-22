@@ -154,3 +154,25 @@ test('menu-only installation counts saves and exact searches without private bus
   assert.equal(rows.filter(r=>r.label==='a').length,2);
   assert.ok(!rows.some(r=>r.label==='raw text'));
 });
+
+test('History preserves sold-out items, logs actions and isolates reservations staff',async t=>{
+  const db=new PGlite();
+  t.after(()=>db.close());
+  const {login,q,studio,cur,ids}=await prepare(db);
+  await login(0);
+  const start=await studio('read');
+  await q("stock($1,'a',true)",[start.selected]);
+  const current=await studio('read');
+  const restore=await studio('restore',cur(current),{id:start.history[0].id});
+  assert.equal(restore.draft.items[0].is_sold_out,true);
+  await studio('publish',cur(restore));
+  assert.equal((await q('live()')).items[0].is_sold_out,true);
+  await studio('access',cur(restore),{id:ids[1],role:'reservations'});
+  const changes=await studio('activity');
+  assert.ok(changes.length>=4);
+  await login(1);
+  assert.equal(await q('role()'),'reservations');
+  await assert.rejects(studio('read'));
+  await assert.rejects(studio('activity'));
+  await assert.rejects(q("stock($1,'a',false)",[start.selected]));
+});
